@@ -11,7 +11,7 @@ Fork of [wow-mod-retail-collection](https://github.com/buildthehomelab/wow-mod-r
 
 ## Install
 
-Clone into `modules/` of your AzerothCore source, re-run CMake, and rebuild.
+Clone into your AzerothCore source: `git clone https://github.com/Tofu-Worldview-AzerothCore/mod-tofu-retail-collection modules/mod-retail-collection`, re-run CMake, and rebuild.
 
 Requires [wow-mod-retail-library](https://github.com/buildthehomelab/wow-mod-retail-library) and a client spell patch built with `tools/build_items.py`.
 
