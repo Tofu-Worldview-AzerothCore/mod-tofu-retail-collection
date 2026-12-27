@@ -30,6 +30,8 @@ built on --sound-dbc: the SoundEntries.dbc and CreatureSoundData.dbc the client 
 patch (z40's). The weather patch, which loads later and carries SoundEntries.dbc too, is built on
 this patch's copy.
 
+Tofu Worldview: data/summon-sounds.tsv gives single mounts the retail SoundKits they summon with, in place of the rule above: the ones retail plays while the mount is cast or as it appears, which the rule doesn't read, or another mount's (its `from` column) where retail has none.
+
 Tofu Worldview: every mount gets a riding tier (tools/tiers.py): a `mount` row is a stock epic ground mount (Journeyman Riding), a `flyer` row a stock epic flying mount (Artisan Riding, flying areas only), data/traits.tsv gives single mounts another speed or something they can do, and the ids in data/scaling.tsv scale with riding skill from Apprentice Riding (a scaling flyer also flies through wow-mod-retail-pets' flyer script, spell_retail_pets_flyer).
 
 The creatures wear wow-mod-retail-library's looks (the `displays` column, at random when there are
@@ -56,6 +58,7 @@ from dbcmpq import add_string, read_dbc, string_at, template, upsert, write_dbc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 COLLECTION = os.path.join(HERE, "..", "data", "collection.tsv")
+SUMMON_SOUNDS = os.path.join(HERE, "..", "data", "summon-sounds.tsv")
 BLOCK = (400000, 419999)  # mounts 400000 + retail mount id, pets 410000 + retail species id
 
 TEMPLATE_ITEM_DISPLAY = 20629   # Cat Carrier (Bombay)'s display: an icon and nothing else
@@ -263,8 +266,41 @@ def patch_dbcs(files, rows, args, tmp):
     return new_spells
 
 
+def load_summon_sounds(rows, path=SUMMON_SOUNDS):
+    """data/summon-sounds.tsv as {id: SoundKit ids, the most important first}. Every id must be a mount of the collection."""
+    mounts = {r["id"] for r in rows if r["kind"] != "pet"}
+    out = {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            row_id, kits = int(r["id"]), [k.strip() for k in r["kits"].split(",") if k.strip()]
+            if row_id in out or row_id not in mounts or not kits or not all(k.isdigit() for k in kits):
+                sys.exit("%s: %d is listed twice, is no mount of the collection, or has no SoundKit ids" % (path, row_id))
+            out[row_id] = kits
+    return out
+
+
+def playable_kits(sounds, name, kits, cache):
+    """The kits whose sound files can all be downloaded: a missing or still encrypted one must not stop the whole build."""
+    import fetch
+    from tact import Encrypted
+    good = []
+    for kit in kits:
+        files = sounds.sounds.kit_files.get(kit, ())
+        try:
+            for fdid, _freq in files:
+                fetch.casc(cache, fdid)
+        except (KeyError, Encrypted) as e:
+            print("  %s: SoundKit %s left out, a file of it isn't in this retail build (%r)" % (name, kit, e))
+            continue
+        if files:
+            good.append(kit)
+        else:
+            print("  %s: SoundKit %s left out, retail's tables don't have it" % (name, kit))
+    return good
+
+
 def summon_sounds(files, rows, new_spells, args, tmp):
-    """Every mount's summon sound: retail's for its spell, or its creature's aggro sound. A pet
+    """Every mount's summon sound: the one data/summon-sounds.tsv gives it, else retail's for its spell, or its creature's aggro sound. A pet
     has retail's when its species' summon spell plays one, and the stock companion sound if not."""
     import fetch  # wow-mod-retail-creatures
     from spell_sounds import BLOCKS, SpellSounds
@@ -272,6 +308,7 @@ def summon_sounds(files, rows, new_spells, args, tmp):
     mounts = fetch.db2(args.cache, "Mount")
     species = fetch.db2(args.cache, "BattlePetSpecies")
     spells = {s[0]: s for s in new_spells}
+    chosen = load_summon_sounds(rows)
     silent = []
     for r in rows:
         if r["kind"] == "pet":
@@ -281,7 +318,9 @@ def summon_sounds(files, rows, new_spells, args, tmp):
                 spells[r["id"]][F_VISUAL] = sounds.give(r["id"], kits)
             continue
         mount = mounts.get(str(r["retail_id"]))
-        kits = sounds.cast_kits(mount["SourceSpellID"]) if mount else []
+        kits = playable_kits(sounds, r["name"], chosen.get(r["id"], ()), args.cache)
+        if not kits and mount:
+            kits = sounds.cast_kits(mount["SourceSpellID"])
         if not kits and r["displays"][0] >= LIBRARY_DISPLAYS:
             kits = sounds.creature_kits(r["displays"][0] - LIBRARY_DISPLAYS)
         if not kits:
@@ -289,7 +328,7 @@ def summon_sounds(files, rows, new_spells, args, tmp):
         spells[r["id"]][F_VISUAL] = sounds.give(r["id"], kits)
     sounds.write()
     if silent:
-        print("%d mounts summon without a sound (retail has none for them): %s" % (len(silent), ", ".join(silent)))
+        print("%d mounts summon without a sound (none at the end of the cast, no aggro sound, and no row in data/summon-sounds.tsv): %s" % (len(silent), ", ".join(silent)))
 
 
 # --- SQL ---------------------------------------------------------------------------------------

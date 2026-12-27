@@ -38,7 +38,7 @@ This fork (branch `tofu` of cdenq/wow-tofuworld-retail-mounts, deployed as `mod-
 - **Mounts** follow stock riding tiers (Tofu Worldview fork; see Riding tiers below). They are on the Mounts skill line, so a module that shares mounts across an account shares these.
 - **Summon sounds** are retail's: each mount plays the sound retail plays when it is summoned (a
   horse's whinny, a drake's call, the Chaos-Forged Gryphon's battle shout and wind gust). A mount
-  retail gives none plays its creature's aggro sound.
+  retail gives none plays its creature's aggro sound. `data/summon-sounds.tsv` (Tofu Worldview fork) names the retail SoundKits of mounts that would still be silent; its `from` column names the mount a sound is borrowed from.
 - **Flyers** are stock epic flying mounts (see Riding tiers below); only the scaling ones use [wow-mod-retail-pets](https://github.com/buildthehomelab/wow-mod-retail-pets)' flyer script.
 - **Pets** are companions like the stock ones, summoned from the Pets tab. The 157 whose retail species has a
   summon sound play it; the others play the stock companion sound.
