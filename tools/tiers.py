@@ -30,11 +30,25 @@ FLYER_FROM_GROUND = {8: 67108864, 11: 512, 32: 128, 73: 6, 76: 1, 81: 279, 82: 9
 
 SCRIPTS_COMMENT = "-- Mount scripts of this module: scaling mounts (data/scaling.tsv), and the speeds, swimming, water walking, slow fall, and parachutes of data/traits.tsv. A scaling flyer also has wow-mod-retail-pets' flyer script.\n"
 
+ONLY_FLYING = "It can only be summoned where flying mounts can fly."
+
+# One word per speed, on the ground and in the air, for every mount's tooltip (Chris, 2026-12-27; the internal repo's client-patches/tools/build_mount_tooltips.py says the same of the stock mounts).
+GROUND_WORD = {0: "very slow", 30: "slow", 60: "fast", 100: "very fast", 130: "extremely fast"}
+FLIGHT_WORD = {60: "slow", 150: "fast", 280: "very fast", 310: "extremely fast"}
+
+
+def speed_text(ground, flight=0):
+    """The sentence that names a mount's speeds; %% is a percent sign, since the name is filled in later."""
+    word = FLIGHT_WORD[flight] if flight else GROUND_WORD[ground]
+    where = ("+%d%%%% in the air, " % flight if flight else "") + "+%d%%%% on the ground" % ground
+    return "This is %s %s %smount (%s)." % ("an" if word[0] in "aeiou" else "a", word, "flying " if flight else "", where)
+
+
 TIERS = {
-    "ground": dict(spell=SPELL_GROUND, rank=RIDING_JOURNEYMAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast mount."),
-    "flyer": dict(spell=SPELL_FLYER, rank=RIDING_ARTISAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast mount. It can only be summoned where flying mounts can fly."),
-    "scaling": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT,), text="Summons and dismisses a rideable %s. This mount changes its speed depending on your Riding skill."),
-    "scaling flyer": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT, FLYER_SCRIPT), text="Summons and dismisses a rideable %s. This mount changes its speed depending on your Riding skill and can fly where flying mounts can fly."),
+    "ground": dict(spell=SPELL_GROUND, rank=RIDING_JOURNEYMAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast mount (+100%% on the ground)."),
+    "flyer": dict(spell=SPELL_FLYER, rank=RIDING_ARTISAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast flying mount (+280%% in the air, +100%% on the ground). " + ONLY_FLYING),
+    "scaling": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT,), text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+60%% or +100%% on the ground)."),
+    "scaling flyer": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT, FLYER_SCRIPT), text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+150%% or +280%% in the air where flying mounts can fly, +60%% or +100%% on the ground)."),
 }
 
 
@@ -63,13 +77,12 @@ def check_scaling(rows, scaling):
         raise SystemExit("data/scaling.tsv: not a mount of the collection: %s" % ", ".join(map(str, bad)))
 
 
-# data/traits.tsv: the mounts that are not +100% on the ground or +280% in the air, or can do more. Columns id, name (only for people), ground, flight, swim (percent, empty for the tier's own speed or stock swimming), and traits (comma list of TRAITS).
+# data/traits.tsv: the mounts that are not +100% on the ground or +280% in the air, or can do more. A flyer without a ground speed of its own runs at +100%, or +60% when it flies at +150% or less, as the stock ones do. Columns id, name (only for people), ground, flight, swim (percent, empty for the tier's own speed or stock swimming), and traits (comma list of TRAITS).
 # The speeds allowed, with the riding skill the teaching item asks for. Up to +30% a mount needs no riding skill, so any character can learn it.
-GROUND_RANK = {0: 0, 30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 150: RIDING_ARTISAN, 280: RIDING_ARTISAN, 310: RIDING_ARTISAN}
+GROUND_RANK = {0: 0, 30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 130: RIDING_ARTISAN}
 FLIGHT_RANK = {60: RIDING_EXPERT, 150: RIDING_EXPERT, 280: RIDING_ARTISAN, 310: RIDING_ARTISAN}
 SWIM = (30, 100, 150, 280)
 TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute"}
-FAST_SCRIPT = "spell_retail_mounts_fast"        # +100% at most below Artisan Riding and in battlegrounds and arenas
 SWIM_SCRIPT = "spell_retail_mounts_swim_%d"
 F_GROUND, F_FLIGHT, F_FLYER_GROUND, F_INTERRUPT = 81, 81, 82, 32  # EffectBasePoints of the speed effects (ground template, flyer template), AuraInterruptFlags
 
@@ -96,8 +109,6 @@ def check_traits(rows, scaling, traits):
         problem = None
         if kind.get(row_id, "pet") == "pet" or row_id in scaling:
             problem = "not a ground or flyer mount of the collection"
-        elif kind[row_id] == "flyer" and t["ground"] is not None:
-            problem = "a flyer's ground speed stays +100%"
         elif kind[row_id] == "mount" and t["flight"] is not None:
             problem = "a ground mount has no flight speed"
         elif t["ground"] not in (None, *GROUND_RANK) or t["flight"] not in (None, *FLIGHT_RANK) or t["swim"] not in (None, *SWIM):
@@ -114,27 +125,28 @@ def rule_of(tier, trait=None):
     if not trait:
         return rule
     flyer = tier == "flyer"
-    ground = 100 if trait["ground"] is None else trait["ground"]
     flight = (280 if trait["flight"] is None else trait["flight"]) if flyer else 0
+    ground = trait["ground"]
+    if ground is None:
+        ground = 60 if flyer and flight <= 150 else 100
     scripts, text, fields = [], ["Summons and dismisses a rideable %s."], {}
     if flyer:
         fields[F_FLIGHT] = flight - 1
         rule["rank"] = FLIGHT_RANK[flight]
-        text.append("Flies at +%d%%%% speed. It can only be summoned where flying mounts can fly." % flight)
+        fields[F_FLYER_GROUND] = ground - 1
     else:
         fields[F_GROUND] = ground - 1
         rule["rank"] = GROUND_RANK[ground]
-        text.append("Runs at +%d%%%% speed." % ground if ground else "No faster than on foot.")
-        if ground > 100:
-            scripts.append(FAST_SCRIPT)
-            text.append("At most +100%% in battlegrounds and arenas.")
+    text.append(speed_text(ground, flight))
     if trait["swim"]:
         scripts.append(SWIM_SCRIPT % trait["swim"])
-        text.append("Swims at +%d%%%% speed." % trait["swim"])
+        text.append("It swims at +%d%%%%." % trait["swim"])
     if trait["swim"] or "waterwalk" in trait["traits"]:
         fields[F_INTERRUPT] = 0  # water does not dismount the rider
-    for name, words in (("waterwalk", "Walks on water."), ("slowfall", "Falls slowly."), ("parachute", "Opens a parachute when you dismount in the air.")):
+    for name, words in (("waterwalk", "It walks on water."), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air.")):
         if name in trait["traits"]:
             scripts.append(TRAIT_SCRIPTS[name])
             text.append(words)
+    if flyer:
+        text.append(ONLY_FLYING)
     return dict(rule, scripts=tuple(scripts), text=" ".join(text), fields=fields)

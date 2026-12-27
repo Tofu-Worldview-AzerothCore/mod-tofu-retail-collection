@@ -3,16 +3,14 @@
  *
  * A summon spell has three effects and the mounted aura takes one, so everything else a mount can do comes from the scripts below, each named on the spell in spell_script_names:
  * - spell_retail_mounts_scaling: +60% on the ground below Journeyman Riding (150), like a stock apprentice mount.
- * - spell_retail_mounts_fast: a mount faster than +100% runs at +100% at most below Artisan Riding (300), and in battlegrounds and arenas.
  * - spell_retail_mounts_swim_<n>, _water_walk, _slow_fall: while the mount is up the rider also has a hidden server-only aura (900091 to 900096, data/sql/db-world/mod_retail_collection_traits.sql). The client learns of its effect from the core's own speed, water walk, and feather fall packets, and shows no buff.
  * - spell_retail_mounts_parachute: getting off in the air opens the stock parachute (45472, the one the core uses over Dalaran).
  *
- * The ground speed is worked out when the mount is summoned and again when the rider changes map.
+ * A mount has one ground speed, the same everywhere (Chris, 2026-12-27).
  *
  * Released under the MIT License.
  */
 
-#include "Map.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuraEffects.h"
@@ -24,11 +22,7 @@
 namespace
 {
     constexpr uint16 RIDING_SKILL_JOURNEYMAN = 150;
-    constexpr uint16 RIDING_SKILL_ARTISAN = 300;
-    constexpr int32 APPRENTICE_MOUNT_SPEED = 60;   // +60%, a stock apprentice mount
-    constexpr int32 JOURNEYMAN_MOUNT_SPEED = 100;  // +100%, a stock epic ground mount
-
-    constexpr char const* FAST_SCRIPT = "spell_retail_mounts_fast";
+    constexpr int32 APPRENTICE_MOUNT_SPEED = 60;  // +60%, a stock apprentice mount
 
     // Server-only auras (spell_dbc), one effect each.
     constexpr uint32 SPELL_SWIM_30 = 900091;
@@ -60,31 +54,6 @@ class spell_retail_mounts_scaling : public AuraScript
     void Register() override
     {
         DoEffectCalcAmount += AuraEffectCalcAmountFn(spell_retail_mounts_scaling::CalculateSpeed, EFFECT_ALL, SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED);
-    }
-};
-
-class spell_retail_mounts_fast : public AuraScript
-{
-    PrepareAuraScript(spell_retail_mounts_fast);
-
-    void CalculateSpeed(AuraEffect const* aurEff, int32& amount, bool& canBeRecalculated)
-    {
-        canBeRecalculated = true;
-
-        Unit* caster = aurEff->GetCaster();
-        Player* player = caster ? caster->ToPlayer() : nullptr;
-        if (!player || amount <= JOURNEYMAN_MOUNT_SPEED)
-            return;
-
-        // no map yet while a saved mount aura is loaded at login; the map hook below comes after it
-        Map* map = player->FindMap();
-        if (player->GetPureSkillValue(SKILL_RIDING) < RIDING_SKILL_ARTISAN || (map && map->IsBattlegroundOrArena()))
-            amount = JOURNEYMAN_MOUNT_SPEED;
-    }
-
-    void Register() override
-    {
-        DoEffectCalcAmount += AuraEffectCalcAmountFn(spell_retail_mounts_fast::CalculateSpeed, EFFECT_ALL, SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED);
     }
 };
 
@@ -163,30 +132,9 @@ class spell_retail_mounts_parachute : public AuraScript
     }
 };
 
-// Riding into or out of a battleground, or logging in on a fast mount.
-class RetailMountsPlayerScript : public PlayerScript
-{
-public:
-    RetailMountsPlayerScript() : PlayerScript("RetailMountsPlayerScript", { PLAYERHOOK_ON_MAP_CHANGED }) { }
-
-    void OnPlayerMapChanged(Player* player) override
-    {
-        if (!player->IsMounted())
-            return;
-
-        for (AuraEffect* effect : player->GetAuraEffectsByType(SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED))
-            if (effect->GetBase()->GetScriptByName(FAST_SCRIPT))
-            {
-                effect->RecalculateAmount();
-                return;  // the change may reorder the list
-            }
-    }
-};
-
 void AddRetailMountsScripts()
 {
     RegisterSpellScript(spell_retail_mounts_scaling);
-    RegisterSpellScript(spell_retail_mounts_fast);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_30", SPELL_SWIM_30);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_100", SPELL_SWIM_100);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_150", SPELL_SWIM_150);
@@ -194,5 +142,4 @@ void AddRetailMountsScripts()
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_water_walk", SPELL_WATER_WALK);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_slow_fall", SPELL_SLOW_FALL);
     RegisterSpellScript(spell_retail_mounts_parachute);
-    new RetailMountsPlayerScript();
 }
