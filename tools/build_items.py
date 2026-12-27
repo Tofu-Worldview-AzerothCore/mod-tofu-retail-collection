@@ -30,7 +30,7 @@ built on --sound-dbc: the SoundEntries.dbc and CreatureSoundData.dbc the client 
 patch (z40's). The weather patch, which loads later and carries SoundEntries.dbc too, is built on
 this patch's copy.
 
-Tofu Worldview: every mount gets a riding tier (tools/tiers.py): a `mount` row is a stock epic ground mount (Journeyman Riding), a `flyer` row a stock epic flying mount (Artisan Riding, flying areas only), and the ids in data/scaling.tsv scale with riding skill from Apprentice Riding (a scaling flyer also flies through wow-mod-retail-pets' flyer script, spell_retail_pets_flyer).
+Tofu Worldview: every mount gets a riding tier (tools/tiers.py): a `mount` row is a stock epic ground mount (Journeyman Riding), a `flyer` row a stock epic flying mount (Artisan Riding, flying areas only), data/traits.tsv gives single mounts another speed or something they can do, and the ids in data/scaling.tsv scale with riding skill from Apprentice Riding (a scaling flyer also flies through wow-mod-retail-pets' flyer script, spell_retail_pets_flyer).
 
 The creatures wear wow-mod-retail-library's looks (the `displays` column, at random when there are
 several, like retail's breeds and faction colours), so the server needs that module and the client
@@ -118,12 +118,14 @@ def load_collection(path, scaling_path=tiers.SCALING):
         sys.exit("%s: two rows share an id" % path)
     scaling = tiers.load_scaling(scaling_path)
     tiers.check_scaling(rows, scaling)
+    traits = tiers.load_traits()
+    tiers.check_traits(rows, scaling, traits)
     for r in rows:
         r["tier"] = tiers.tier_of(r["kind"], r["id"], scaling)
         if r["tier"]:
-            t = tiers.TIERS[r["tier"]]
+            t = tiers.rule_of(r["tier"], traits.get(r["id"]))
             flags, skill, _, bonding, bag, quality = r["k"]["item"]
-            r["k"] = dict(r["k"], spell=t["spell"], text=t["text"], item=(flags, skill, t["rank"], bonding, bag, quality))
+            r["k"] = dict(r["k"], spell=t["spell"], text=t["text"], fields=t["fields"], scripts=t["scripts"], item=(flags, skill if t["rank"] else 0, t["rank"], bonding, bag, quality))
     return rows
 
 
@@ -213,6 +215,8 @@ def patch_dbcs(files, rows, args, tmp):
     new_spells, new_icons = [], 0
     for r in rows:
         spell = list(templates[r["k"]["spell"]])
+        for field, value in r["k"].get("fields", {}).items():
+            spell[field] = value & 0xFFFFFFFF
         spell[0] = r["id"]
         spell[F_EFFECT_MISC] = r["id"]
         spell[F_ICON] = r["id"]
@@ -317,11 +321,8 @@ def inserts(f, head, lines):
         f.write(head + "\n" + ",\n".join(lines[i:i + SQL_CHUNK]) + ";\n")
 
 
-SCRIPTS_COMMENT = "-- Scaling mounts (data/scaling.tsv) change ground speed by riding skill (this module's script); scaling flyers also fly by wow-mod-retail-pets' script.\n"
-
-
 def script_rows(rows):
-    return ["(%d, %s)" % (r["id"], sql_str(s)) for r in rows if r["tier"] for s in tiers.TIERS[r["tier"]]["scripts"]]
+    return ["(%d, %s)" % (r["id"], sql_str(s)) for r in rows if r["tier"] for s in r["k"]["scripts"]]
 
 
 def write_sql(path, rows, new_spells):
@@ -362,7 +363,7 @@ def write_sql(path, rows, new_spells):
         f.write("DELETE FROM `skilllineability_dbc` WHERE `ID` BETWEEN %d AND %d;\n" % BLOCK)
         inserts(f, "INSERT INTO `skilllineability_dbc` (`ID`, `SkillLine`, `Spell`, `RaceMask`, `ClassMask`, `ExcludeRace`, `ExcludeClass`, `MinSkillLineRank`, `SupercededBySpell`, `AcquireMethod`, `TrivialSkillLineRankHigh`, `TrivialSkillLineRankLow`, `CharacterPoints_1`, `CharacterPoints_2`) VALUES",
                 ["(%d, %d, %d, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)" % (r["id"], r["k"]["skill"], r["id"]) for r in rows])
-        f.write(SCRIPTS_COMMENT)
+        f.write(tiers.SCRIPTS_COMMENT)
         f.write("DELETE FROM `spell_script_names` WHERE `spell_id` BETWEEN %d AND %d;\n" % BLOCK)
         scripts = script_rows(rows)
         if scripts:

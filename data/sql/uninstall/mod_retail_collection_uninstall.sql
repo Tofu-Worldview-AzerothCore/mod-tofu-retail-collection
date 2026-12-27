@@ -9,3 +9,5 @@ DELETE FROM `skilllineability_dbc` WHERE `ID` BETWEEN 400000 AND 419999;
 DELETE FROM `spell_dbc` WHERE `ID` BETWEEN 400000 AND 419999;
 DELETE FROM `creature_template_model` WHERE `CreatureID` BETWEEN 400000 AND 419999;
 DELETE FROM `creature_template` WHERE `entry` BETWEEN 400000 AND 419999;
+-- Tofu Worldview: the hidden auras of data/traits.tsv.
+DELETE FROM `spell_dbc` WHERE `ID` BETWEEN 900091 AND 900096;

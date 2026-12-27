@@ -6,16 +6,17 @@ Every mount row of data/collection.tsv gets one tier:
 - flyer    a stock epic flying mount: +280% flight and +100% ground speed, Artisan Riding (300), summoned only where flying mounts can fly (the area check of SPELL_ATTR4_ONLY_FLYING_AREAS, which also asks the server's flying rules, such as mod-fly-in-old-world). Its spell copies Swift Blue Gryphon (32242).
 - scaling  the special ones listed in data/scaling.tsv: Apprentice Riding (75), +60% on the ground below Journeyman Riding and +100% from it (this module's script spell_retail_mounts_scaling); a scaling row of kind "flyer" also flies like retail's mounts through wow-mod-retail-pets' flyer script (+150% with Expert, +280% with Artisan Riding, where flying mounts can fly). Its spell copies Amani War Bear (43688).
 
-The row's kind ("mount" or "flyer", from the collection) picks ground or flyer unless the id is in data/scaling.tsv. build_items.py builds the spells and items from these rules; retier_sql.py applies the same rules to the module's SQL when the client patch tools are not at hand.
+The row's kind ("mount" or "flyer", from the collection) picks ground or flyer unless the id is in data/scaling.tsv. data/traits.tsv then changes single mounts of the ground and flyer tiers: their ground, flight, and swim speed, and what else they can do (rule_of below; Chris, 2026-12-26). build_items.py builds the spells and items from these rules; retier_sql.py applies the same rules to the module's SQL when the client patch tools are not at hand.
 """
 import csv
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCALING = os.path.join(HERE, "..", "data", "scaling.tsv")
+TRAITS = os.path.join(HERE, "..", "data", "traits.tsv")
 
 SKILL_RIDING = 762
-RIDING_APPRENTICE, RIDING_JOURNEYMAN, RIDING_ARTISAN = 75, 150, 300
+RIDING_APPRENTICE, RIDING_JOURNEYMAN, RIDING_EXPERT, RIDING_ARTISAN = 75, 150, 225, 300
 
 SPELL_GROUND = 43688  # Amani War Bear: mounted aura (effect 0) and +100% mounted speed (effect 1)
 SPELL_FLYER = 32242   # Swift Blue Gryphon: mounted aura (effect 0), +280% flight (effect 1), +100% mounted speed (effect 2)
@@ -26,6 +27,8 @@ SCALING_SCRIPT = "spell_retail_mounts_scaling"  # this module: +60% ground speed
 # The Spell.dbc fields where Swift Blue Gryphon differs from Amani War Bear, other than the fields build_items.py sets on every row (id, creature, visual, icon, strings). Read from the stock 3.3.5a Spell.dbc (build 12340) on 2026-12-19; build_items.py checks it against the patch it builds on.
 #   8 AttributesEx4 (SPELL_ATTR4_ONLY_FLYING_AREAS), 11 AttributesEx7, 32 AuraInterruptFlags, 73 Effect[2] (apply aura), 76 EffectDieSides[2], 81 EffectBasePoints[1], 82 EffectBasePoints[2], 88 EffectImplicitTargetA[2] (caster), 96 EffectApplyAuraName[1] (mounted flight speed), 97 EffectApplyAuraName[2] (mounted speed), 231 EffectBonusMultiplier[2] (1.0)
 FLYER_FROM_GROUND = {8: 67108864, 11: 512, 32: 128, 73: 6, 76: 1, 81: 279, 82: 99, 88: 1, 96: 207, 97: 32, 231: 1065353216}
+
+SCRIPTS_COMMENT = "-- Mount scripts of this module: scaling mounts (data/scaling.tsv), and the speeds, swimming, water walking, slow fall, and parachutes of data/traits.tsv. A scaling flyer also has wow-mod-retail-pets' flyer script.\n"
 
 TIERS = {
     "ground": dict(spell=SPELL_GROUND, rank=RIDING_JOURNEYMAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast mount."),
@@ -58,3 +61,80 @@ def check_scaling(rows, scaling):
     bad = sorted(scaling - mounts)
     if bad:
         raise SystemExit("data/scaling.tsv: not a mount of the collection: %s" % ", ".join(map(str, bad)))
+
+
+# data/traits.tsv: the mounts that are not +100% on the ground or +280% in the air, or can do more. Columns id, name (only for people), ground, flight, swim (percent, empty for the tier's own speed or stock swimming), and traits (comma list of TRAITS).
+# The speeds allowed, with the riding skill the teaching item asks for. Up to +30% a mount needs no riding skill, so any character can learn it.
+GROUND_RANK = {0: 0, 30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 150: RIDING_ARTISAN, 280: RIDING_ARTISAN, 310: RIDING_ARTISAN}
+FLIGHT_RANK = {60: RIDING_EXPERT, 150: RIDING_EXPERT, 280: RIDING_ARTISAN, 310: RIDING_ARTISAN}
+SWIM = (30, 100, 150, 280)
+TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute"}
+FAST_SCRIPT = "spell_retail_mounts_fast"        # +100% at most below Artisan Riding and in battlegrounds and arenas
+SWIM_SCRIPT = "spell_retail_mounts_swim_%d"
+F_GROUND, F_FLIGHT, F_FLYER_GROUND, F_INTERRUPT = 81, 81, 82, 32  # EffectBasePoints of the speed effects (ground template, flyer template), AuraInterruptFlags
+
+
+def load_traits(path=TRAITS):
+    """data/traits.tsv as {id: {ground, flight, swim (int or None), traits (list)}}."""
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            row_id = int(r["id"])
+            if row_id in out:
+                raise SystemExit("data/traits.tsv: %d is listed twice" % row_id)
+            out[row_id] = {k: int(r[k]) if r[k] else None for k in ("ground", "flight", "swim")}
+            out[row_id]["traits"] = [t for t in r["traits"].split(",") if t]
+    return out
+
+
+def check_traits(rows, scaling, traits):
+    """Every row of data/traits.tsv must be a ground or flyer mount with speeds and traits this file knows."""
+    kind = {r["id"]: r["kind"] for r in rows}
+    for row_id, t in traits.items():
+        problem = None
+        if kind.get(row_id, "pet") == "pet" or row_id in scaling:
+            problem = "not a ground or flyer mount of the collection"
+        elif kind[row_id] == "flyer" and t["ground"] is not None:
+            problem = "a flyer's ground speed stays +100%"
+        elif kind[row_id] == "mount" and t["flight"] is not None:
+            problem = "a ground mount has no flight speed"
+        elif t["ground"] not in (None, *GROUND_RANK) or t["flight"] not in (None, *FLIGHT_RANK) or t["swim"] not in (None, *SWIM):
+            problem = "a speed that is not one of the allowed ones"
+        elif not set(t["traits"]) <= set(TRAIT_SCRIPTS):
+            problem = "an unknown trait"
+        if problem:
+            raise SystemExit("data/traits.tsv: %d: %s" % (row_id, problem))
+
+
+def rule_of(tier, trait=None):
+    """What a mount of this tier gets: spell (the template), rank (riding skill of the item), scripts, text (its description, %s the name), and fields (Spell.dbc fields that differ from the template)."""
+    rule = dict(TIERS[tier], fields={})
+    if not trait:
+        return rule
+    flyer = tier == "flyer"
+    ground = 100 if trait["ground"] is None else trait["ground"]
+    flight = (280 if trait["flight"] is None else trait["flight"]) if flyer else 0
+    scripts, text, fields = [], ["Summons and dismisses a rideable %s."], {}
+    if flyer:
+        fields[F_FLIGHT] = flight - 1
+        rule["rank"] = FLIGHT_RANK[flight]
+        text.append("Flies at +%d%%%% speed. It can only be summoned where flying mounts can fly." % flight)
+    else:
+        fields[F_GROUND] = ground - 1
+        rule["rank"] = GROUND_RANK[ground]
+        text.append("Runs at +%d%%%% speed." % ground if ground else "No faster than on foot.")
+        if ground > 100:
+            scripts.append(FAST_SCRIPT)
+            text.append("At most +100%% in battlegrounds and arenas.")
+    if trait["swim"]:
+        scripts.append(SWIM_SCRIPT % trait["swim"])
+        text.append("Swims at +%d%%%% speed." % trait["swim"])
+    if trait["swim"] or "waterwalk" in trait["traits"]:
+        fields[F_INTERRUPT] = 0  # water does not dismount the rider
+    for name, words in (("waterwalk", "Walks on water."), ("slowfall", "Falls slowly."), ("parachute", "Opens a parachute when you dismount in the air.")):
+        if name in trait["traits"]:
+            scripts.append(TRAIT_SCRIPTS[name])
+            text.append(words)
+    return dict(rule, scripts=tuple(scripts), text=" ".join(text), fields=fields)

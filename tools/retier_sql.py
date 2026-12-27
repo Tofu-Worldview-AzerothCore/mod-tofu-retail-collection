@@ -3,7 +3,7 @@
 
     python3 tools/retier_sql.py [--sql data/sql/db-world/mod_retail_collection.sql]
 
-For every mount row it rewrites, from the row's tier: the summon spell's fields that differ between the ground template (Amani War Bear) and the flyer template (Swift Blue Gryphon), its description, the teaching item's RequiredSkillRank, and the whole spell_script_names block. Everything else (creatures, looks, visuals, icons, pets) is kept as it is. Running it again changes nothing. build_items.py writes the same SQL when it runs with --sql.
+For every mount row it rewrites, from the row's tier: the summon spell's fields that differ between the ground template (Amani War Bear) and the flyer template (Swift Blue Gryphon), the speeds of data/traits.tsv, its description, the teaching item's RequiredSkill and RequiredSkillRank, and the whole spell_script_names block. Everything else (creatures, looks, visuals, icons, pets) is kept as it is. Running it again changes nothing. build_items.py writes the same SQL when it runs with --sql.
 """
 import argparse
 import csv
@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 COLLECTION = os.path.join(HERE, "..", "data", "collection.tsv")
 SQL = os.path.join(HERE, "..", "data", "sql", "db-world", "mod_retail_collection.sql")
 F_DESCRIPTION = 170
+ITEM_SKILL = 10  # RequiredSkill in the module's item_template column list
 ITEM_RANK = 11  # RequiredSkillRank in the module's item_template column list
 GROUND_VALUES = {i: 0 for i in tiers.FLYER_FROM_GROUND}  # Amani War Bear's values of those fields
 GROUND_VALUES.update({81: 99, 96: 32})
@@ -82,6 +83,9 @@ def main():
     tiers.check_scaling(rows, scaling)
     tier = {r["id"]: tiers.tier_of(r["kind"], r["id"], scaling) for r in rows}
     name = {r["id"]: r["name"] for r in rows}
+    traits = tiers.load_traits()
+    tiers.check_traits(rows, scaling, traits)
+    rule = {i: tiers.rule_of(t, traits.get(i)) for i, t in tier.items() if t}
 
     lines = open(args.sql, encoding="utf-8").readlines()
     out, section, changed, seen_spells, seen_items = [], None, 0, set(), set()
@@ -94,16 +98,16 @@ def main():
             section = "item"
         elif line.startswith("INSERT INTO") or line.startswith("DELETE") or line.startswith("--"):
             section = None
-        if line.startswith("-- Flyers fly by") or line.startswith("-- Scaling mounts (data/scaling.tsv)"):
+        if line.startswith("-- Flyers fly by") or line.startswith(("-- Scaling mounts (data/scaling.tsv)", "-- Mount scripts")):
             # the script block: its comment, DELETE, and INSERTs, up to the blank line
             j = i + 1
             while j < len(lines) and lines[j].strip():
                 j += 1
             block = [tiers_comment(), "DELETE FROM `spell_script_names` WHERE `spell_id` BETWEEN 400000 AND 419999;\n"]
-            scripts = ["(%d, %s)" % (r["id"], sql_str(s)) for r in rows if tier[r["id"]] for s in tiers.TIERS[tier[r["id"]]]["scripts"]]
+            scripts = ["(%d, %s)" % (r["id"], sql_str(s)) for r in rows if tier[r["id"]] for s in rule[r["id"]]["scripts"]]
             for k in range(0, len(scripts), 500):
                 block.append("INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES\n" + ",\n".join(scripts[k:k + 500]) + ";\n")
-            if block != lines[i:j]:
+            if "".join(block) != "".join(lines[i:j]):
                 changed += 1
             out.extend(block)
             i = j
@@ -116,13 +120,15 @@ def main():
                 new = list(values)
                 if section == "spell":
                     seen_spells.add(row_id)
-                    want = tiers.FLYER_FROM_GROUND if tiers.TIERS[t]["spell"] == tiers.SPELL_FLYER else GROUND_VALUES
+                    want = dict(tiers.FLYER_FROM_GROUND if rule[row_id]["spell"] == tiers.SPELL_FLYER else GROUND_VALUES)
+                    want.update(rule[row_id]["fields"])
                     for f, v in want.items():
                         new[f] = spell_value(f, v)
-                    new[F_DESCRIPTION] = sql_str(tiers.TIERS[t]["text"] % name[row_id])
+                    new[F_DESCRIPTION] = sql_str(rule[row_id]["text"] % name[row_id])
                 else:
                     seen_items.add(row_id)
-                    new[ITEM_RANK] = str(tiers.TIERS[t]["rank"])
+                    new[ITEM_RANK] = str(rule[row_id]["rank"])
+                    new[ITEM_SKILL] = str(tiers.SKILL_RIDING if rule[row_id]["rank"] else 0)
                 if new != values:
                     line = join_tuple(new, line)
                     changed += 1
@@ -134,11 +140,11 @@ def main():
         sys.exit("%s: %d mount spells and %d mount items found, the collection has %d mounts" % (args.sql, len(seen_spells), len(seen_items), len(mounts)))
     with open(args.sql, "w", encoding="utf-8", newline="") as f:
         f.writelines(out)
-    print("%s: %d lines changed; %d mounts (%s)" % (args.sql, changed, len(mounts), ", ".join("%s %d" % (t, sum(1 for v in tier.values() if v == t)) for t in tiers.TIERS)))
+    print("%s: %d lines changed; %d mounts, %d with traits (%s)" % (args.sql, changed, len(mounts), len(traits), ", ".join("%s %d" % (t, sum(1 for v in tier.values() if v == t)) for t in tiers.TIERS)))
 
 
 def tiers_comment():
-    return "-- Scaling mounts (data/scaling.tsv) change ground speed by riding skill (this module's script); scaling flyers also fly by wow-mod-retail-pets' script.\n"
+    return tiers.SCRIPTS_COMMENT
 
 
 if __name__ == "__main__":

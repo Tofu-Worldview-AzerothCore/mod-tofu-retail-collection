@@ -18,7 +18,7 @@ them fly) and 1,975 companion pets.
 
 ## Riding tiers (Tofu Worldview fork)
 
-This fork (branch `tofu` of cdenq/wow-tofuworld-retail-mounts, deployed as `mod-retail-collection`) makes the mounts behave like stock 3.3.5a mounts. Every mount row gets a tier from `tools/tiers.py`:
+This fork (branch `tofu` of cdenq/wow-tofuworld-retail-mounts, deployed as `mod-retail-collection`) makes the mounts behave like stock 3.3.5a mounts, with other speeds and abilities for some. Every mount row gets a tier from `tools/tiers.py`:
 
 | Tier | Which rows | Speed | Riding needed | Spell copies |
 |---|---|---|---|---|
@@ -28,7 +28,9 @@ This fork (branch `tofu` of cdenq/wow-tofuworld-retail-mounts, deployed as `mod-
 
 - To make a mount scaling, add its id and name to `data/scaling.tsv` (tab-separated, header `id	name`), then run `python3 tools/retier_sql.py` to rewrite the module SQL and commit both. The client patch picks the change up the next time `build_items.py` runs.
 - `tools/retier_sql.py` applies the tiers to `data/sql/db-world/mod_retail_collection.sql` in place (spell fields, descriptions, item riding requirement, spell_script_names), without the client or the retail cache; `build_items.py` writes the same rows when it runs with `--sql`.
-- The scaling speed is the spell script `spell_retail_mounts_scaling` (`src/RetailMountsScaling.cpp`).
+- `data/traits.tsv` changes single ground mounts and flyers: ground speed (0, 30, 60, 150, 280, or 310), flight speed (60, 150, or 310), swim speed (30, 100, 150, or 280), and traits (`waterwalk`, `slowfall`, `parachute`). An empty speed is the tier's own. The riding the item asks for follows the speed: none up to +30%, Apprentice for +60%, Artisan above +100%; in the air Expert up to +150%, Artisan above. After a change run `python3 tools/retier_sql.py` and commit both.
+- A mount faster than +100% on the ground runs at +100% at most below Artisan Riding and in battlegrounds and arenas.
+- The spell scripts behind all this are in `src/RetailMountsRide.cpp`, their hidden auras in `data/sql/db-world/mod_retail_collection_traits.sql`.
 - The item's riding requirement is what account-wide mount sharing reads (mod-account-bound), so a character only gets a mount it can ride.
 
 ## How they work

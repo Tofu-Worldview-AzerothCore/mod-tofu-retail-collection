@@ -1,0 +1,468 @@
+id	name	ground	flight	swim	traits
+400032	Bengal Tiger	150			
+400373	Vashj'ir Seahorse	60		150	
+400388	Goblin Trike	60			
+400389	Goblin Turbo-Trike	60			
+400396	Drake of the South Wind		310		
+400410	Armored Razzashi Raptor	150			
+400411	Swift Zulian Panther	150			
+400415	Pureblood Fire Hawk		310		
+400418	Savage Raptor	150			
+400419	Amani Battle Bear	150			
+400420	Subdued Seahorse			280	
+400424	Vicious Gladiator's Twilight Drake		310		
+400425	Flametalon of Alysrazor	310			slowfall
+400426	Swift Shorestrider	150			waterwalk
+400428	Ruthless Gladiator's Twilight Drake		310		
+400430	Swift Springstrider				slowfall
+400432	White Riding Camel	150			
+400435	Mountain Horse	60			
+400436	Swift Mountain Horse	60			
+400442	Blazing Drake		310		
+400444	Life-Binder's Handmaiden		310		
+400445	Experiment 12-B		310		
+400449	Azure Water Strider				waterwalk
+400450	Pandaren Kite		60		
+400452	Green Dragon Turtle	30		100	
+400453	Great Red Dragon Turtle	60		100	
+400467	Cataclysmic Gladiator's Twilight Drake		310		
+400469	Depleted-Kyparium Rocket				parachute
+400470	Geosynchronous World Spinner		60		parachute
+400471	Onyx Cloud Serpent		150		
+400473	Heavenly Onyx Cloud Serpent		310		
+400476	Yu'lei, Daughter of Jade		150		
+400478	Astral Cloud Serpent		310		
+400479	Azure Riding Crane				slowfall
+400480	Golden Riding Crane				slowfall
+400481	Regal Riding Crane				slowfall
+400482	Jungle Riding Crane				slowfall
+400488	Crimson Water Strider				waterwalk
+400492	Black Dragon Turtle	30		100	
+400493	Blue Dragon Turtle	30		100	
+400494	Brown Dragon Turtle	30		100	
+400495	Purple Dragon Turtle	30		100	
+400496	Red Dragon Turtle	30		100	
+400497	Great Green Dragon Turtle	60		100	
+400498	Great Black Dragon Turtle	60		100	
+400499	Great Blue Dragon Turtle	60		100	
+400500	Great Brown Dragon Turtle	60		100	
+400501	Great Purple Dragon Turtle	60		100	
+400503	Crimson Pandaren Phoenix		310		
+400509	Red Flying Cloud		60		
+400515	Son of Galleon	280			
+400516	Pandaren Kite		60		
+400518	Ashen Pandaren Phoenix		310		
+400519	Emerald Pandaren Phoenix		310		
+400520	Violet Pandaren Phoenix		310		
+400521	Jade Pandaren Kite		60		
+400522	Sky Golem				parachute
+400528	Grand Gryphon		150		
+400529	Grand Wyvern		150		
+400531	Spawn of Horridon	310			
+400533	Cobalt Primordial Direhorn	280			
+400537	Bone-White Primal Raptor	60			
+400541	Malevolent Gladiator's Cloud Serpent		310		
+400542	Thundering Cobalt Cloud Serpent		310		
+400543	Clutch of Ji-Kun		310		
+400550	Brawler's Burly Mushan Beast	150			
+400552	Ironbound Wraithcharger		150		
+400558	Kor'kron War Wolf	280			
+400559	Kor'kron Juggernaut	280			
+400562	Tyrannical Gladiator's Cloud Serpent		310		
+400563	Grievous Gladiator's Cloud Serpent		310		
+400564	Prideful Gladiator's Cloud Serpent		310		
+400606	Core Hound	150			
+400608	Witherhide Cliffstomper	60			slowfall
+400609	Trained Icehoof	60			
+400613	Ironhoof Destroyer	280			
+400615	Trained Meadowstomper	60			
+400618	Armored Irontusk	60			
+400620	Rocktusk Battleboar	60			
+400621	Armored Frostboar	60			
+400628	Trained Rocktusk	60			
+400629	Trained Riverwallow	60		100	
+400630	Sapphire Riverbeast			100	
+400631	Mudback Riverbeast			100	
+400632	Mosshide Riverwallow	60		100	
+400633	Hellfire Infernal	310			
+400634	Solar Spirehawk		310		
+400637	Trained Silverpelt	60			
+400644	Armored Frostwolf	60			
+400645	Ironside Warwolf	60			
+400647	Trained Snarler	60			
+400656	Llothien Prowler	60			
+400663	Bloodfang Widow	60			
+400751	Felsteel Annihilator		310		
+400759	Primal Gladiator's Felblood Gronnling	280			
+400760	Wild Gladiator's Felblood Gronnling	280			
+400761	Warmongering Gladiator's Felblood Gronnling	280			
+400763	Illidari Felstalker	150			
+400764	Grove Warden		310		
+400778	Eclipse Dragonhawk		150		
+400781	Infinite Timereaver		150		
+400791	Felblaze Infernal	310			
+400793	Predatory Bloodgazer	60			
+400794	Brilliant Direbeak	60			
+400795	Snowfeather Hunter	60			
+400796	Viridian Sharptalon	60			
+400800	Brinedeep Bottom-Feeder			100	
+400838	Fathom Dweller	150		150	
+400845	Mechanized Lumber Extractor		150		
+400847	Arcadian War Turtle	30		100	
+400848	Vindictive Gladiator's Storm Dragon		310		
+400849	Fearless Gladiator's Storm Dragon		310		
+400850	Cruel Gladiator's Storm Dragon		310		
+400851	Ferocious Gladiator's Storm Dragon		310		
+400852	Fierce Gladiator's Storm Dragon		310		
+400853	Dominant Gladiator's Storm Dragon		310		
+400855	Darkwater Skate			150	
+400860	Archmage's Prismatic Disc		150		
+400875	Midnight	150			
+400878	Brawler's Burly Basilisk	150			
+400881	Arcanist's Manasaber		150		
+400899	Abyss Worm		310		
+400900	Vicious War Turtle	30		100	
+400901	Vicious War Turtle	30		100	
+400905	Leywoven Flying Carpet		150		
+400937	Black Qiraji War Tank	310			
+400948	Demonic Gladiator's Storm Dragon		310		
+400954	Shackled Ur'zul		310		
+400959	Stormwind Skychaser				parachute
+400960	Orgrimmar Interceptor				parachute
+400962	Darkmoon Dirigible		60		parachute
+400971	Antoran Charhound		310		
+400978	Violet Spellwing		310		
+400982	Pond Nettle			100	
+400995	Sharkbait			150	
+400996	Seabraid Stallion	150		280	
+400997	Gilded Ravasaur	150			
+401012	Green Marsh Hopper	60		30	waterwalk
+401013	Honeyback Harvester		150		
+401028	Mecha-Mogul Mk2				parachute
+401030	Dread Gladiator's Proto-Drake		310		
+401031	Sinister Gladiator's Proto-Drake		310		
+401032	Notorious Gladiator's Proto-Drake		310		
+401035	Corrupted Gladiator's Proto-Drake		310		
+401039	Mighty Caravan Brutosaur	150			
+401040	Tomb Stalker	150			
+401050	Vicious War Riverbeast			100	
+401053	Underrot Crawg	150			
+401166	Great Sea Ray			150	
+401169	Surf Jelly			100	
+401179	Palehide Direhorn	60			
+401206	Blue Marsh Hopper	60		30	waterwalk
+401207	Yellow Marsh Hopper	60		30	waterwalk
+401208	Saltwater Seahorse			150	
+401219	Glacial Tidestorm		310		
+401220	Bruce	150			
+401227	Aerial Unit R-21/X				parachute
+401229	Rusty Mechanocrawler		150		
+401230	Unshackled Waveray			150	
+401231	Ankoan Waveray			150	
+401232	Azshari Bloatray		150		
+401237	Royal Snapdragon			100	
+401238	Snapback Scuttler			100	
+401242	Beastlord's Irontusk	60			
+401243	Beastlord's Warwolf	60			
+401250	Mollie	280			
+401255	Deepcoral Snapdragon	60		100	
+401256	Snapdragon Kelpstalker	60		100	
+401257	Silent Glider		150		
+401258	Fabious			280	
+401259	Silver Tidestallion			150	
+401260	Crimson Tidestallion	60		150	
+401262	Inkscale Deepseeker	60		280	
+401265	Uncorrupted Voidwing		310		
+401269	Swift Spectral Fathom Ray			150	
+401287	Explorer's Jungle Hopper				parachute
+401293	Ny'alotha Allseer		310		
+401299	Battle Gargon Vrednic	60			
+401302	Dreamlight Runestag	60			
+401303	Enchanted Dreamlight Runestag	60			
+401310	Horrid Dredwing		150		
+401312	Gargantuan Grrloc			30	
+401321	Wicked Swarmer		150		
+401332	Silky Shimmermoth		150		
+401363	Sinful Gladiator's Soul Eater		310		
+401364	War-Bred Tauralus	60			
+401368	Armored War-Bred Tauralus	60			
+401370	Armored Bonehoof Tauralus	60			
+401382	Inquisition Gargon	60			
+401385	Crypt Gargon	60			
+401393	Wild Glimmerfur Prowler	60			
+401395	Phalynx of Humility	60			
+401396	Phalynx of Courage	60			
+401397	Wildseed Cradle		60		
+401400	Eternal Phalynx of Courage	60			
+401405	Restoration Deathwalker		150		
+401415	Arboreal Gulper			30	
+401419	Sintouched Deathwalker		150		
+401434	Deepstar Aurelid		150	150	
+401436	Battle-Hardened Aquilon		150		
+401441	Bound Shadehound	150			
+401448	Serenade	30			
+401449	Lord of the Corpseflies		150		
+401451	Vicious War Croaker			30	
+401452	Vicious War Croaker			30	
+401458	Wandering Ancient	150			
+401467	Noble Bruffalon	60			
+401470	Liquid Hot Magma Slug	30			
+401471	Vengeance		310		
+401478	Skyskin Hornstrider	60			slowfall
+401480	Unchained Gladiator's Soul Eater		310		
+401486	Winter Wilderling		150		
+401491	Pale Gravewing		150		
+401495	Maldraxxian Corpsefly		150		
+401496	Regal Corpsefly		150		
+401497	Battlefield Swarmer		150		
+401500	Sanctum Gloomcharger	310			
+401503	Hand of Nilganihmaht	150			
+401520	Soultwisted Deathwalker		150		
+401521	Val'sharah Hippogryph		150		
+401532	Soaring Spelltome		310		
+401538	Bronze Helicid	30			
+401539	Unsuccessful Prototype Fleetpod			150	
+401540	Scarlet Helicid	30			
+401544	Wastewarped Deathwalker		150		
+401546	Iskaara Trader's Ottuk	60		150	
+401547	Goldplate Bufonid			30	
+401549	Shimmering Aurelid		150	150	
+401550	Depthstalker			150	
+401551	Cryptic Aurelid		150	150	
+401552	Carcinized Zerethsteed		310		
+401563	Highland Drake		150		
+401569	Patient Bufonid	60		30	
+401570	Prototype Leaper			30	
+401571	Russet Bufonid			30	
+401572	Cosmic Gladiator's Soul Eater		310		
+401579	Coral-Stalker Waveray			280	
+401582	Savage Green Battle Turtle	30		100	
+401587	Zereth Overseer		310		
+401588	Winding Slitherdrake		150		
+401589	Renewed Proto-Drake		150		
+401590	Windborne Velocidrake		150		
+401591	Cliffside Wylderdrake		150		
+401595	Cerulean Marsh Hopper			30	waterwalk
+401599	Eternal Gladiator's Soul Eater		310		
+401600	Elusive Emerald Hawkstrider	60			
+401602	Tuskarr Shoreglider			150	
+401603	Subterranean Magmammoth	60			
+401622	Stormhide Salamanther	60			
+401623	Seething Slug	30			
+401626	Shellack	30			
+401627	Gooey Snailemental	30			
+401629	Scrappy Worldsnail	0			
+401633	Bestowed Trawling Mammoth			100	
+401651	Bestowed Ottuk Vanguard			150	
+401653	Brown War Ottuk			150	
+401654	Otterworldly Ottuk Carrier			150	
+401655	Yellow War Ottuk			150	
+401656	Otto	150		100	
+401657	Brown Scouting Ottuk			150	
+401658	Ivory Trader's Ottuk	60		150	
+401659	Yellow Scouting Ottuk			150	
+401660	Crimson Gladiator's Drake		310		
+401664	Guardian Vorquin	60			
+401665	Swift Armored Vorquin	60			
+401667	Armored Vorquin Leystrider	60			
+401668	Majestic Armored Vorquin	60			
+401671	Duskwing Ohuna		150		
+401683	Crimson Vorquin	60			
+401684	Sapphire Vorquin	60			
+401685	Bronze Vorquin	60			
+401686	Obsidian Vorquin	60			
+401692	Wondrous Wavewhisker			150	
+401698	Rocket Shredder 9001				parachute
+401710	Black-Furred Bakar	60			
+401729	Big Slick in the City	0			
+401730	Igneous Shalewing		150		
+401736	Boulder Hauler		150		
+401737	Sandy Shalewing		150		
+401739	Obsidian Gladiator's Slitherdrake		310		
+401740	Vicious War Snail	30			
+401741	Vicious War Snail	30			
+401744	Grotto Netherwing Drake		150		
+401772	Scarlet Pterrordax		150		
+401773	Harbor Gryphon		150		
+401774	Valiance	150			
+401784	Royal Swarmer		150		
+401794	Pattie	150			
+401797	Ginormous Grrloc			30	
+401813	Mimiron's Jumpjets				parachute
+401818	Anu'relos, Flame's Guidance		310		
+401822	Draconic Gladiator's Drake		310		
+401830	Flourishing Whimsydrake		150		
+401831	Verdant Gladiator's Slitherdrake		310		
+401837	Delugen			100	
+401943	Incognitro, the Indecipherable Felcycle	150			
+401949	Gilnean Prowler	60			
+401959	Compass Rose		150		
+402023	Noble Flying Carpet		150		
+402039	Savage Blue Battle Turtle	30		100	
+402060	Golden Discus		150		
+402064	Sky Surfer				waterwalk
+402072	Gilded Riding Crane				slowfall
+402073	Pale Riding Crane				slowfall
+402074	Rose Riding Crane				slowfall
+402075	Silver Riding Crane				slowfall
+402076	Luxurious Riding Crane				slowfall
+402077	Tropical Riding Crane				slowfall
+402088	Riverwalker Mushan				waterwalk
+402119	Stonevault Mechsuit				parachute
+402144	Delver's Dirigible		60		parachute
+402145	Kickin' Kezan Waveshredder			150	waterwalk
+402152	Pearlescent Goblin Wave Shredder			150	waterwalk
+402161	Elder Glowmite		150		
+402162	Cyan Glowmite		150		
+402165	Soaring Meaderbee		150		
+402187	Underlight Shorestalker			150	
+402188	Kah, Legend of the Deep			150	
+402204	Wick	150			
+402218	Forged Gladiator's Fel Bat		310		
+402219	Sureki Skyrazor		310		
+402223	Ascendant Skyrazor		310		
+402224	Frayfeather Hippogryph		150		
+402225	Amani Hunting Bear	60			
+402232	Savage Ebony Battle Turtle	30		280	
+402238	Plunderlord's Golden Crocolisk			100	
+402239	Keg Leg's Radiant Crocolisk			100	
+402240	Plunderlord's Midnight Crocolisk			100	
+402241	Plunderlord's Weathered Crocolisk			100	
+402244	Diamond Mechsuit				parachute
+402259	Gigantic Grrloc			30	
+402279	Thunderdrum Misfire				parachute
+402280	The Topskimmer Special				parachute
+402281	Steamwheedle Supplier		150		parachute
+402283	Innovation Investigator		150		parachute
+402284	Ochre Delivery Rocket				parachute
+402288	Personalized Goblin S.C.R.A.P.per	60			
+402290	Asset Advocator	60			
+402291	Salvaged Goblin Gazillionaire's Flying Machine		150		parachute
+402292	Margin Manipulator		150		
+402293	Darkfuse Spy-Eye		150		
+402294	Mean Green Flying Machine		150		parachute
+402296	Delver's Gob-Trotter		150		parachute
+402298	Prized Gladiator's Fel Bat		310		
+402301	Unstable Rocket				parachute
+402313	Junkmaestro's Magnetomech		150		
+402317	Enchanted Spellweave Carpet		150		
+402321	Timely Buzzbee		150		
+402326	Astral Gladiator's Fel Bat		310		
+402327	Lunar Launcher				parachute
+402328	Love Witch's Sweeper		150		
+402329	Silvermoon Sweeper		150		
+402330	Twilight Witch's Sweeper		150		
+402331	Sky Witch's Sweeper		150		
+402333	Soweezi's Vintage Waveshredder		150	150	waterwalk
+402334	Bronze Goblin Waveshredder			150	waterwalk
+402347	Savage Alabaster Battle Turtle	30		100	
+402469	Prismatic Snapdragon			100	
+402470	Nightfall Skyreaver		150		
+402471	Ur'zul Fleshripper		150		
+402473	Broodling of Sinestra		150		
+402474	Copper-Maned Quilen		150		
+402480	Crimson Shreddertank		150		
+402487	The Big G		310		
+402489	Pearlescent Butterfly		150		
+402491	Ruby Butterfly		150		
+402492	Spring Butterfly		150		
+402494	Midnight Butterfly		150		
+402495	Emerald Snail	30			
+402501	Corruption of the Aspects		150		
+402505	Resplendent K'arroc		150		
+402507	Prototype A.S.M.R.		310		
+402508	Enterprising Shreddertank		150		
+402512	Delver's Mana-Skimmer		150		parachute
+402518	Chrono Corsair		150		
+402531	Tyrannotort	30			
+402550	K'arroc Swiftwing		150		
+402552	Lavender K'arroc		150		
+402557	Acidic Void Creeper	60			
+402569	Unbound Star-Eater		310		
+402573	Grandiose Grrloc			30	
+402586	Moonlit Nightsaber	60			
+402587	Ivory Savagemane	60			
+402604	OC91 Chariot		150		
+402606	Royal Voidwing		310		
+402607	Ashes of Belo'ren		310		
+402608	Light-Forged Mechsuit				parachute
+402611	Dusk Grimlynx	60			
+402618	Thunder-Ridged Elekk	150			
+402640	Brewfest Bomber				parachute
+402645	Kalu'ak Crest-Horn			30	
+402649	Whaletested Crest-Horn			30	
+402650	Floestrider Crest-Horn			30	waterwalk
+402651	Cragstepper Crest-Horn			30	
+402693	Amani Sunfeather		150		
+402700	Frostfall Groveglider		150		
+402701	Cindertuft Groveglider		150		
+402702	Gloombough Groveglider		150		
+402703	Blossombranch Groveglider		150		
+402724	Archmage's Felscorned Disc		150		
+402754	Peridot Dragonhawk		150		
+402772	Blessed Amani Burrower	60			
+402785	Relinquished Scarlet Charger	60			
+402795	Bronze Wilderling		150		
+402796	Bronze Aquilon		150		
+402797	Bronze Corpsefly		150		
+402798	Bronze Gravewing		150		
+402801	Galactic Gladiator's Goredrake		310		
+402804	Crimson Lupine		150		
+402805	Spectral Hawkstrider	150			
+402806	Spawn of Vyranoth		150		
+402807	Brawlin' Bruno	150			
+402815	Snowpaw Glimmerfur Prowler	60			
+402817	Lucent Hawkstrider	150			
+402818	Emerald Hawkstrider	60			
+402821	Venomous Gladiator's Goredrake		310		
+402823	Savage Crimson Battle Turtle	30		100	
+402832	The Sire's Palanquin		60		
+402833	Arboreal Pseudoshell	30			
+402834	Cabbage Pseudoshell	30			
+402835	Lavender Pseudoshell	30			
+402836	Accented Pseudoshell	30			
+402838	Fantastical Goblin Waveshredder			280	waterwalk
+402842	Arcanovoid Construct		310		
+402843	Ghastropod	30			
+402845	Vicious Snapvine		150		
+402846	Ferocious Snapvine		150		
+402847	Blooded Snapvine		150		
+402848	Savage Snapvine		150		
+402850	Fluffy Comfy Flying Quilt		60		
+402851	Gruffy Comfy Flying Quilt		60		
+402852	Comfy Bel'ameth Flying Quilt		60		
+402853	Comfy Silvermoon Flying Quilt		60		
+402915	Unbound Manawyrm		150		
+402933	Magister's Spell Bee		150		
+402950	Luminous Sporeglider		310		
+402964	Void-Touched Snapdragon			100	
+402973	Blackwater X-TREME Firework Rocket				parachute
+402975	Bilgewater X-TREME Firework Rocket				parachute
+402981	Tuskarr Hermit Crab			100	
+402988	Voidmancer's Starcarver		150		
+402990	Netherforged Nullframe		150		
+403000	Shadowbound Storybook		60		
+403004	Autumnal Witchwick's Rider		150		
+403005	Cerulean Deathwalker		150		
+403006	Amethyst Mechsuit				parachute
+403007	Blue-Chip Shreddertank		150		
+403008	Profit-Green Shreddertank		150		
+403009	Speculative Shreddertank		150		
+403010	High-Yield Shreddertank		150		
+403014	Mossy Witchwick's Rider		150		
+403015	Moonlit Witchwick's Rider		150		
+403016	Scarlet Witchwick's Rider		150		
+403017	Blushing Witchwick's Rider		150		
+403018	Carmine Witchwick's Rider		150		
+403020	Caustic Venomfang		150		
+403029	Apophic Soul Crusher		310		
+403030	Primeval Skyfriend		310		
+403033	Tortured Gorger	60			
+403034	Living Heartsbane Cauldron		60		
+403058	The Writhing Brood	150			
+403066	Corrupted Swarmer		150		
+403106	Giant Grrloc			30	
+403119	Wintry Witchwick's Rider		150		
+403135	Autumn Dream Jumper			30	
+403137	Sporebearer Fungal Strider	60			
+403144	Loa-Blessed Wayfarer		310		
