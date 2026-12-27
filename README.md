@@ -18,7 +18,7 @@ them fly) and 1,975 companion pets.
 
 ## Riding tiers (Tofu Worldview fork)
 
-This fork (branch `tofu` of cdenq/wow-tofuworld-retail-mounts, deployed as `mod-retail-collection`) makes the mounts behave like stock 3.3.5a mounts, with other speeds and abilities for some. Every mount row gets a tier from `tools/tiers.py`:
+This fork makes the mounts behave like stock 3.3.5a mounts, with other speeds and abilities for some. Every mount row gets a tier from `tools/tiers.py`:
 
 | Tier | Which rows | Speed | Riding needed | Spell copies |
 |---|---|---|---|---|
@@ -35,11 +35,11 @@ This fork (branch `tofu` of cdenq/wow-tofuworld-retail-mounts, deployed as `mod-
 
 ## How they work
 
-- **Mounts** follow stock riding tiers (Tofu Worldview fork; see Riding tiers below). They are on the Mounts skill line, so a module that shares mounts across an account shares these.
+- **Mounts** follow stock riding tiers (Tofu Worldview fork; see Riding tiers above). They are on the Mounts skill line, so a module that shares mounts across an account shares these.
 - **Summon sounds** are retail's: each mount plays the sound retail plays when it is summoned (a
   horse's whinny, a drake's call, the Chaos-Forged Gryphon's battle shout and wind gust). A mount
   retail gives none plays its creature's aggro sound. `data/summon-sounds.tsv` (Tofu Worldview fork) names the retail SoundKits of mounts that would still be silent; its `from` column names the mount a sound is borrowed from.
-- **Flyers** are stock epic flying mounts (see Riding tiers below); only the scaling ones use [wow-mod-retail-pets](https://github.com/buildthehomelab/wow-mod-retail-pets)' flyer script.
+- **Flyers** are stock epic flying mounts (see Riding tiers above); only the scaling ones use [wow-mod-retail-pets](https://github.com/buildthehomelab/wow-mod-retail-pets)' flyer script.
 - **Pets** are companions like the stock ones, summoned from the Pets tab. The 157 whose retail species has a
   summon sound play it; the others play the stock companion sound.
 - **Several looks:** a retail mount or pet with more than one look (faction colours, a pet's

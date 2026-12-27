@@ -6,7 +6,7 @@ Every mount row of data/collection.tsv gets one tier:
 - flyer    a stock epic flying mount: +280% flight and +100% ground speed, Artisan Riding (300), summoned only where flying mounts can fly (the area check of SPELL_ATTR4_ONLY_FLYING_AREAS, which also asks the server's flying rules, such as mod-fly-in-old-world). Its spell copies Swift Blue Gryphon (32242).
 - scaling  the special ones listed in data/scaling.tsv: Apprentice Riding (75), +60% on the ground below Journeyman Riding and +100% from it (this module's script spell_retail_mounts_scaling); a scaling row of kind "flyer" also flies like retail's mounts through wow-mod-retail-pets' flyer script (+150% with Expert, +280% with Artisan Riding, where flying mounts can fly). Its spell copies Amani War Bear (43688).
 
-The row's kind ("mount" or "flyer", from the collection) picks ground or flyer unless the id is in data/scaling.tsv. data/traits.tsv then changes single mounts of the ground and flyer tiers: their ground, flight, and swim speed, and what else they can do (rule_of below; Chris, 2026-12-26). build_items.py builds the spells and items from these rules; retier_sql.py applies the same rules to the module's SQL when the client patch tools are not at hand.
+The row's kind ("mount" or "flyer", from the collection) picks ground or flyer unless the id is in data/scaling.tsv. data/traits.tsv then changes single mounts of the ground and flyer tiers: their ground, flight, and swim speed, and what else they can do (rule_of below). build_items.py builds the spells and items from these rules; retier_sql.py applies the same rules to the module's SQL when the client patch tools are not at hand.
 """
 import csv
 import os
