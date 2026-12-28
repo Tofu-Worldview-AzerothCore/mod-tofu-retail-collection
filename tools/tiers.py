@@ -82,11 +82,11 @@ def check_scaling(rows, scaling):
 GROUND_RANK = {0: 0, 30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 130: RIDING_ARTISAN}
 FLIGHT_RANK = {60: RIDING_EXPERT, 150: RIDING_EXPERT, 280: RIDING_ARTISAN, 310: RIDING_ARTISAN}
 SWIM_RANK = {30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 150: RIDING_EXPERT, 280: RIDING_ARTISAN}  # of a mount that only swims (wateronly); any other mount's swim speed asks for nothing
-SWIM = (30, 100, 150, 280)
-SURFACE_SPEED = 150  # of a mount with the trait surface150; the riding skill goes by its speed on land
-TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute", "wateronly": "spell_retail_mounts_water_only", "surface150": "spell_retail_mounts_surface_150"}
+SWIM = (30, 60, 100, 150, 280)
+SURFACE = {"surface100": 100, "surface150": 150}  # trait: speed on the water's surface; the riding skill goes by its speed on land
+TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute", "wateronly": "spell_retail_mounts_water_only", "surface100": "spell_retail_mounts_surface_100", "surface150": "spell_retail_mounts_surface_150"}
 # wateronly: ridden only while swimming, with its swim speed alone. Its spell loses the ground speed effect (effect 1), so nothing takes it for a ground mount.
-# surface150: runs at +150% on the water's surface and at its ground speed on land; needs waterwalk.
+# surface100, surface150: runs at +100% or +150% on the water's surface and at its ground speed on land; one of them at most, and it needs waterwalk.
 NO_GROUND = {72: 0, 75: 0, 81: 0, 87: 0, 96: 0}  # Effect, EffectDieSides, EffectBasePoints, EffectImplicitTargetA, EffectApplyAuraName of effect 1
 SWIM_SCRIPT = "spell_retail_mounts_swim_%d"
 F_GROUND, F_FLIGHT, F_FLYER_GROUND, F_INTERRUPT = 81, 81, 82, 32  # EffectBasePoints of the speed effects (ground template, flyer template), AuraInterruptFlags
@@ -122,8 +122,8 @@ def check_traits(rows, scaling, traits):
             problem = "an unknown trait"
         elif "wateronly" in t["traits"] and (kind[row_id] != "mount" or t["traits"] != ["wateronly"] or t["ground"] is not None or not t["swim"]):
             problem = "a wateronly mount is a ground mount with a swim speed and nothing else"
-        elif "surface150" in t["traits"] and (kind[row_id] != "mount" or "waterwalk" not in t["traits"]):
-            problem = "a surface150 mount is a ground mount that walks on water"
+        elif set(SURFACE) & set(t["traits"]) and (kind[row_id] != "mount" or "waterwalk" not in t["traits"] or set(SURFACE) <= set(t["traits"])):
+            problem = "a mount with a surface speed is a ground mount that walks on water, with one such speed"
         if problem:
             raise SystemExit("data/traits.tsv: %d: %s" % (row_id, problem))
 
@@ -154,7 +154,8 @@ def rule_of(tier, trait=None):
         text.append("It swims at +%d%%%%." % trait["swim"])
     if trait["swim"] or "waterwalk" in trait["traits"]:
         fields[F_INTERRUPT] = 0  # water does not dismount the rider
-    for name, words in (("waterwalk", "It walks on water." if "surface150" not in trait["traits"] else "It walks on water, at +%d%%%%." % SURFACE_SPEED), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air.")):
+    surface = [SURFACE[t] for t in trait["traits"] if t in SURFACE]
+    for name, words in (("waterwalk", "It walks on water, at +%d%%%%." % surface[0] if surface else "It walks on water."), ("surface100", None), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air.")):
         if name in trait["traits"]:
             scripts.append(TRAIT_SCRIPTS[name])
             if words:

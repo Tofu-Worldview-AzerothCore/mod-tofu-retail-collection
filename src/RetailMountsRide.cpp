@@ -3,13 +3,13 @@
  *
  * A summon spell has three effects and the mounted aura takes one, so everything else a mount can do comes from the scripts below, each named on the spell in spell_script_names:
  * - spell_retail_mounts_scaling: +60% on the ground below Journeyman Riding (150), like a stock apprentice mount.
- * - spell_retail_mounts_swim_<n>, _water_walk, _slow_fall: while the mount is up the rider also has a hidden server-only aura (900091 to 900096, data/sql/db-world/mod_retail_collection_traits.sql). The client learns of its effect from the core's own speed, water walk, and feather fall packets, and shows no buff.
+ * - spell_retail_mounts_swim_<n>, _water_walk, _slow_fall: while the mount is up the rider also has a hidden server-only aura (900091 to 900097, data/sql/db-world/mod_retail_collection_traits.sql). The client learns of its effect from the core's own speed, water walk, and feather fall packets, and shows no buff.
  * - spell_retail_mounts_parachute: getting off in the air opens the stock parachute (45472, the one the core uses over Dalaran).
  *
  * - spell_retail_mounts_water_only: can be summoned only while swimming, and leaving the water takes the rider off. Its summon spell has no ground speed.
- * - spell_retail_mounts_surface_150: +150% on the water's surface, where a water walker runs, and the summon spell's ground speed on land.
+ * - spell_retail_mounts_surface_<n>: +n% on the water's surface, where a water walker runs, and the summon spell's ground speed on land.
  *
- * A mount has one ground speed, the same everywhere (Chris, 2026-12-27); only water changes it, and only for the last script.
+ * A mount has one ground speed, the same everywhere (Chris, 2026-12-27); only water changes it, and only for the last scripts.
  *
  * Released under the MIT License.
  */
@@ -34,6 +34,7 @@ namespace
     constexpr uint32 SPELL_SWIM_280 = 900094;
     constexpr uint32 SPELL_WATER_WALK = 900095;
     constexpr uint32 SPELL_SLOW_FALL = 900096;
+    constexpr uint32 SPELL_SWIM_60 = 900097;
 
     constexpr uint32 SPELL_PARACHUTE = 45472;
     constexpr float PARACHUTE_HEIGHT = 8.0f;  // yards above the ground from which getting off opens it
@@ -41,7 +42,6 @@ namespace
     constexpr Milliseconds WATER_CHECK = 250ms;
     constexpr float WADING_DEPTH = 1.0f;      // yards; the core's own test (AURA_INTERRUPT_FLAG_NOT_UNDERWATER) goes by the mounted height and would want up to 2.7
     constexpr uint8 DRY_CHECKS = 3;           // checks in a row out of the water before the rider gets off, so that leaping out of it does not count
-    constexpr int32 SURFACE_SPEED = 150;
     constexpr float SURFACE_HEIGHT = 0.3f;    // yards above the water that still count as standing on it
 
     // Calls check(player) every WATER_CHECK while the player has the aura and is in the world; ends with the aura, or when check says false. The queue is destroyed with the player.
@@ -208,10 +208,15 @@ class spell_retail_mounts_water_only_aura : public AuraScript
     }
 };
 
-class spell_retail_mounts_surface_150 : public AuraScript
+// Registered once per speed.
+class spell_retail_mounts_surface : public AuraScript
 {
-    PrepareAuraScript(spell_retail_mounts_surface_150);
+    PrepareAuraScript(spell_retail_mounts_surface);
 
+public:
+    explicit spell_retail_mounts_surface(int32 speed) : AuraScript(), _speed(speed) { }
+
+private:
     void HandleApply(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
     {
         Player* player = GetTarget()->ToPlayer();
@@ -220,7 +225,8 @@ class spell_retail_mounts_surface_150 : public AuraScript
 
         uint32 mount = GetId();
         int32 land = GetSpellInfo()->Effects[EFFECT_1].CalcValue();
-        WatchWater(player, mount, [mount, land](Player* rider)
+        int32 surface = _speed;
+        WatchWater(player, mount, [mount, land, surface](Player* rider)
         {
             // A jump keeps the speed it began with.
             if (rider->HasUnitMovementFlag(MOVEMENTFLAG_FALLING))
@@ -231,7 +237,7 @@ class spell_retail_mounts_surface_150 : public AuraScript
                 return false;
 
             LiquidData const& liquid = rider->GetLiquidData();
-            int32 wanted = liquid.Status != LIQUID_MAP_NO_WATER && rider->GetPositionZ() - liquid.Level <= SURFACE_HEIGHT ? SURFACE_SPEED : land;
+            int32 wanted = liquid.Status != LIQUID_MAP_NO_WATER && rider->GetPositionZ() - liquid.Level <= SURFACE_HEIGHT ? surface : land;
             if (speed->GetAmount() != wanted)
                 speed->ChangeAmount(wanted);
             return true;
@@ -240,14 +246,17 @@ class spell_retail_mounts_surface_150 : public AuraScript
 
     void Register() override
     {
-        AfterEffectApply += AuraEffectApplyFn(spell_retail_mounts_surface_150::HandleApply, EFFECT_0, SPELL_AURA_MOUNTED, AURA_EFFECT_HANDLE_REAL);
+        AfterEffectApply += AuraEffectApplyFn(spell_retail_mounts_surface::HandleApply, EFFECT_0, SPELL_AURA_MOUNTED, AURA_EFFECT_HANDLE_REAL);
     }
+
+    int32 _speed;
 };
 
 void AddRetailMountsScripts()
 {
     RegisterSpellScript(spell_retail_mounts_scaling);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_30", SPELL_SWIM_30);
+    RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_60", SPELL_SWIM_60);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_100", SPELL_SWIM_100);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_150", SPELL_SWIM_150);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_280", SPELL_SWIM_280);
@@ -255,5 +264,6 @@ void AddRetailMountsScripts()
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_slow_fall", SPELL_SLOW_FALL);
     RegisterSpellScript(spell_retail_mounts_parachute);
     RegisterSpellAndAuraScriptPair(spell_retail_mounts_water_only, spell_retail_mounts_water_only_aura);
-    RegisterSpellScript(spell_retail_mounts_surface_150);
+    RegisterSpellScriptWithArgs(spell_retail_mounts_surface, "spell_retail_mounts_surface_100", 100);
+    RegisterSpellScriptWithArgs(spell_retail_mounts_surface, "spell_retail_mounts_surface_150", 150);
 }
