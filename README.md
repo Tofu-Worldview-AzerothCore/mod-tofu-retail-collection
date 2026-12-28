@@ -5,7 +5,7 @@ Fork of [wow-mod-retail-collection](https://github.com/buildthehomelab/wow-mod-r
 <!-- screenshot: A retail mount beside a classic mount (docs/mod-retail-collection.png) -->
 
 - Ground mounts run at +60%, +100%, or +130%, mostly by quality, with a few slow ones for fun. Flying mounts fly at +150%, +280%, or +310%, and can be summoned only where flying is allowed. The fastest ground speed is +130%.
-- `data/traits.tsv` gives single mounts their own ground, flight, and swim speeds, water walking, slow fall, or a parachute.
+- `data/traits.tsv` gives single mounts their own ground, flight, and swim speeds, water walking, slow fall, or a parachute, or make them ride only while swimming.
 - Mounts with no summon sound in retail borrow one (`data/summon-sounds.tsv`).
 - `tools/retier_sql.py` reapplies the riding rules to the SQL without rebuilding the client patch.
 

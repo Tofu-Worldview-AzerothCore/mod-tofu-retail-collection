@@ -20,7 +20,7 @@ F_DESCRIPTION = 170
 ITEM_SKILL = 10  # RequiredSkill in the module's item_template column list
 ITEM_RANK = 11  # RequiredSkillRank in the module's item_template column list
 GROUND_VALUES = {i: 0 for i in tiers.FLYER_FROM_GROUND}  # Amani War Bear's values of those fields
-GROUND_VALUES.update({81: 99, 96: 32})
+GROUND_VALUES.update({72: 6, 75: 1, 81: 99, 87: 1, 96: 32})
 
 
 def sql_str(s):

@@ -28,7 +28,7 @@ SCALING_SCRIPT = "spell_retail_mounts_scaling"  # this module: +60% ground speed
 #   8 AttributesEx4 (SPELL_ATTR4_ONLY_FLYING_AREAS), 11 AttributesEx7, 32 AuraInterruptFlags, 73 Effect[2] (apply aura), 76 EffectDieSides[2], 81 EffectBasePoints[1], 82 EffectBasePoints[2], 88 EffectImplicitTargetA[2] (caster), 96 EffectApplyAuraName[1] (mounted flight speed), 97 EffectApplyAuraName[2] (mounted speed), 231 EffectBonusMultiplier[2] (1.0)
 FLYER_FROM_GROUND = {8: 67108864, 11: 512, 32: 128, 73: 6, 76: 1, 81: 279, 82: 99, 88: 1, 96: 207, 97: 32, 231: 1065353216}
 
-SCRIPTS_COMMENT = "-- Mount scripts of this module: scaling mounts (data/scaling.tsv), and the speeds, swimming, water walking, slow fall, and parachutes of data/traits.tsv. A scaling flyer also has wow-mod-retail-pets' flyer script.\n"
+SCRIPTS_COMMENT = "-- Mount scripts of this module: scaling mounts (data/scaling.tsv), and the speeds, swimming, water walking, slow fall, parachutes, and water-only mounts of data/traits.tsv. A scaling flyer also has wow-mod-retail-pets' flyer script.\n"
 
 ONLY_FLYING = "It can only be summoned where flying mounts can fly."
 
@@ -77,12 +77,17 @@ def check_scaling(rows, scaling):
         raise SystemExit("data/scaling.tsv: not a mount of the collection: %s" % ", ".join(map(str, bad)))
 
 
-# data/traits.tsv: the mounts that are not +100% on the ground or +280% in the air, or can do more. A flyer without a ground speed of its own runs at +100%, or +60% when it flies at +150% or less, as the stock ones do. Columns id, name (only for people), ground, flight, swim (percent, empty for the tier's own speed or stock swimming), and traits (comma list of TRAITS).
+# data/traits.tsv: the mounts that are not +100% on the ground or +280% in the air, or can do more. A flyer without a ground speed of its own runs at +100%, or +60% when it flies at +150% or less, as the stock ones do. Columns id, name (only for people), ground, flight, swim (percent, empty for the tier's own speed or stock swimming), and traits (comma list of TRAIT_SCRIPTS).
 # The speeds allowed, with the riding skill the teaching item asks for. Up to +30% a mount needs no riding skill, so any character can learn it.
 GROUND_RANK = {0: 0, 30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 130: RIDING_ARTISAN}
 FLIGHT_RANK = {60: RIDING_EXPERT, 150: RIDING_EXPERT, 280: RIDING_ARTISAN, 310: RIDING_ARTISAN}
+SWIM_RANK = {30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 150: RIDING_EXPERT, 280: RIDING_ARTISAN}  # of a mount that only swims (wateronly); any other mount's swim speed asks for nothing
 SWIM = (30, 100, 150, 280)
-TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute"}
+SURFACE_SPEED, SURFACE_RANK = 150, RIDING_JOURNEYMAN  # of a mount with the trait surface150
+TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute", "wateronly": "spell_retail_mounts_water_only", "surface150": "spell_retail_mounts_surface_150"}
+# wateronly: ridden only while swimming, with its swim speed alone. Its spell loses the ground speed effect (effect 1), so nothing takes it for a ground mount.
+# surface150: runs at +150% on the water's surface and at its ground speed on land; needs waterwalk.
+NO_GROUND = {72: 0, 75: 0, 81: 0, 87: 0, 96: 0}  # Effect, EffectDieSides, EffectBasePoints, EffectImplicitTargetA, EffectApplyAuraName of effect 1
 SWIM_SCRIPT = "spell_retail_mounts_swim_%d"
 F_GROUND, F_FLIGHT, F_FLYER_GROUND, F_INTERRUPT = 81, 81, 82, 32  # EffectBasePoints of the speed effects (ground template, flyer template), AuraInterruptFlags
 
@@ -115,6 +120,10 @@ def check_traits(rows, scaling, traits):
             problem = "a speed that is not one of the allowed ones"
         elif not set(t["traits"]) <= set(TRAIT_SCRIPTS):
             problem = "an unknown trait"
+        elif "wateronly" in t["traits"] and (kind[row_id] != "mount" or t["traits"] != ["wateronly"] or t["ground"] is not None or not t["swim"]):
+            problem = "a wateronly mount is a ground mount with a swim speed and nothing else"
+        elif "surface150" in t["traits"] and (kind[row_id] != "mount" or "waterwalk" not in t["traits"]):
+            problem = "a surface150 mount is a ground mount that walks on water"
         if problem:
             raise SystemExit("data/traits.tsv: %d: %s" % (row_id, problem))
 
@@ -124,6 +133,8 @@ def rule_of(tier, trait=None):
     rule = dict(TIERS[tier], fields={})
     if not trait:
         return rule
+    if "wateronly" in trait["traits"]:
+        return dict(rule, rank=SWIM_RANK[trait["swim"]], scripts=(SWIM_SCRIPT % trait["swim"], TRAIT_SCRIPTS["wateronly"]), fields=dict(NO_GROUND), text="Summons and dismisses a rideable %%s. This is a swimming mount (+%d%%%% in the water). It can only be ridden while swimming." % trait["swim"])
     flyer = tier == "flyer"
     flight = (280 if trait["flight"] is None else trait["flight"]) if flyer else 0
     ground = trait["ground"]
@@ -143,10 +154,13 @@ def rule_of(tier, trait=None):
         text.append("It swims at +%d%%%%." % trait["swim"])
     if trait["swim"] or "waterwalk" in trait["traits"]:
         fields[F_INTERRUPT] = 0  # water does not dismount the rider
-    for name, words in (("waterwalk", "It walks on water."), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air.")):
+    for name, words in (("waterwalk", "It walks on water." if "surface150" not in trait["traits"] else "It walks on water, at +%d%%%%." % SURFACE_SPEED), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air.")):
         if name in trait["traits"]:
             scripts.append(TRAIT_SCRIPTS[name])
-            text.append(words)
+            if name == "surface150":
+                rule["rank"] = max(rule["rank"], SURFACE_RANK)
+            if words:
+                text.append(words)
     if flyer:
         text.append(ONLY_FLYING)
     return dict(rule, scripts=tuple(scripts), text=" ".join(text), fields=fields)
