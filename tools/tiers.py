@@ -83,7 +83,7 @@ GROUND_RANK = {0: 0, 30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 130: 
 FLIGHT_RANK = {60: RIDING_EXPERT, 150: RIDING_EXPERT, 280: RIDING_ARTISAN, 310: RIDING_ARTISAN}
 SWIM_RANK = {30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 150: RIDING_EXPERT, 280: RIDING_ARTISAN}  # of a mount that only swims (wateronly); any other mount's swim speed asks for nothing
 SWIM = (30, 100, 150, 280)
-SURFACE_SPEED, SURFACE_RANK = 150, RIDING_JOURNEYMAN  # of a mount with the trait surface150
+SURFACE_SPEED = 150  # of a mount with the trait surface150; the riding skill goes by its speed on land
 TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute", "wateronly": "spell_retail_mounts_water_only", "surface150": "spell_retail_mounts_surface_150"}
 # wateronly: ridden only while swimming, with its swim speed alone. Its spell loses the ground speed effect (effect 1), so nothing takes it for a ground mount.
 # surface150: runs at +150% on the water's surface and at its ground speed on land; needs waterwalk.
@@ -157,8 +157,6 @@ def rule_of(tier, trait=None):
     for name, words in (("waterwalk", "It walks on water." if "surface150" not in trait["traits"] else "It walks on water, at +%d%%%%." % SURFACE_SPEED), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air.")):
         if name in trait["traits"]:
             scripts.append(TRAIT_SCRIPTS[name])
-            if name == "surface150":
-                rule["rank"] = max(rule["rank"], SURFACE_RANK)
             if words:
                 text.append(words)
     if flyer:

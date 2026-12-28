@@ -25,7 +25,7 @@ id	name	ground	flight	swim	traits
 400444	Life-Binder's Handmaiden		310		
 400445	Experiment 12-B		310		
 400447	Feldrake		310		
-400449	Azure Water Strider				waterwalk
+400449	Azure Water Strider				waterwalk,surface150
 400450	Pandaren Kite	30	60		
 400452	Green Dragon Turtle	30		100	
 400453	Great Red Dragon Turtle	60		100	
@@ -40,7 +40,7 @@ id	name	ground	flight	swim	traits
 400480	Golden Riding Crane				slowfall
 400481	Regal Riding Crane				slowfall
 400482	Jungle Riding Crane				slowfall
-400488	Crimson Water Strider				waterwalk
+400488	Crimson Water Strider				waterwalk,surface150
 400492	Black Dragon Turtle	30		100	
 400493	Blue Dragon Turtle	30		100	
 400494	Brown Dragon Turtle	30		100	
@@ -120,7 +120,7 @@ id	name	ground	flight	swim	traits
 400851	Ferocious Gladiator's Storm Dragon		310		
 400852	Fierce Gladiator's Storm Dragon		310		
 400853	Dominant Gladiator's Storm Dragon		310		
-400855	Darkwater Skate	30		30	waterwalk,surface150
+400855	Darkwater Skate	30		100	waterwalk,surface150
 400860	Archmage's Prismatic Disc		150		
 400865	Huntmaster's Loyal Wolfhawk	130	150		
 400870	Huntmaster's Fierce Wolfhawk	130	150		
@@ -156,7 +156,7 @@ id	name	ground	flight	swim	traits
 401040	Tomb Stalker	130			
 401050	Vicious War Riverbeast			100	
 401053	Underrot Crawg	130			
-401166	Great Sea Ray	30		30	waterwalk,surface150
+401166	Great Sea Ray	30		100	waterwalk,surface150
 401169	Surf Jelly			100	wateronly
 401179	Palehide Direhorn	60			
 401206	Blue Marsh Hopper	60		30	waterwalk
