@@ -37,18 +37,18 @@ GROUND_WORD = {0: "very slow", 30: "slow", 60: "fast", 100: "very fast", 130: "e
 FLIGHT_WORD = {60: "slow", 150: "fast", 280: "very fast", 310: "extremely fast"}
 
 
-def speed_text(ground, flight=0):
+def speed_text(ground, flight=0, swim=0, surface=0):
     """The sentence that names a mount's speeds; %% is a percent sign, since the name is filled in later."""
     word = FLIGHT_WORD[flight] if flight else GROUND_WORD[ground]
-    where = ("+%d%%%% in the air, " % flight if flight else "") + "+%d%%%% on the ground" % ground
+    where = ", ".join("+%d%%%% %s" % (speed, name) for speed, name in ((flight, "flying"), (ground, "ground"), (surface, "water walking"), (swim, "swimming")) if speed or name == "ground")
     return "This is %s %s %smount (%s)." % ("an" if word[0] in "aeiou" else "a", word, "flying " if flight else "", where)
 
 
 TIERS = {
-    "ground": dict(spell=SPELL_GROUND, rank=RIDING_JOURNEYMAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast mount (+100%% on the ground)."),
-    "flyer": dict(spell=SPELL_FLYER, rank=RIDING_ARTISAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast flying mount (+280%% in the air, +100%% on the ground). " + ONLY_FLYING),
-    "scaling": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT,), text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+60%% or +100%% on the ground)."),
-    "scaling flyer": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT, FLYER_SCRIPT), text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+150%% or +280%% in the air where flying mounts can fly, +60%% or +100%% on the ground)."),
+    "ground": dict(spell=SPELL_GROUND, rank=RIDING_JOURNEYMAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast mount (+100%% ground)."),
+    "flyer": dict(spell=SPELL_FLYER, rank=RIDING_ARTISAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast flying mount (+280%% flying, +100%% ground). " + ONLY_FLYING),
+    "scaling": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT,), text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+60%% or +100%% ground)."),
+    "scaling flyer": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT, FLYER_SCRIPT), text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+150%% or +280%% flying where flying mounts can fly, +60%% or +100%% ground)."),
 }
 
 
@@ -134,7 +134,7 @@ def rule_of(tier, trait=None):
     if not trait:
         return rule
     if "wateronly" in trait["traits"]:
-        return dict(rule, rank=SWIM_RANK[trait["swim"]], scripts=(SWIM_SCRIPT % trait["swim"], TRAIT_SCRIPTS["wateronly"]), fields=dict(NO_GROUND), text="Summons and dismisses a rideable %%s. This is a swimming mount (+%d%%%% in the water). It can only be ridden while swimming." % trait["swim"])
+        return dict(rule, rank=SWIM_RANK[trait["swim"]], scripts=(SWIM_SCRIPT % trait["swim"], TRAIT_SCRIPTS["wateronly"]), fields=dict(NO_GROUND), text="Summons and dismisses a rideable %%s. This is a swimming mount (+%d%%%%). It can only be ridden while swimming." % trait["swim"])
     flyer = tier == "flyer"
     flight = (280 if trait["flight"] is None else trait["flight"]) if flyer else 0
     ground = trait["ground"]
@@ -148,14 +148,13 @@ def rule_of(tier, trait=None):
     else:
         fields[F_GROUND] = ground - 1
         rule["rank"] = GROUND_RANK[ground]
-    text.append(speed_text(ground, flight))
+    surface = next((SURFACE[t] for t in trait["traits"] if t in SURFACE), 0)
+    text.append(speed_text(ground, flight, trait["swim"] or 0, surface))
     if trait["swim"]:
         scripts.append(SWIM_SCRIPT % trait["swim"])
-        text.append("It swims at +%d%%%%." % trait["swim"])
     if trait["swim"] or "waterwalk" in trait["traits"]:
         fields[F_INTERRUPT] = 0  # water does not dismount the rider
-    surface = [SURFACE[t] for t in trait["traits"] if t in SURFACE]
-    for name, words in (("waterwalk", "It walks on water, at +%d%%%%." % surface[0] if surface else "It walks on water."), ("surface100", None), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air.")):
+    for name, words in (("waterwalk", None if surface else "It walks on water."), ("surface100", None), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air.")):
         if name in trait["traits"]:
             scripts.append(TRAIT_SCRIPTS[name])
             if words:
