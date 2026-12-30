@@ -3,16 +3,19 @@
 -- The mount's creature 401039 is a vehicle (VehicleId 312, set in mod_retail_collection.sql from the trait "caravan" of data/traits.tsv), so the core seats these passengers when a player mounts, as on the Traveler's Tundra Mammoth. Both are neutral, so both factions can use them.
 --   900141 Merchant Razzik   seat 1: a greeting with four shops, and repairs
 --   900142 Collector Vexa    seat 2: opens the auction house
+-- The core loads vehicle_template_accessory rows only for a creature that has a row in npc_spellclick_spells (ObjectMgr::LoadVehicleTemplateAccessories), so 401039 gets the mammoths' (32633 and 32640).
 -- They use the core's script of the mammoth's vendors (npc_traveler_mammoth_vendor): they stay a few seconds when the mount goes, and say something from creature_text group 0.
 -- The shops (npc_vendor lists with no creature of their own, stock items at their stock prices, no limits): 900143 vials, flux, and thread; 900144 parchment, cooking, and fishing; 900145 food and drink; 900146 engineering and luxuries.
 -- IDs (registry/ids.tsv of wow-tofuworld-internal): creature 900141 to 900146, gossip_menu 900123, npc_text 900317.
 --
 -- Check: SELECT entry, COUNT(*) FROM acore_world.npc_vendor WHERE entry BETWEEN 900143 AND 900146 GROUP BY entry; -- expected 900143 9, 900144 9, 900145 8, 900146 6
 --        SELECT accessory_entry, seat_id FROM acore_world.vehicle_template_accessory WHERE entry = 401039 ORDER BY seat_id; -- expected 900141 1, 900142 2
+--        SELECT npc_entry, spell_id, cast_flags, user_type FROM acore_world.npc_spellclick_spells WHERE npc_entry = 401039; -- expected 401039 61424 1 0
 --        SELECT VehicleId FROM acore_world.creature_template WHERE entry = 401039; -- expected 312
 -- Re-runnable. Needs a restart. Hand-written: tools/build_items.py and tools/retier_sql.py do not touch this file.
 
 DELETE FROM `vehicle_template_accessory` WHERE `entry` = 401039;
+DELETE FROM `npc_spellclick_spells` WHERE `npc_entry` = 401039;
 DELETE FROM `npc_vendor` WHERE `entry` BETWEEN 900143 AND 900146;
 DELETE FROM `gossip_menu_option` WHERE `MenuID` = 900123;
 DELETE FROM `gossip_menu` WHERE `MenuID` = 900123;
@@ -81,6 +84,9 @@ INSERT INTO `npc_vendor` (`entry`, `slot`, `item`, `maxcount`, `incrtime`, `Exte
 (900146, 3, 44500, 0, 0, 0),
 (900146, 4, 44499, 0, 0, 0),
 (900146, 5, 51809, 0, 0, 0);
+
+INSERT INTO `npc_spellclick_spells` (`npc_entry`, `spell_id`, `cast_flags`, `user_type`) VALUES
+(401039, 61424, 1, 0);
 
 INSERT INTO `vehicle_template_accessory` (`entry`, `accessory_entry`, `seat_id`, `minion`, `description`, `summontype`, `summontimer`) VALUES
 (401039, 900141, 1, 0, 'Mighty Caravan Brutosaur - Merchant Razzik', 6, 30000),
