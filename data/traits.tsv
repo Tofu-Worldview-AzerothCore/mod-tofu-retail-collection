@@ -14,9 +14,11 @@ id	name	ground	flight	swim	traits
 400420	Subdued Seahorse			280	wateronly
 400424	Vicious Gladiator's Twilight Drake		310		
 400425	Flametalon of Alysrazor	130			slowfall
-400426	Swift Shorestrider	130		100	waterwalk
+400426	Swift Shorestrider	130		100	slowfall
 400428	Ruthless Gladiator's Twilight Drake		310		
+400429	Swift Forest Strider				slowfall
 400430	Swift Springstrider				slowfall
+400431	Swift Lovebird				slowfall
 400432	White Riding Camel	130			
 400433	Corrupted Hippogryph		310		
 400435	Mountain Horse	60			
@@ -76,8 +78,9 @@ id	name	ground	flight	swim	traits
 400562	Tyrannical Gladiator's Cloud Serpent		310		
 400563	Grievous Gladiator's Cloud Serpent		310		
 400564	Prideful Gladiator's Cloud Serpent		310		
+400603	Creeping Carpet				waterwalk
 400606	Core Hound	130			
-400608	Witherhide Cliffstomper	60			slowfall
+400608	Witherhide Cliffstomper	60			
 400609	Trained Icehoof	60			
 400613	Ironhoof Destroyer	130			
 400615	Trained Meadowstomper	60			
@@ -97,6 +100,7 @@ id	name	ground	flight	swim	traits
 400647	Trained Snarler	60			
 400656	Llothien Prowler	60			
 400663	Bloodfang Widow	60			
+400682	Voidtalon of the Dark Star				slowfall
 400751	Felsteel Annihilator		310		
 400759	Primal Gladiator's Felblood Gronnling	130			
 400760	Wild Gladiator's Felblood Gronnling	130			
@@ -124,7 +128,7 @@ id	name	ground	flight	swim	traits
 400860	Archmage's Prismatic Disc		150		
 400865	Huntmaster's Loyal Wolfhawk	130	150		
 400870	Huntmaster's Fierce Wolfhawk	130	150		
-400872	Huntmaster's Dire Wolfhawk	130	150		
+400872	Huntmaster's Dire Wolfhawk	100	150		
 400875	Midnight	130			
 400878	Brawler's Burly Basilisk	130			
 400881	Arcanist's Manasaber		150		
@@ -145,7 +149,7 @@ id	name	ground	flight	swim	traits
 400995	Sharkbait			150	
 400996	Seabraid Stallion	130		280	
 400997	Gilded Ravasaur	130			
-401012	Green Marsh Hopper	60		30	waterwalk
+401012	Green Marsh Hopper	60		30	
 401013	Honeyback Harvester		150		
 401028	Mecha-Mogul Mk2				parachute
 401030	Dread Gladiator's Proto-Drake		310		
@@ -159,8 +163,9 @@ id	name	ground	flight	swim	traits
 401166	Great Sea Ray	30		100	waterwalk,surface100
 401169	Surf Jelly			100	wateronly
 401179	Palehide Direhorn	60			
-401206	Blue Marsh Hopper	60		30	waterwalk
-401207	Yellow Marsh Hopper	60		30	waterwalk
+401191	Frenzied Feltalon				slowfall
+401206	Blue Marsh Hopper	60		30	
+401207	Yellow Marsh Hopper	60		30	
 401208	Saltwater Seahorse			150	wateronly
 401219	Glacial Tidestorm	60	310	280	
 401220	Bruce	130			
@@ -218,10 +223,10 @@ id	name	ground	flight	swim	traits
 401467	Noble Bruffalon	60			
 401470	Liquid Hot Magma Slug	30			
 401471	Vengeance		310		
-401478	Skyskin Hornstrider	60			slowfall
+401478	Skyskin Hornstrider	60			
 401480	Unchained Gladiator's Soul Eater		310		
-401484	Ardenweald Wilderling	130	150		
-401485	Autumnal Wilderling	130	150		
+401484	Ardenweald Wilderling	100	150		
+401485	Autumnal Wilderling	100	150		
 401486	Winter Wilderling		150		
 401487	Summer Wilderling	130	150		
 401491	Pale Gravewing		150		
@@ -256,7 +261,7 @@ id	name	ground	flight	swim	traits
 401589	Renewed Proto-Drake		150		
 401590	Windborne Velocidrake		150		
 401591	Cliffside Wylderdrake		150		
-401595	Cerulean Marsh Hopper			30	waterwalk
+401595	Cerulean Marsh Hopper			30	
 401599	Eternal Gladiator's Soul Eater		310		
 401600	Elusive Emerald Hawkstrider	60			
 401602	Tuskarr Shoreglider			150	
@@ -315,7 +320,6 @@ id	name	ground	flight	swim	traits
 402023	Noble Flying Carpet		150		
 402039	Savage Blue Battle Turtle	30		100	
 402060	Golden Discus		150		
-402064	Sky Surfer				waterwalk
 402065	Daystorm Windsteed	130	150		
 402067	Forest Windsteed	130	150		
 402068	Dashing Windsteed	130	150		
@@ -325,12 +329,11 @@ id	name	ground	flight	swim	traits
 402075	Silver Riding Crane				slowfall
 402076	Luxurious Riding Crane				slowfall
 402077	Tropical Riding Crane				slowfall
-402088	Riverwalker Mushan				waterwalk
-402091	Voyaging Wilderling	130	150		
+402091	Voyaging Wilderling	100	150		
 402119	Stonevault Mechsuit				parachute
 402144	Delver's Dirigible		60		parachute
-402145	Kickin' Kezan Waveshredder			150	waterwalk
-402152	Pearlescent Goblin Wave Shredder			150	waterwalk
+402145	Kickin' Kezan Waveshredder			150	
+402152	Pearlescent Goblin Wave Shredder			150	
 402161	Elder Glowmite		150		
 402162	Cyan Glowmite		150		
 402165	Soaring Meaderbee		150		
@@ -372,8 +375,8 @@ id	name	ground	flight	swim	traits
 402329	Silvermoon Sweeper		150		
 402330	Twilight Witch's Sweeper		150		
 402331	Sky Witch's Sweeper		150		
-402333	Soweezi's Vintage Waveshredder		150	150	waterwalk
-402334	Bronze Goblin Waveshredder			150	waterwalk
+402333	Soweezi's Vintage Waveshredder		150	150	
+402334	Bronze Goblin Waveshredder			150	
 402347	Savage Alabaster Battle Turtle	30		100	
 402469	Prismatic Snapdragon			100	
 402470	Nightfall Skyreaver		150		
@@ -413,7 +416,7 @@ id	name	ground	flight	swim	traits
 402640	Brewfest Bomber				parachute
 402645	Kalu'ak Crest-Horn			30	
 402649	Whaletested Crest-Horn			30	
-402650	Floestrider Crest-Horn			30	waterwalk
+402650	Floestrider Crest-Horn			30	
 402651	Cragstepper Crest-Horn			30	
 402693	Amani Sunfeather		150		
 402700	Frostfall Groveglider		150		
@@ -444,7 +447,7 @@ id	name	ground	flight	swim	traits
 402834	Cabbage Pseudoshell	30			
 402835	Lavender Pseudoshell	30			
 402836	Accented Pseudoshell	30			
-402838	Fantastical Goblin Waveshredder	130	310	280	waterwalk
+402838	Fantastical Goblin Waveshredder	130	310	280	
 402842	Arcanovoid Construct		310		
 402843	Ghastropod	30			
 402845	Vicious Snapvine		150		

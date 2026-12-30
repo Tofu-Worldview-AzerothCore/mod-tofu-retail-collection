@@ -19,3 +19,14 @@ INSERT INTO `spell_dbc` (`ID`, `Attributes`, `CastingTimeIndex`, `ProcChance`, `
 (900095, 16777664, 1, 101, 21, 1, -1, 6, 1, 0, 1, 104, 1, 'Mount Water Walking', 16712190, 16712188, 16712190, 16712188, 1, 1, 1, 1, 1),
 (900096, 16777664, 1, 101, 21, 1, -1, 6, 1, 0, 1, 105, 1, 'Mount Slow Fall', 16712190, 16712188, 16712190, 16712188, 1, 1, 1, 1, 1),
 (900097, 16777664, 1, 101, 21, 1, -1, 6, 1, 59, 1, 58, 1, 'Mount Swimming +60%', 16712190, 16712188, 16712190, 16712188, 1, 1, 1, 1, 1);
+
+-- Stock mounts with a trait (Chris, 2026-12-29): slow fall for Raven Lord and the six Tallstriders, as on the collection's mounts of those models. The client's words for it: SLOW_FALL in the internal repo's client-patches/tools/build_mount_tooltips.py, the same spells.
+DELETE FROM `spell_script_names` WHERE `ScriptName` = 'spell_retail_mounts_slow_fall' AND `spell_id` IN (41252, 8396, 10800, 10801, 10802, 10803, 10804);
+INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
+(41252, 'spell_retail_mounts_slow_fall'),
+(8396, 'spell_retail_mounts_slow_fall'),
+(10800, 'spell_retail_mounts_slow_fall'),
+(10801, 'spell_retail_mounts_slow_fall'),
+(10802, 'spell_retail_mounts_slow_fall'),
+(10803, 'spell_retail_mounts_slow_fall'),
+(10804, 'spell_retail_mounts_slow_fall');
