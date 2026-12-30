@@ -11,3 +11,13 @@ DELETE FROM `creature_template_model` WHERE `CreatureID` BETWEEN 400000 AND 4199
 DELETE FROM `creature_template` WHERE `entry` BETWEEN 400000 AND 419999;
 -- Tofu Worldview: the hidden auras of data/traits.tsv.
 DELETE FROM `spell_dbc` WHERE `ID` BETWEEN 900091 AND 900097;
+DELETE FROM `spell_script_names` WHERE `ScriptName` = 'spell_retail_mounts_slow_fall';
+-- Tofu Worldview: the goblins on the Mighty Caravan Brutosaur.
+DELETE FROM `vehicle_template_accessory` WHERE `entry` = 401039;
+DELETE FROM `npc_vendor` WHERE `entry` BETWEEN 900143 AND 900146;
+DELETE FROM `gossip_menu_option` WHERE `MenuID` = 900123;
+DELETE FROM `gossip_menu` WHERE `MenuID` = 900123;
+DELETE FROM `npc_text` WHERE `ID` = 900317;
+DELETE FROM `creature_text` WHERE `CreatureID` IN (900141, 900142);
+DELETE FROM `creature_template_model` WHERE `CreatureID` IN (900141, 900142);
+DELETE FROM `creature_template` WHERE `entry` IN (900141, 900142);

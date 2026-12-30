@@ -390,6 +390,7 @@ def write_sql(path, rows, new_spells):
         inserts(f, "INSERT INTO `creature_template` (`entry`, `name`, `minlevel`, `maxlevel`, `faction`, `speed_walk`, `speed_run`, `BaseAttackTime`, `RangeAttackTime`, `unit_class`, `unit_flags`, `unit_flags2`, `type`, `movementId`, `flags_extra`) VALUES",
                 ["(%d, %s, 1, 1, %d, 1, 1.14286, 2000, 2000, 1, %d, 2048, %d, %d, %d)" % (
                     r["id"], sql_str(r["name"]), *r["k"]["creature"]) for r in rows])
+        f.writelines(tiers.vehicle_lines(tiers.load_traits()))
         inserts(f, "INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`) VALUES",
                 ["(%d, %d, %d, 1, 1)" % (r["id"], i, d) for r in rows for i, d in enumerate(r["displays"])])
         f.write("\n")

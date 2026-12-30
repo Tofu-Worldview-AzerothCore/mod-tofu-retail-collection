@@ -3,7 +3,7 @@
 
     python3 tools/retier_sql.py [--sql data/sql/db-world/mod_retail_collection.sql]
 
-For every mount row it rewrites, from the row's tier: the summon spell's fields that differ between the ground template (Amani War Bear) and the flyer template (Swift Blue Gryphon), the speeds of data/traits.tsv, its description, the teaching item's RequiredSkill and RequiredSkillRank, and the whole spell_script_names block. Everything else (creatures, looks, visuals, icons, pets) is kept as it is. Running it again changes nothing. build_items.py writes the same SQL when it runs with --sql.
+For every mount row it rewrites, from the row's tier: the summon spell's fields that differ between the ground template (Amani War Bear) and the flyer template (Swift Blue Gryphon), the speeds of data/traits.tsv, its description, the teaching item's RequiredSkill and RequiredSkillRank, the VehicleId of the mounts that carry someone, and the whole spell_script_names block. Everything else (creatures, looks, visuals, icons, pets) is kept as it is. Running it again changes nothing. build_items.py writes the same SQL when it runs with --sql.
 """
 import argparse
 import csv
@@ -90,6 +90,12 @@ def main():
 
     lines = open(args.sql, encoding="utf-8").readlines()
     out, section, changed, seen_spells, seen_items = [], None, 0, set(), set()
+    vehicles = tiers.vehicle_lines(traits)
+    if [l for l in lines if l.startswith("UPDATE `creature_template` SET `VehicleId`")] != vehicles:
+        changed += 1
+    lines = [l for l in lines if not l.startswith("UPDATE `creature_template` SET `VehicleId`")]
+    at = next(k for k, l in enumerate(lines) if l.startswith("INSERT INTO `creature_template_model`"))
+    lines[at:at] = vehicles
     i = 0
     while i < len(lines):
         line = lines[i]
