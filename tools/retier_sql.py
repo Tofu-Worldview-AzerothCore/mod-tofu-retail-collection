@@ -79,6 +79,7 @@ def main():
 
     with open(args.collection, encoding="utf-8") as f:
         rows = [dict(r, id=int(r["id"])) for r in csv.DictReader(f, delimiter="\t")]
+    tiers.ground_flyers(rows)
     scaling = tiers.load_scaling()
     tiers.check_scaling(rows, scaling)
     tier = {r["id"]: tiers.tier_of(r["kind"], r["id"], scaling) for r in rows}

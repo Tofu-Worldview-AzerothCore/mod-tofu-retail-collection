@@ -32,7 +32,7 @@ this patch's copy.
 
 Tofu Worldview: data/summon-sounds.tsv gives single mounts the retail SoundKits they summon with, in place of the rule above: the ones retail plays while the mount is cast or as it appears, which the rule doesn't read, or another mount's (its `from` column) where retail has none.
 
-Tofu Worldview: every mount gets a riding tier (tools/tiers.py): a `mount` row is a stock epic ground mount (Journeyman Riding), a `flyer` row a stock epic flying mount (Artisan Riding, flying areas only), data/traits.tsv gives single mounts another speed or something they can do, and the ids in data/scaling.tsv scale with riding skill from Apprentice Riding (a scaling flyer also flies through wow-mod-retail-pets' flyer script, spell_retail_pets_flyer).
+Tofu Worldview: every mount gets a riding tier (tools/tiers.py): a `mount` row is a stock epic ground mount (Journeyman Riding), a `flyer` row a stock epic flying mount (Artisan Riding, flying areas only), data/traits.tsv gives single mounts another speed or something they can do, data/grounded.tsv makes flyers without a flight of their own ground mounts, and the ids in data/scaling.tsv scale with riding skill from Apprentice Riding (a scaling flyer also flies through wow-mod-retail-pets' flyer script, spell_retail_pets_flyer).
 
 The creatures wear wow-mod-retail-library's looks (the `displays` column, at random when there are
 several, like retail's breeds and faction colours), so the server needs that module and the client
@@ -90,7 +90,7 @@ KINDS["flyer"] = dict(KINDS["mount"], text="Summons and dismisses a rideable %s.
 LIBRARY_DISPLAYS = 200000  # wow-mod-retail-library's display = this + the retail display id
 
 SPELL_FIELDS = 234
-F_EFFECT_MISC, F_VISUAL, F_ICON, F_ACTIVE_ICON, F_NAME, F_DESCRIPTION = 110, 131, 133, 134, 136, 170
+F_EFFECT_MISC, F_VISUAL, F_ICON, F_ACTIVE_ICON, F_NAME, F_DESCRIPTION, F_AURA = 110, 131, 133, 134, 136, 170, 187
 STRING_FIELDS = set(range(136, 152)) | set(range(153, 169)) | set(range(170, 186)) | set(range(187, 203))
 FLOAT_FIELDS = {47, 77, 78, 79, 101, 102, 103, 119, 120, 121, 216, 217, 218, 229, 230, 231}
 # Plain `int` columns of AC's spell_dbc; every other integer column is unsigned.
@@ -105,6 +105,8 @@ def load_collection(path, scaling_path=tiers.SCALING):
     for r in rows:
         for k in ("id", "retail_id", "icon_fdid"):
             r[k] = int(r[k])
+    tiers.ground_flyers(rows)
+    for r in rows:
         r["displays"] = [int(d) for d in r["displays"].split(",")]
         if not 1 <= len(r["displays"]) <= 4:
             sys.exit("%s: %s has %d looks; a creature has 1 to 4 (creature_template_model.Idx 0-3)"
@@ -128,7 +130,7 @@ def load_collection(path, scaling_path=tiers.SCALING):
         if r["tier"]:
             t = tiers.rule_of(r["tier"], traits.get(r["id"]))
             flags, skill, _, bonding, bag, quality = r["k"]["item"]
-            r["k"] = dict(r["k"], spell=t["spell"], text=t["text"], fields=t["fields"], scripts=t["scripts"], item=(flags, skill if t["rank"] else 0, t["rank"], bonding, bag, quality))
+            r["k"] = dict(r["k"], spell=t["spell"], text=t["text"], aura=t["aura"], fields=t["fields"], scripts=t["scripts"], item=(flags, skill if t["rank"] else 0, t["rank"], bonding, bag, quality))
     return rows
 
 
@@ -226,6 +228,8 @@ def patch_dbcs(files, rows, args, tmp):
         spell[F_ACTIVE_ICON] = 0
         spell[F_NAME] = add_string(spell_str, r["name"])
         spell[F_DESCRIPTION] = add_string(spell_str, r["k"]["text"] % r["name"])
+        if "aura" in r["k"]:
+            spell[F_AURA] = add_string(spell_str, r["k"]["aura"])
         spells.append(spell)
         new_spells.append(spell)
 

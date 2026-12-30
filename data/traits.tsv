@@ -430,7 +430,7 @@ id	name	ground	flight	swim	traits
 402797	Bronze Corpsefly		150		
 402798	Bronze Gravewing		150		
 402801	Galactic Gladiator's Goredrake		310		
-402804	Crimson Lupine		150		
+402804	Crimson Lupine	60			
 402805	Spectral Hawkstrider	130			
 402806	Spawn of Vyranoth		150		
 402807	Brawlin' Bruno	130			
@@ -462,7 +462,7 @@ id	name	ground	flight	swim	traits
 402973	Blackwater X-TREME Firework Rocket				parachute
 402975	Bilgewater X-TREME Firework Rocket				parachute
 402981	Tuskarr Hermit Crab			100	
-402984	Rabbit'ath	130	150		
+402984	Rabbit'ath	130			
 402988	Voidmancer's Starcarver		150		
 402990	Netherforged Nullframe		150		
 403000	Shadowbound Storybook	0	60		

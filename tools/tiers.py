@@ -6,7 +6,7 @@ Every mount row of data/collection.tsv gets one tier:
 - flyer    a stock epic flying mount: +280% flight and +100% ground speed, Artisan Riding (300), summoned only where flying mounts can fly (the area check of SPELL_ATTR4_ONLY_FLYING_AREAS, which also asks the server's flying rules, such as mod-fly-in-old-world). Its spell copies Swift Blue Gryphon (32242).
 - scaling  the special ones listed in data/scaling.tsv: Apprentice Riding (75), +60% on the ground below Journeyman Riding and +100% from it (this module's script spell_retail_mounts_scaling); a scaling row of kind "flyer" also flies like retail's mounts through wow-mod-retail-pets' flyer script (+150% with Expert, +280% with Artisan Riding, where flying mounts can fly). Its spell copies Amani War Bear (43688).
 
-The row's kind ("mount" or "flyer", from the collection) picks ground or flyer unless the id is in data/scaling.tsv. data/traits.tsv then changes single mounts of the ground and flyer tiers: their ground, flight, and swim speed, and what else they can do (rule_of below). build_items.py builds the spells and items from these rules; retier_sql.py applies the same rules to the module's SQL when the client patch tools are not at hand.
+The row's kind ("mount" or "flyer", from the collection) picks ground or flyer unless the id is in data/scaling.tsv. The flyers of data/grounded.tsv count as "mount" (ground_flyers below): they have no wings, are no ghost, machine, or thing of the sky, and their model's flight is only its run (Chris, 2026-12-29). data/traits.tsv then changes single mounts of the ground and flyer tiers: their ground, flight, and swim speed, and what else they can do (rule_of below). build_items.py builds the spells and items from these rules; retier_sql.py applies the same rules to the module's SQL when the client patch tools are not at hand.
 """
 import csv
 import os
@@ -14,6 +14,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCALING = os.path.join(HERE, "..", "data", "scaling.tsv")
 TRAITS = os.path.join(HERE, "..", "data", "traits.tsv")
+GROUNDED = os.path.join(HERE, "..", "data", "grounded.tsv")
 
 SKILL_RIDING = 762
 RIDING_APPRENTICE, RIDING_JOURNEYMAN, RIDING_EXPERT, RIDING_ARTISAN = 75, 150, 225, 300
@@ -44,11 +45,18 @@ def speed_text(ground, flight=0, swim=0, surface=0):
     return "This is %s %s %smount (%s)." % ("an" if word[0] in "aeiou" else "a", word, "flying " if flight else "", where)
 
 
+def aura_text(ground, flight=0, swim=0, surface=0, traits=()):
+    """The buff a rider has: one line for each speed and each other thing the mount gives (the client's Spell.dbc only; the same lines as the stock mounts', the internal repo's client-patches/tools/build_mount_tooltips.py)."""
+    lines = ["Increases %s speed by %d%%." % (name, speed) for speed, name in ((flight, "flight"), (ground, "ground"), (surface, "water walking"), (swim, "swimming")) if speed]
+    lines += [words for name, words in (("waterwalk", None if surface else "Walks on water."), ("slowfall", "Slows your fall."), ("parachute", "Opens a parachute when you dismount in the air.")) if name in traits and words]
+    return "\r\n".join(lines or ["Does not increase your speed."])
+
+
 TIERS = {
-    "ground": dict(spell=SPELL_GROUND, rank=RIDING_JOURNEYMAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast mount (+100%% ground)."),
-    "flyer": dict(spell=SPELL_FLYER, rank=RIDING_ARTISAN, scripts=(), text="Summons and dismisses a rideable %s. This is a very fast flying mount (+280%% flying, +100%% ground). " + ONLY_FLYING),
-    "scaling": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT,), text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+60%% or +100%% ground)."),
-    "scaling flyer": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT, FLYER_SCRIPT), text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+150%% or +280%% flying where flying mounts can fly, +60%% or +100%% ground)."),
+    "ground": dict(spell=SPELL_GROUND, rank=RIDING_JOURNEYMAN, scripts=(), aura=aura_text(100), text="Summons and dismisses a rideable %s. This is a very fast mount (+100%% ground)."),
+    "flyer": dict(spell=SPELL_FLYER, rank=RIDING_ARTISAN, scripts=(), aura=aura_text(100, 280), text="Summons and dismisses a rideable %s. This is a very fast flying mount (+280%% flying, +100%% ground). " + ONLY_FLYING),
+    "scaling": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT,), aura="Increases ground speed by 60% or 100%, depending on your Riding skill.", text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+60%% or +100%% ground)."),
+    "scaling flyer": dict(spell=SPELL_GROUND, rank=RIDING_APPRENTICE, scripts=(SCALING_SCRIPT, FLYER_SCRIPT), aura="Increases flight speed by 150% or 280%, depending on your Riding skill.\r\nIncreases ground speed by 60% or 100%, depending on your Riding skill.", text="Summons and dismisses a rideable %s. This mount is as fast as your Riding skill allows (+150%% or +280%% flying where flying mounts can fly, +60%% or +100%% ground)."),
 }
 
 
@@ -58,6 +66,18 @@ def load_scaling(path=SCALING):
         return set()
     with open(path, encoding="utf-8") as f:
         return {int(r["id"]) for r in csv.DictReader(f, delimiter="\t") if r.get("id", "").strip()}
+
+
+def ground_flyers(rows, path=GROUNDED):
+    """Makes every flyer of data/grounded.tsv (columns id and name; the name is only for people) a ground mount. Call it before the checks and tier_of."""
+    with open(path, encoding="utf-8") as f:
+        ids = {int(r["id"]) for r in csv.DictReader(f, delimiter="\t")}
+    bad = ids - {r["id"] for r in rows if r["kind"] == "flyer"}
+    if bad:
+        raise SystemExit("data/grounded.tsv: not a flyer of the collection: %s" % ", ".join(map(str, sorted(bad))))
+    for r in rows:
+        if r["id"] in ids:
+            r["kind"] = "mount"
 
 
 def tier_of(kind, row_id, scaling):
@@ -129,12 +149,12 @@ def check_traits(rows, scaling, traits):
 
 
 def rule_of(tier, trait=None):
-    """What a mount of this tier gets: spell (the template), rank (riding skill of the item), scripts, text (its description, %s the name), and fields (Spell.dbc fields that differ from the template)."""
+    """What a mount of this tier gets: spell (the template), rank (riding skill of the item), scripts, text (its description, %s the name), aura (the buff's text), and fields (Spell.dbc fields that differ from the template)."""
     rule = dict(TIERS[tier], fields={})
     if not trait:
         return rule
     if "wateronly" in trait["traits"]:
-        return dict(rule, rank=SWIM_RANK[trait["swim"]], scripts=(SWIM_SCRIPT % trait["swim"], TRAIT_SCRIPTS["wateronly"]), fields=dict(NO_GROUND), text="Summons and dismisses a rideable %%s. This is a swimming mount (+%d%%%%). It can only be ridden while swimming." % trait["swim"])
+        return dict(rule, rank=SWIM_RANK[trait["swim"]], scripts=(SWIM_SCRIPT % trait["swim"], TRAIT_SCRIPTS["wateronly"]), fields=dict(NO_GROUND), aura=aura_text(0, swim=trait["swim"]), text="Summons and dismisses a rideable %%s. This is a swimming mount (+%d%%%%). It can only be ridden while swimming." % trait["swim"])
     flyer = tier == "flyer"
     flight = (280 if trait["flight"] is None else trait["flight"]) if flyer else 0
     ground = trait["ground"]
@@ -161,4 +181,4 @@ def rule_of(tier, trait=None):
                 text.append(words)
     if flyer:
         text.append(ONLY_FLYING)
-    return dict(rule, scripts=tuple(scripts), text=" ".join(text), fields=fields)
+    return dict(rule, scripts=tuple(scripts), text=" ".join(text), aura=aura_text(ground, flight, trait["swim"] or 0, surface, trait["traits"]), fields=fields)
