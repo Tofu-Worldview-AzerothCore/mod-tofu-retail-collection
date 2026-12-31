@@ -1,0 +1,13 @@
+{
+  "looks": "looks.tsv",
+  "root": "Creature\\RetailLibrary",
+  "first_display": 900005,
+  "first_model": 900000,
+  "transmog": false,
+  "plain": true,
+  "prune_textures": true,
+  "effects": true,
+  "archives": {"mount": "patch-k.mpq"},
+  "template": {"mount": 22464},
+  "source": "Tofu-Worldview-AzerothCore/mod-tofu-retail-collection looks/looks.tsv: retail looks that mod-retail-library lacks."
+}

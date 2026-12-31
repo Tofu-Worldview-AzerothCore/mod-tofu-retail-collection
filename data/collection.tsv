@@ -1363,6 +1363,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 403107	mount	3107	Cerulean Prideclaw	346747	7754350	inv_catskybornemount_blue	A fierce and loyal mount that will accompany you on all your journeys.
 403119	flyer	3119	Wintry Witchwick's Rider	346821	7935945	inv_broomstickspicewitch	Sleek, stylish, and spooky, the Witchwick Rider offers a smooth and surprisingly comfortable ride, thanks to the ergonomic saddle requested by many a spellcaster seeking cushioned support.
 403125	mount	3125	Veteran Adventurer's Loyal Companion	346834	7931171	inv_dwarfbearmount	When it is time to answer the call to adventure, this bear will be ready to take you there.
+403133	flyer	3133	Black Malice	900005	8199011	inv_blackmalicemount	Malice has never looked better nor flown so swiftly.
 403134	mount	3134	Stone-Carved Crusher	347424	3056150	inv_deathwargmountstone	From quaking hands, and age-worn tools, the carver's work was praised. With drops of blood, and words of old, the statue's eyes unglazed.
 403135	mount	3135	Autumn Dream Jumper	349017	8519836	inv_toadardenwealdmount_autumn	As the winter night dawns, and the spring lilies fade, the Autumn Jumpers jump, under summer moon's shade.
 403136	flyer	3136	Shadowpaw Wood Watcher	347446	3747444	inv_fox2_black	They say they watch, through many eyes, the birds and woodland things. But from the groves of ancient trees, the Greenseer coven sings.
@@ -1378,6 +1379,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 403163	mount	3163	Rumbling Jungle Stegodon	348611	8415318	inv_stegodonprimalmount_green	Long ago, these temperamental creatures once roamed across the vast jungle wilds of southern Kalimdor.
 403164	mount	3164	Thundering Primal Stegodon	348612	8415319	inv_stegodonprimalmount_purple	With so many spikes, neither end is safe to approach.
 403172	flyer	3172	Winterrrgl's Pine-Powered Candy Cane Contraption	348727	8475796	inv_winterbroom	It's pine-y fresh, delivers presents, tastes great and has the merriest of murlocs, Winterrrgl, riding along with you.
+403175	flyer	3175	Markeet of the Infinite	900006	8512877	inv_markeetmount	Caw havoc and let slip the birds of the Infinite.
 403176	mount	3176	Reanimated Skeletal Raptor	234411	456563	ability_mount_fossilizedraptor	This skeletal raptor belongs in a museum. However, the necromancers who brought these bones back to life were so preoccupied with whether or not they could, they didn't stop to think if they should.
 410115	pet	115	Land Shark	215595	294472	inv_pet_babyshark	After birth, newborn sharks quickly flee their hungry mothers. Their early independence makes them dangerous, even while young.
 410220	pet	220	Withers	245943	132129	ability_druid_forceofnature	A solemn reminder of what was lost when the Worldbreaker changed the face of Azeroth.
