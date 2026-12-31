@@ -48,7 +48,7 @@ def speed_text(ground, flight=0, swim=0, surface=0):
 def aura_text(ground, flight=0, swim=0, surface=0, traits=()):
     """The buff a rider has: one line for each speed and each other thing the mount gives (the client's Spell.dbc only; the same lines as the stock mounts', the internal repo's client-patches/tools/build_mount_tooltips.py)."""
     lines = ["Increases %s speed by %d%%." % (name, speed) for speed, name in ((flight, "flight"), (ground, "ground"), (surface, "water walking"), (swim, "swimming")) if speed]
-    lines += [words for name, words in (("waterwalk", None if surface else "Walks on water."), ("slowfall", "Slows your fall."), ("parachute", "Opens a parachute when you dismount in the air."), ("caravan", "Carries a merchant and an auctioneer.")) if name in traits and words]
+    lines += [words for name, words in (("waterwalk", None if surface else "Walks on water."), ("slowfall", "Slows your fall."), ("parachute", "Opens a parachute when you dismount in the air."), ("caravan", "Carries a merchant and an auctioneer."), ("gilded", "Carries an auction house, a mailbox, a bank, a guild bank, and Gizzlo's daughter.")) if name in traits and words]
     return "\r\n".join(lines or ["Does not increase your speed."])
 
 
@@ -104,9 +104,9 @@ FLIGHT_RANK = {60: RIDING_EXPERT, 150: RIDING_EXPERT, 280: RIDING_ARTISAN, 310: 
 SWIM_RANK = {30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 150: RIDING_EXPERT, 280: RIDING_ARTISAN}  # of a mount that only swims (wateronly); any other mount's swim speed asks for nothing
 SWIM = (30, 60, 100, 150, 280)
 SURFACE = {"surface100": 100, "surface150": 150}  # trait: speed on the water's surface; the riding skill goes by its speed on land
-TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute", "wateronly": "spell_retail_mounts_water_only", "surface100": "spell_retail_mounts_surface_100", "surface150": "spell_retail_mounts_surface_150", "caravan": None}
-# caravan: carries passengers of its own; the creature is a vehicle (VEHICLE below) and its riders are rows of vehicle_template_accessory (data/sql/db-world/mod_retail_collection_caravan.sql).
-VEHICLE = {"caravan": 312}  # Vehicle.dbc of the Alliance's Traveler's Tundra Mammoth: seats 1 and 2, at the model's two vehicle attachments
+TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute", "wateronly": "spell_retail_mounts_water_only", "surface100": "spell_retail_mounts_surface_100", "surface150": "spell_retail_mounts_surface_150", "caravan": None, "gilded": None}
+# caravan, gilded: carries passengers of its own; the creature is a vehicle (VEHICLE below) and its riders are rows of vehicle_template_accessory (data/sql/db-world/mod_retail_collection_caravan.sql).
+VEHICLE = {"caravan": 900000, "gilded": 900000}  # Vehicle.dbc row of this module (mod_retail_collection_caravan.sql): seats 1 and 2 on the side benches, facing outward
 # wateronly: ridden only while swimming, with its swim speed alone. Its spell loses the ground speed effect (effect 1), so nothing takes it for a ground mount.
 # surface100, surface150: runs at +100% or +150% on the water's surface and at its ground speed on land; one of them at most, and it needs waterwalk.
 NO_GROUND = {72: 0, 75: 0, 81: 0, 87: 0, 96: 0}  # Effect, EffectDieSides, EffectBasePoints, EffectImplicitTargetA, EffectApplyAuraName of effect 1
@@ -181,7 +181,7 @@ def rule_of(tier, trait=None):
         scripts.append(SWIM_SCRIPT % trait["swim"])
     if trait["swim"] or "waterwalk" in trait["traits"]:
         fields[F_INTERRUPT] = 0  # water does not dismount the rider
-    for name, words in (("waterwalk", None if surface else "It walks on water."), ("surface100", None), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air."), ("caravan", "It carries a merchant and an auctioneer.")):
+    for name, words in (("waterwalk", None if surface else "It walks on water."), ("surface100", None), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air."), ("caravan", "It carries a merchant and an auctioneer."), ("gilded", "It carries an auction house, a mailbox, a bank, a guild bank, and Gizzlo's daughter.")):
         if name in trait["traits"]:
             if TRAIT_SCRIPTS[name]:
                 scripts.append(TRAIT_SCRIPTS[name])

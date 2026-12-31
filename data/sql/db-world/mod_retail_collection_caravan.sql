@@ -1,21 +1,28 @@
--- Tofu Worldview: the two goblins on the Mighty Caravan Brutosaur (mount 401039), in place of retail's Merchant Maku and Collector Unta (Chris, 2026-12-29).
---
--- The mount's creature 401039 is a vehicle (VehicleId 312, set in mod_retail_collection.sql from the trait "caravan" of data/traits.tsv), so the core seats these passengers when a player mounts, as on the Traveler's Tundra Mammoth. Both are neutral, so both factions can use them.
+-- Tofu Worldview: the goblins on the two brutosaurs. On the Mighty Caravan Brutosaur (mount 401039), in place of retail's Merchant Maku and Collector Unta (Chris, 2026-12-29):
 --   900141 Merchant Razzik   seat 1: a greeting with four shops, and repairs
 --   900142 Collector Vexa    seat 2: opens the auction house
--- The core loads vehicle_template_accessory rows only for a creature that has a row in npc_spellclick_spells (ObjectMgr::LoadVehicleTemplateAccessories), so 401039 gets the mammoths' (32633 and 32640).
+-- On the Trader's Gilded Brutosaur (mount 402265; Chris, 2026-12-30), both made by mod-tofu-exchange (its creatures 900149 and 900150; without that module the seats stay empty and the core logs two accessory errors at start):
+--   900149 Tilly Vaultwick     seat 1: auction house, mailbox, bank, and guild bank
+--   900150 Gizzy Coinwhistle   seat 2: the services of Gizzlo Coinwhistle
+-- Both mounts' creatures are vehicles (VehicleId 900000, set in mod_retail_collection.sql from the traits "caravan" and "gilded" of data/traits.tsv), so the core seats these passengers when a player mounts, as on the Traveler's Tundra Mammoth. All are neutral, so both factions can use them.
+-- Vehicle 900000 is the mammoth's (312) with seats of its own for index 1 and 2: VehicleSeat 900000 (copy of 2764, the left attachment, turned 90 degrees to the left) and 900001 (copy of 2765, the right one, turned to the right). They sit on the side benches as on a chair (RideAnimLoop 102; the mammoth's 91 straddles a saddle), AttachmentOffsetZ below the attachment, because that animation keeps its feet at the origin. The client reads the same rows: client-patches/tools/build_vehicle_rows.py of wow-tofuworld-internal puts them into Vehicle.dbc and VehicleSeat.dbc of patch-z from this file, so every change here also needs Publish Patches.
+-- The core loads vehicle_template_accessory rows only for a creature that has a row in npc_spellclick_spells (ObjectMgr::LoadVehicleTemplateAccessories), so both get the mammoths' (32633 and 32640).
 -- They use the core's script of the mammoth's vendors (npc_traveler_mammoth_vendor): they stay a few seconds when the mount goes, and say something from creature_text group 0.
 -- The shops (npc_vendor lists with no creature of their own, stock items at their stock prices, no limits): 900143 vials, flux, and thread; 900144 parchment, cooking, and fishing; 900145 food and drink; 900146 engineering and luxuries.
--- IDs (registry/ids.tsv of wow-tofuworld-internal): creature 900141 to 900146, gossip_menu 900123, npc_text 900317.
+-- IDs (registry/ids.tsv of wow-tofuworld-internal): creature 900141 to 900146, gossip_menu 900123, npc_text 900317, vehicle 900000, vehicleseat 900000 and 900001.
 --
 -- Check: SELECT entry, COUNT(*) FROM acore_world.npc_vendor WHERE entry BETWEEN 900143 AND 900146 GROUP BY entry; -- expected 900143 9, 900144 9, 900145 8, 900146 6
---        SELECT accessory_entry, seat_id FROM acore_world.vehicle_template_accessory WHERE entry = 401039 ORDER BY seat_id; -- expected 900141 1, 900142 2
---        SELECT npc_entry, spell_id, cast_flags, user_type FROM acore_world.npc_spellclick_spells WHERE npc_entry = 401039; -- expected 401039 61424 1 0
---        SELECT VehicleId FROM acore_world.creature_template WHERE entry = 401039; -- expected 312
+--        SELECT accessory_entry, seat_id FROM acore_world.vehicle_template_accessory WHERE entry IN (401039, 402265) ORDER BY entry, seat_id; -- expected 900141 1, 900142 2, 900149 1, 900150 2
+--        SELECT npc_entry, spell_id, cast_flags, user_type FROM acore_world.npc_spellclick_spells WHERE npc_entry IN (401039, 402265); -- expected 401039 61424 1 0, 402265 61424 1 0
+--        SELECT VehicleId FROM acore_world.creature_template WHERE entry IN (401039, 402265); -- expected 900000 twice
+--        SELECT ID, AttachmentID, PassengerYaw, RideAnimLoop FROM acore_world.vehicleseat_dbc WHERE ID IN (900000, 900001); -- expected 900000 14 1.5708 102, 900001 13 -1.5708 102
 -- Re-runnable. Needs a restart. Hand-written: tools/build_items.py and tools/retier_sql.py do not touch this file.
 
-DELETE FROM `vehicle_template_accessory` WHERE `entry` = 401039;
-DELETE FROM `npc_spellclick_spells` WHERE `npc_entry` = 401039;
+DELETE FROM `vehicle_template_accessory` WHERE `entry` IN (401039, 402265);
+DELETE FROM `npc_spellclick_spells` WHERE `npc_entry` IN (401039, 402265);
+DELETE FROM `vehicle_seat_addon` WHERE `SeatEntry` IN (900000, 900001);
+DELETE FROM `vehicleseat_dbc` WHERE `ID` IN (900000, 900001);
+DELETE FROM `vehicle_dbc` WHERE `ID` = 900000;
 DELETE FROM `npc_vendor` WHERE `entry` BETWEEN 900143 AND 900146;
 DELETE FROM `gossip_menu_option` WHERE `MenuID` = 900123;
 DELETE FROM `gossip_menu` WHERE `MenuID` = 900123;
@@ -86,8 +93,22 @@ INSERT INTO `npc_vendor` (`entry`, `slot`, `item`, `maxcount`, `incrtime`, `Exte
 (900146, 5, 51809, 0, 0, 0);
 
 INSERT INTO `npc_spellclick_spells` (`npc_entry`, `spell_id`, `cast_flags`, `user_type`) VALUES
-(401039, 61424, 1, 0);
+(401039, 61424, 1, 0),
+(402265, 61424, 1, 0);
+
+INSERT INTO `vehicle_dbc` (`ID`, `Flags`, `TurnSpeed`, `PitchSpeed`, `PitchMin`, `PitchMax`, `SeatID_1`, `SeatID_2`, `SeatID_3`, `SeatID_4`, `SeatID_5`, `SeatID_6`, `SeatID_7`, `SeatID_8`, `MouseLookOffsetPitch`, `CameraFadeDistScalarMin`, `CameraFadeDistScalarMax`, `CameraPitchOffset`, `FacingLimitRight`, `FacingLimitLeft`, `MsslTrgtTurnLingering`, `MsslTrgtPitchLingering`, `MsslTrgtMouseLingering`, `MsslTrgtEndOpacity`, `MsslTrgtArcSpeed`, `MsslTrgtArcRepeat`, `MsslTrgtArcWidth`, `MsslTrgtImpactRadius_1`, `MsslTrgtImpactRadius_2`, `MsslTrgtArcTexture`, `MsslTrgtImpactTexture`, `MsslTrgtImpactModel_1`, `MsslTrgtImpactModel_2`, `CameraYawOffset`, `UilocomotionType`, `MsslTrgtImpactTexRadius`, `VehicleUIIndicatorID`, `PowerDisplayID_1`, `PowerDisplayID_2`, `PowerDisplayID_3`) VALUES
+(900000, 1073741824, 3.142, 3.142, 0.0, 0.0, 0, 900000, 900001, 0, 0, 0, 0, 0, 0.0, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, '', '', '', '', 0.0, 0, 0.0, 225, 0, 0, 0);
+
+INSERT INTO `vehicleseat_dbc` (`ID`, `Flags`, `AttachmentID`, `AttachmentOffsetX`, `AttachmentOffsetY`, `AttachmentOffsetZ`, `EnterPreDelay`, `EnterSpeed`, `EnterGravity`, `EnterMinDuration`, `EnterMaxDuration`, `EnterMinArcHeight`, `EnterMaxArcHeight`, `EnterAnimStart`, `EnterAnimLoop`, `RideAnimStart`, `RideAnimLoop`, `RideUpperAnimStart`, `RideUpperAnimLoop`, `ExitPreDelay`, `ExitSpeed`, `ExitGravity`, `ExitMinDuration`, `ExitMaxDuration`, `ExitMinArcHeight`, `ExitMaxArcHeight`, `ExitAnimStart`, `ExitAnimLoop`, `ExitAnimEnd`, `PassengerYaw`, `PassengerPitch`, `PassengerRoll`, `PassengerAttachmentID`, `VehicleEnterAnim`, `VehicleExitAnim`, `VehicleRideAnimLoop`, `VehicleEnterAnimBone`, `VehicleExitAnimBone`, `VehicleRideAnimLoopBone`, `VehicleEnterAnimDelay`, `VehicleExitAnimDelay`, `VehicleAbilityDisplay`, `EnterUISoundID`, `ExitUISoundID`, `UiSkin`, `FlagsB`, `CameraEnteringDelay`, `CameraEnteringDuration`, `CameraExitingDelay`, `CameraExitingDuration`, `CameraOffsetX`, `CameraOffsetY`, `CameraOffsetZ`, `CameraPosChaseRate`, `CameraFacingChaseRate`, `CameraEnteringZoom`, `CameraSeatZoomMin`, `CameraSeatZoomMax`) VALUES
+(900000, -570392565, 14, 0.0, 0.0, -0.6, 0.0, 10.0, 19.290001, 0.6, 1.0, 1.5, 4.0, 37, 38, -1, 102, 128, 123, 0.0, 10.0, 19.290001, 0.6, 2.0, 1.5, 2.0, 37, 38, 39, 1.570796, 0.0, 0.0, -1, 226, 107, 158, 1, 1, 1, 0.0, 0.0, 1, 0, 0, 0, 1073741872, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+(900001, -570392565, 13, 0.0, 0.0, -0.6, 0.0, 10.0, 19.290001, 0.6, 1.0, 1.5, 4.0, 37, 38, -1, 102, 128, 123, 0.0, 10.0, 19.290001, 0.6, 2.0, 1.5, 2.0, 37, 38, 39, -1.570796, 0.0, 0.0, -1, 226, 107, 158, 1, 1, 1, 0.0, 0.0, 1, 0, 0, 0, 1073741872, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+
+-- Where a passenger lands when it leaves the seat: the rows of 2764 and 2765.
+INSERT INTO `vehicle_seat_addon` SELECT 900000, `SeatOrientation`, `ExitParamX`, `ExitParamY`, `ExitParamZ`, `ExitParamO`, `ExitParamValue` FROM `vehicle_seat_addon` WHERE `SeatEntry` = 2764;
+INSERT INTO `vehicle_seat_addon` SELECT 900001, `SeatOrientation`, `ExitParamX`, `ExitParamY`, `ExitParamZ`, `ExitParamO`, `ExitParamValue` FROM `vehicle_seat_addon` WHERE `SeatEntry` = 2765;
 
 INSERT INTO `vehicle_template_accessory` (`entry`, `accessory_entry`, `seat_id`, `minion`, `description`, `summontype`, `summontimer`) VALUES
 (401039, 900141, 1, 0, 'Mighty Caravan Brutosaur - Merchant Razzik', 6, 30000),
-(401039, 900142, 2, 0, 'Mighty Caravan Brutosaur - Collector Vexa', 6, 30000);
+(401039, 900142, 2, 0, 'Mighty Caravan Brutosaur - Collector Vexa', 6, 30000),
+(402265, 900149, 1, 0, 'Trader''s Gilded Brutosaur - Tilly Vaultwick', 6, 30000),
+(402265, 900150, 2, 0, 'Trader''s Gilded Brutosaur - Gizzy Coinwhistle', 6, 30000);

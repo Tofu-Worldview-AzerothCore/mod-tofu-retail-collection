@@ -13,8 +13,11 @@ DELETE FROM `creature_template` WHERE `entry` BETWEEN 400000 AND 419999;
 DELETE FROM `spell_dbc` WHERE `ID` BETWEEN 900091 AND 900097;
 DELETE FROM `spell_script_names` WHERE `ScriptName` = 'spell_retail_mounts_slow_fall';
 -- Tofu Worldview: the goblins on the Mighty Caravan Brutosaur.
-DELETE FROM `vehicle_template_accessory` WHERE `entry` = 401039;
-DELETE FROM `npc_spellclick_spells` WHERE `npc_entry` = 401039;
+DELETE FROM `vehicle_template_accessory` WHERE `entry` IN (401039, 402265);
+DELETE FROM `npc_spellclick_spells` WHERE `npc_entry` IN (401039, 402265);
+DELETE FROM `vehicle_seat_addon` WHERE `SeatEntry` IN (900000, 900001);
+DELETE FROM `vehicleseat_dbc` WHERE `ID` IN (900000, 900001);
+DELETE FROM `vehicle_dbc` WHERE `ID` = 900000;
 DELETE FROM `npc_vendor` WHERE `entry` BETWEEN 900143 AND 900146;
 DELETE FROM `gossip_menu_option` WHERE `MenuID` = 900123;
 DELETE FROM `gossip_menu` WHERE `MenuID` = 900123;
