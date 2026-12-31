@@ -8,8 +8,10 @@
  *
  * - spell_retail_mounts_water_only: can be summoned only while swimming, and leaving the water takes the rider off. Its summon spell has no ground speed.
  * - spell_retail_mounts_surface_<n>: +n% on the water's surface, where a water walker runs, and the summon spell's ground speed on land.
+ * - spell_retail_mounts_shapeshift: the rider turns into the mount, as retail does with it. The mount is ridden as any other; only the rider's body is hidden, by a hidden aura of its own (SHAPES, data/sql/db-world/mod_retail_collection_forms.sql).
+ * - spell_retail_mounts_hivemind: +10% speed, in the air and on the ground, for each player who rides along.
  *
- * A mount has one ground speed, the same everywhere (Chris, 2026-12-27); only water changes it, and only for the last scripts.
+ * A mount has one ground speed, the same everywhere (Chris, 2026-12-27); only water and the passengers of a Hivemind change it.
  *
  * Released under the MIT License.
  */
@@ -21,6 +23,10 @@
 #include "SpellInfo.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
+#include "Vehicle.h"
+#include <algorithm>
+#include <array>
+#include <utility>
 
 namespace
 {
@@ -36,17 +42,39 @@ namespace
     constexpr uint32 SPELL_SLOW_FALL = 900096;
     constexpr uint32 SPELL_SWIM_60 = 900097;
 
+    // The mounts a player turns into, each with the hidden transform of its rider: an invisible body whose portrait is the mount's icon.
+    constexpr std::array<std::pair<uint32, uint32>, 6> SHAPES =
+    { {
+        { 400407, 900130 }, // Sandstone Drake
+        { 400455, 900131 }, // Obsidian Nightwing
+        { 401025, 900132 }, // The Hivemind
+        { 401545, 900133 }, // Divine Kiss of Ohn'ahra
+        { 401727, 900134 }, // Tarecgosa's Visage
+        { 402339, 900135 }  // Jani's Trashpile
+    } };
+
+    constexpr uint32 ShapeOf(uint32 mount)
+    {
+        for (auto const& [spell, shape] : SHAPES)
+            if (spell == mount)
+                return shape;
+
+        return 0;
+    }
+
+    constexpr int32 HIVEMIND_SPEED = 10;      // percent for each passenger
+
     constexpr uint32 SPELL_PARACHUTE = 45472;
     constexpr float PARACHUTE_HEIGHT = 8.0f;  // yards above the ground from which getting off opens it
 
-    constexpr Milliseconds WATER_CHECK = 250ms;
+    constexpr Milliseconds RIDE_CHECK = 250ms;
     constexpr float WADING_DEPTH = 1.0f;      // yards; the core's own test (AURA_INTERRUPT_FLAG_NOT_UNDERWATER) goes by the mounted height and would want up to 2.7
     constexpr uint8 DRY_CHECKS = 3;           // checks in a row out of the water before the rider gets off, so that leaping out of it does not count
     constexpr float SURFACE_HEIGHT = 0.3f;    // yards above the water that still count as standing on it
 
-    // Calls check(player) every WATER_CHECK while the player has the aura and is in the world; ends with the aura, or when check says false. The queue is destroyed with the player.
+    // Calls check(player) every RIDE_CHECK while the player has the aura and is in the world; ends with the aura, or when check says false. The queue is destroyed with the player.
     template <typename Check>
-    void WatchWater(Player* player, uint32 mount, Check check)
+    void WatchRide(Player* player, uint32 mount, Check check)
     {
         player->m_Events.AddEventAtOffset([player, mount, check]() mutable
         {
@@ -54,8 +82,8 @@ namespace
                 return;
 
             if (!player->IsInWorld() || player->IsBeingTeleported() || check(player))
-                WatchWater(player, mount, check);
-        }, WATER_CHECK);
+                WatchRide(player, mount, check);
+        }, RIDE_CHECK);
     }
 }
 
@@ -80,18 +108,23 @@ class spell_retail_mounts_scaling : public AuraScript
     }
 };
 
-// One hidden aura on the rider for as long as the mount is up; registered once per aura.
+// One hidden aura on the rider for as long as the mount is up; registered once per aura. With none given it is the one of the mount's shape.
 class spell_retail_mounts_helper : public AuraScript
 {
     PrepareAuraScript(spell_retail_mounts_helper);
 
 public:
-    explicit spell_retail_mounts_helper(uint32 helper) : AuraScript(), _helper(helper) { }
+    explicit spell_retail_mounts_helper(uint32 helper = 0) : AuraScript(), _helper(helper) { }
 
 private:
-    bool Validate(SpellInfo const* /*spellInfo*/) override
+    bool Validate(SpellInfo const* spellInfo) override
     {
-        return ValidateSpellInfo({ _helper });
+        return ValidateSpellInfo({ _helper ? _helper : ShapeOf(spellInfo->Id) });
+    }
+
+    uint32 Helper() const
+    {
+        return _helper ? _helper : ShapeOf(GetId());
     }
 
     void HandleApply(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
@@ -102,12 +135,12 @@ private:
 
         if (player->IsInWorld())
         {
-            player->AddAura(_helper, player);
+            player->AddAura(Helper(), player);
             return;
         }
 
         // A mount saved at logout is loaded before the player is in the world: add the aura on the first update there. The queue is destroyed with the player.
-        uint32 helper = _helper;
+        uint32 helper = Helper();
         uint32 mount = GetId();
         player->m_Events.AddEventAtOffset([player, helper, mount]()
         {
@@ -118,7 +151,7 @@ private:
 
     void HandleRemove(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
     {
-        GetTarget()->RemoveAurasDueToSpell(_helper);
+        GetTarget()->RemoveAurasDueToSpell(Helper());
     }
 
     void Register() override
@@ -184,7 +217,7 @@ class spell_retail_mounts_water_only_aura : public AuraScript
 
         uint32 mount = GetId();
         uint8 dry = 0;
-        WatchWater(player, mount, [mount, dry](Player* rider) mutable
+        WatchRide(player, mount, [mount, dry](Player* rider) mutable
         {
             LiquidData const& liquid = rider->GetLiquidData();
             bool deep = (liquid.Status & MAP_LIQUID_STATUS_SWIMMING) && liquid.Level - rider->GetPositionZ() >= WADING_DEPTH;
@@ -226,7 +259,7 @@ private:
         uint32 mount = GetId();
         int32 land = GetSpellInfo()->Effects[EFFECT_1].CalcValue();
         int32 surface = _speed;
-        WatchWater(player, mount, [mount, land, surface](Player* rider)
+        WatchRide(player, mount, [mount, land, surface](Player* rider)
         {
             // A jump keeps the speed it began with.
             if (rider->HasUnitMovementFlag(MOVEMENTFLAG_FALLING))
@@ -252,6 +285,42 @@ private:
     int32 _speed;
 };
 
+class spell_retail_mounts_hivemind : public AuraScript
+{
+    PrepareAuraScript(spell_retail_mounts_hivemind);
+
+    void HandleApply(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
+    {
+        Player* player = GetTarget()->ToPlayer();
+        if (!player)
+            return;
+
+        uint32 mount = GetId();
+        WatchRide(player, mount, [mount](Player* rider)
+        {
+            int32 passengers = 0;
+            if (Vehicle const* vehicle = rider->GetVehicleKit())
+                passengers = int32(std::count_if(vehicle->Seats.begin(), vehicle->Seats.end(), [](auto const& seat) { return !seat.second.IsEmpty(); }));
+
+            // Effect 1 is the speed in the air, effect 2 the one on the ground (tools/tiers.py, FLYER_FROM_GROUND).
+            for (uint8 effect : { EFFECT_1, EFFECT_2 })
+                if (AuraEffect* speed = rider->GetAuraEffect(mount, effect))
+                {
+                    int32 wanted = speed->GetSpellInfo()->Effects[effect].CalcValue() + HIVEMIND_SPEED * passengers;
+                    if (speed->GetAmount() != wanted)
+                        speed->ChangeAmount(wanted);
+                }
+
+            return true;
+        });
+    }
+
+    void Register() override
+    {
+        AfterEffectApply += AuraEffectApplyFn(spell_retail_mounts_hivemind::HandleApply, EFFECT_0, SPELL_AURA_MOUNTED, AURA_EFFECT_HANDLE_REAL);
+    }
+};
+
 void AddRetailMountsScripts()
 {
     RegisterSpellScript(spell_retail_mounts_scaling);
@@ -262,6 +331,8 @@ void AddRetailMountsScripts()
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_swim_280", SPELL_SWIM_280);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_water_walk", SPELL_WATER_WALK);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_slow_fall", SPELL_SLOW_FALL);
+    RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_shapeshift");
+    RegisterSpellScript(spell_retail_mounts_hivemind);
     RegisterSpellScript(spell_retail_mounts_parachute);
     RegisterSpellAndAuraScriptPair(spell_retail_mounts_water_only, spell_retail_mounts_water_only_aura);
     RegisterSpellScriptWithArgs(spell_retail_mounts_surface, "spell_retail_mounts_surface_100", 100);

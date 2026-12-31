@@ -227,7 +227,7 @@ def patch_dbcs(files, rows, args, tmp):
         spell[F_ICON] = r["id"]
         spell[F_ACTIVE_ICON] = 0
         spell[F_NAME] = add_string(spell_str, r["name"])
-        spell[F_DESCRIPTION] = add_string(spell_str, r["k"]["text"] % r["name"])
+        spell[F_DESCRIPTION] = add_string(spell_str, tiers.description(r["k"], r["name"]))
         if "aura" in r["k"]:
             spell[F_AURA] = add_string(spell_str, r["k"]["aura"])
         spells.append(spell)
@@ -401,7 +401,7 @@ def write_sql(path, rows, new_spells):
         for r, row in zip(rows, new_spells):
             values = [spell_value(i, v) for i, v in enumerate(row)]
             values[F_NAME] = sql_str(r["name"])
-            values[F_DESCRIPTION] = sql_str(r["k"]["text"] % r["name"])
+            values[F_DESCRIPTION] = sql_str(tiers.description(r["k"], r["name"]))
             lines.append("(" + ", ".join(values) + ")")
         inserts(f, "INSERT INTO `spell_dbc` VALUES", lines)
         f.write("DELETE FROM `skilllineability_dbc` WHERE `ID` BETWEEN %d AND %d;\n" % BLOCK)

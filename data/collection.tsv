@@ -21,6 +21,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 400404	mount	404	Ultramarine Qiraji Battle Tank	215672	458250	trade_archaeology_sceptor of azaqir	The Tol'vir sorcerer Azj'Aqir was said to possess a scepter that would allow him to control a Qiraj battle tank outside of its Silithus home.
 400405	mount	405	Spectral Steed	237160	464161	inv_mount_spectralhorse	Dark spirits flee before the radiance of its presence.
 400406	mount	406	Spectral Wolf	237159	464162	inv_mount_spectralwolf	Fears only fire.
+400407	flyer	407	Sandstone Drake	235750	461140	inv_misc_stonedragonorange	Sandstone Drakes were studied in great detail long ago by the famed alchemist Walleye Sprysprocket. It has even been said that Walleye developed potions to mimic the drakes' physiology.
 400408	flyer	408	Mottled Drake	237231	236232	ability_mount_drake_bronze	I thought the thing was ill until it took to the air. It flies as true as any of my own. -Alexstrasza
 400410	mount	410	Armored Razzashi Raptor	214341	132253	ability_mount_raptor	The purebred royal raptors of Zul'Gurub, these mounts have become a rare sight in Stranglethorn Vale. The Gurubashi have been known to fly into a rage at the sight of any non-troll riding one of their precious beasts.
 400411	mount	411	Swift Zulian Panther	237799	132225	ability_mount_blackpanther	The jungle trolls have long coveted panther fangs, using them for rituals or as ingredients in mojos.
@@ -63,6 +64,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 400452	mount	452	Green Dragon Turtle	242250	657917	ability_mount_pandaranmountgreen	Cherished for their heavy carrying capacity and steady gait, these stalwart beasts are the mount of choice for most native Pandaren.
 400453	mount	453	Great Red Dragon Turtle	242352	656349	ability_mount_pandaranmountepicred	"Packaged upgrades include; dual-lantern fog lights, emergency brew keg, and genuine Tanji leather seat." - Turtlemaster Odai
 400454	flyer	454	Cindermane Charger	261363	1085933	inv_lavahorse	Formed by Ragnaros himself as a gift for the daughter he never had.
+400455	flyer	455	Obsidian Nightwing	242498	399041	inv_misc_reforgedarchstone_01	When you can't run, you crawl, and when you can't crawl you find someone to carry you.
 400456	flyer	456	Sapphire Panther	242500	617130	ability_mount_onyxpanther_blue	Legends say that an ancient pandaren emperor crafted the first jeweled panther for his son after the boy's twin brother died of an illness.
 400457	flyer	457	Jade Panther	242502	772765	ability_mount_onyxpanther_green	Legends say that an ancient pandaren emperor crafted the first jeweled panther for his son after the boy's twin brother died of an illness.
 400458	flyer	458	Ruby Panther	242499	617131	ability_mount_onyxpanther_red	Legends say that an ancient pandaren emperor crafted the first jeweled panther for his son after the boy's twin brother died of an illness.
@@ -383,6 +385,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 401016	mount	1016	Smoky Charger	282161	2143089	inv_horse3saddle003_black	Among the oldest horse breeds in Kul Tiras, they even led many a charge in the original struggle with the drust.
 401018	mount	1018	Terrified Pack Mule	281694	2143125	inv_horse3saddle008_donkey	This poor mule was around Drustvar when the witches took over. He's seen too much.
 401019	mount	1019	Goldenmane	281690	2143094	inv_horse3saddle003_palamino	Lord Stormsong ordered his cronies to steal this horse from the Norwington Estate in Tiragarde, as he was covetous of its luscious golden mane.
+401025	flyer	1025	The Hivemind	288835	2266815	inv_hivemind	A true union of minds.
 401026	mount	1026	Vicious War Basilisk	282528	1827501	inv_viciouswarbasiliskhorde	Its breath is worse than its bite.
 401027	mount	1027	Vicious War Basilisk	282527	1827500	inv_viciouswarbasiliskalliance	Its breath is worse than its bite.
 401028	flyer	1028	Mecha-Mogul Mk2	280864	2011128	achievement_dungeon_mogulrazdunk	The Mk2 is an updated design with a focus on comfort and reliability over firepower.
@@ -454,6 +457,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 401214	mount	1214	Azureshell Krolusk	290393	1573603	inv_trilobitemount_blue	Captured from the desolate sands of Vol'dun, this mount is surprisingly docile in captivity.
 401215	mount	1215	Rubyshell Krolusk	290394	1573607	inv_trilobitemount_red	Captured from the desolate sands of Vol'dun, this mount is surprisingly docile in captivity.
 401216	flyer	1216	Priestess' Moonsaber	290159	2470995	inv_saber3mount	Once these elegant cats were only given to high-ranking priestesses of Elune, but now they ride into battle with all manner of champion, in the service of vengeance.
+401217	flyer	1217	G.M.O.D.	290189	2011108	achievement_dungeon_coinoperatedcrowdpummeler	Garishly sporting extreme amounts of goblin flair, Gallywix commissioned his Mech of Death to one up Mekkatorque in combat and more importantly in style.
 401218	flyer	1218	Dazar'alor Windreaver	290194	1624579	inv_pterrordax2mount_bronze	Soaring high above the Battle of Dazar'alor, these beasts are drawn to the most cunning of victors.
 401219	flyer	1219	Glacial Tidestorm	290414	2530431	inv_waterelementalmount	Though she commands a variety of magical powers, Jaina has always been most proficient at summoning powerful elementals of water and ice.
 401220	mount	1220	Bruce	290419,290420	2530083	inv_crocoliskmount_blue	BRUCE!
@@ -698,6 +702,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 401542	mount	1542	Tarachnid Creeper	298884	3684809	inv_progenitorspidermount_dark	These tarachnids make their home in the darkest corners of Zereth Mortis, coming out only to hunt (or, sometimes, carry a rider around).
 401543	mount	1543	Ineffable Skitterer	298885	3684810	inv_progenitorspidermount_red	These tarachnids move with a purpose unknown to others, answering only to a higher calling. Whatever that may be, it appears to include routine assistance to mortals who need a ride. For now.
 401544	flyer	1544	Wastewarped Deathwalker	304906	4216843	inv_deathelementalmount_red	Raw swirling energy bound together into a cohesive form, it will only bend to the will of those strong enough to bind it.
+401545	flyer	1545	Divine Kiss of Ohn'ahra	310505	4094306	inv_eagle2windmount_white	...as though welcomed by the wind itself.
 401546	mount	1546	Iskaara Trader's Ottuk	302073	4093846	inv_riverotterlargemount01_black	There are no guarantees when you purchase an ottuk from Tattukiaka. At least they're cute.
 401547	mount	1547	Goldplate Bufonid	302084	3778580	inv_pogenitortoadmount_blue	This armored bufonid is always ready to leap into battle... as long as that battle is really, really close. In a pinch, it can leap multiple times and eventually reach the battle.
 401549	flyer	1549	Shimmering Aurelid	298893	3747575	ability_mount_progenitorjellyfish_darkred	Though it was once created to defend the Sepulcher of the First Ones, with its primary function now completed, it now obediently follows your command.
@@ -793,6 +798,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 401699	flyer	1699	Gleaming Moonbeast	311517	4695616	inv_magicalowlbearmount	Armored in glistening silver, these devoted mounts are said to be a blessing from Elune herself.
 401710	mount	1710	Black-Furred Bakar	311718	4741710	inv_dogprimalmount	Such a good boy. Or girl. It's hard to tell sometimes. Always good though.
 401725	mount	1725	Inferno Armoredon	312630	4690917	inv_rhinoprimalmountfire	Its tail smells like campfire but its breath smells like brimstone.
+401727	flyer	1727	Tarecgosa's Visage	312094	523897	stave_2h_tarecgosa_e_01stagefinal	"Farewell, Tarecgosa. A dear sister, hero, student, and teacher. Though blood does not bind us, you will always be family. May your soul find its place soaring among the stars."
 401729	mount	1729	Big Slick in the City	312194	5003561	inv_snailrockmount_pink	Big heart, big dreams, Big Slick.
 401730	flyer	1730	Igneous Shalewing	312242	5009628	inv_sporebatrock_red	You'd be forgiven for mistaking this creature for a flying volcanic rock. Because to some extent, it is.
 401732	flyer	1732	Cobalt Shalewing	312243	5009625	inv_sporebatrock_blue	Brood of Karokta, raised in the underlight of Zaralek Cavern.
@@ -1018,6 +1024,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 402332	flyer	2332	The Breaker's Song	323415	6156383	inv_shipmount	'Tis a rare moment in history when a sailor carves the very monster that left 'em stranded to die upon the bow of their ship. Our lot is a blasphemous and piddly bunch. To think one of us might have the humility to honor such a creature is damn near mad.
 402333	flyer	2333	Soweezi's Vintage Waveshredder	319276	5661097	inv_goblinsurfboardmount_red	This pretty lil' thing has a beautiful platinum sheen. It'll take ya sky-high in seconds! You'll be dancing around the sun to your heart's content for the low, low price of ten thousand smackeroonies.
 402334	flyer	2334	Bronze Goblin Waveshredder	319275	5661096	inv_goblinsurfboardmount_green	Even cartel employees deserve to have some R&R on occassion.
+402339	mount	2339	Jani's Trashpile	900016	2399239	inv_compy_purple	One mon's trash be another mon's loa! Hek hek hek...
 402347	mount	2347	Savage Alabaster Battle Turtle	324518	4329767	inv_turtlemount2_01	Wisdom throughout the ages has led to a well-known saying, "Nothing can outrun a cannon."
 402469	mount	2469	Prismatic Snapdragon	326133,326134,326135,326136	2027958	inv_seaeel_teal	Chameleonic creatures can oftentimes adapt their cells to match the color of the outside world. This snapdragon adopted this ability, but only to match the contents of their stomach; taking the phrase 'you are what you eat' to a whole new level.
 402470	flyer	2470	Nightfall Skyreaver	325059	943739	ability_mount_ironchimera	Descending on their prey in the dead of night, the cries of these skyreavers once instilled terror in all the children of Draenor.

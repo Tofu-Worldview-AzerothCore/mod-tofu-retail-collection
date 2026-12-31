@@ -45,10 +45,14 @@ def speed_text(ground, flight=0, swim=0, surface=0):
     return "This is %s %s %smount (%s)." % ("an" if word[0] in "aeiou" else "a", word, "flying " if flight else "", where)
 
 
+# What the mounts that carry players say (data/traits.tsv), after "It c" in the description and "C" in the buff.
+PASSENGERS = {"passenger": "%sarries one passenger.", "hivemind": "%sarries four passengers, and each makes it 10%% faster."}
+
+
 def aura_text(ground, flight=0, swim=0, surface=0, traits=()):
     """The buff a rider has: one line for each speed and each other thing the mount gives (the client's Spell.dbc only; the same lines as the stock mounts', the internal repo's client-patches/tools/build_mount_tooltips.py)."""
     lines = ["Increases %s speed by %d%%." % (name, speed) for speed, name in ((flight, "flight"), (ground, "ground"), (surface, "water walking"), (swim, "swimming")) if speed]
-    lines += [words for name, words in (("waterwalk", None if surface else "Walks on water."), ("slowfall", "Slows your fall."), ("parachute", "Opens a parachute when you dismount in the air."), ("caravan", "Carries a merchant and an auctioneer."), ("gilded", "Carries an auction house, a mailbox, a bank, a guild bank, and Gizzlo's daughter.")) if name in traits and words]
+    lines += [words for name, words in (("waterwalk", None if surface else "Walks on water."), ("slowfall", "Slows your fall."), ("parachute", "Opens a parachute when you dismount in the air."), ("caravan", "Carries a merchant and an auctioneer."), ("gilded", "Carries an auction house, a mailbox, a bank, a guild bank, and Gizzlo's daughter."), *((t, w % "C") for t, w in PASSENGERS.items())) if name in traits and words]
     return "\r\n".join(lines or ["Does not increase your speed."])
 
 
@@ -104,9 +108,12 @@ FLIGHT_RANK = {60: RIDING_EXPERT, 150: RIDING_EXPERT, 280: RIDING_ARTISAN, 310: 
 SWIM_RANK = {30: 0, 60: RIDING_APPRENTICE, 100: RIDING_JOURNEYMAN, 150: RIDING_EXPERT, 280: RIDING_ARTISAN}  # of a mount that only swims (wateronly); any other mount's swim speed asks for nothing
 SWIM = (30, 60, 100, 150, 280)
 SURFACE = {"surface100": 100, "surface150": 150}  # trait: speed on the water's surface; the riding skill goes by its speed on land
-TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute", "wateronly": "spell_retail_mounts_water_only", "surface100": "spell_retail_mounts_surface_100", "surface150": "spell_retail_mounts_surface_150", "caravan": None, "gilded": None}
+TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spell_retail_mounts_slow_fall", "parachute": "spell_retail_mounts_parachute", "wateronly": "spell_retail_mounts_water_only", "surface100": "spell_retail_mounts_surface_100", "surface150": "spell_retail_mounts_surface_150", "caravan": None, "gilded": None, "shapeshift": "spell_retail_mounts_shapeshift", "passenger": None, "hivemind": "spell_retail_mounts_hivemind"}
 # caravan, gilded: carries passengers of its own; the creature is a vehicle (VEHICLE below) and its riders are rows of vehicle_template_accessory (data/sql/db-world/mod_retail_collection_caravan.sql).
-VEHICLE = {"caravan": 900000, "gilded": 900000}  # Vehicle.dbc row of this module (mod_retail_collection_caravan.sql): seats 1 and 2 on the side benches, facing outward
+# passenger, hivemind: one or four players of the group can ride along; a hivemind's speed grows with each of them (src/RetailMountsRide.cpp).
+VEHICLE = {"caravan": 900000, "gilded": 900000, "passenger": 900001, "hivemind": 900002}  # Vehicle.dbc rows of this module (mod_retail_collection_caravan.sql)
+# shapeshift: the player turns into the mount, as on retail. The mount is ridden as any other, but its rider has an invisible body (data/sql/db-world/mod_retail_collection_forms.sql), so every such mount needs its rows there, a line in SHAPES of src/RetailMountsRide.cpp, a display in the internal repo's client-patches/data/mount_displays.tsv, and its words here.
+SHAPES = {400407: "a Sandstone Drake", 400455: "an Obsidian Nightwing", 401025: "the Hivemind", 401545: "a great white eagle of the winds", 401727: "the likeness of Tarecgosa", 402339: "a saurid of the loa Jani"}
 # wateronly: ridden only while swimming, with its swim speed alone. Its spell loses the ground speed effect (effect 1), so nothing takes it for a ground mount.
 # surface100, surface150: runs at +100% or +150% on the water's surface and at its ground speed on land; one of them at most, and it needs waterwalk.
 NO_GROUND = {72: 0, 75: 0, 81: 0, 87: 0, 96: 0}  # Effect, EffectDieSides, EffectBasePoints, EffectImplicitTargetA, EffectApplyAuraName of effect 1
@@ -126,6 +133,9 @@ def load_traits(path=TRAITS):
                 raise SystemExit("data/traits.tsv: %d is listed twice" % row_id)
             out[row_id] = {k: int(r[k]) if r[k] else None for k in ("ground", "flight", "swim")}
             out[row_id]["traits"] = [t for t in r["traits"].split(",") if t]
+            if ("shapeshift" in out[row_id]["traits"]) != (row_id in SHAPES):
+                raise SystemExit("data/traits.tsv: %d: the trait shapeshift and SHAPES of tools/tiers.py disagree" % row_id)
+            out[row_id]["shape"] = SHAPES.get(row_id)
     return out
 
 
@@ -155,6 +165,11 @@ def check_traits(rows, scaling, traits):
             raise SystemExit("data/traits.tsv: %d: %s" % (row_id, problem))
 
 
+def description(rule, name):
+    """A mount's description with its name in it (one that ends in a dot, G.M.O.D., gets no second one)."""
+    return (rule["text"] % name).replace(name + ". ", name.rstrip(".") + ". ") if name.endswith(".") else rule["text"] % name
+
+
 def rule_of(tier, trait=None):
     """What a mount of this tier gets: spell (the template), rank (riding skill of the item), scripts, text (its description, %s the name), aura (the buff's text), and fields (Spell.dbc fields that differ from the template)."""
     rule = dict(TIERS[tier], fields={})
@@ -167,7 +182,7 @@ def rule_of(tier, trait=None):
     ground = trait["ground"]
     if ground is None:
         ground = 60 if flyer and flight <= 150 else 100
-    scripts, text, fields = [], ["Summons and dismisses a rideable %s."], {}
+    scripts, text, fields = [], ["%%.0sTurns you into %s." % trait["shape"] if trait["shape"] else "Summons and dismisses a rideable %s."], {}
     if flyer:
         fields[F_FLIGHT] = flight - 1
         rule["rank"] = FLIGHT_RANK[flight]
@@ -181,7 +196,7 @@ def rule_of(tier, trait=None):
         scripts.append(SWIM_SCRIPT % trait["swim"])
     if trait["swim"] or "waterwalk" in trait["traits"]:
         fields[F_INTERRUPT] = 0  # water does not dismount the rider
-    for name, words in (("waterwalk", None if surface else "It walks on water."), ("surface100", None), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air."), ("caravan", "It carries a merchant and an auctioneer."), ("gilded", "It carries an auction house, a mailbox, a bank, a guild bank, and Gizzlo's daughter.")):
+    for name, words in (("waterwalk", None if surface else "It walks on water."), ("surface100", None), ("surface150", None), ("slowfall", "It falls slowly."), ("parachute", "It opens a parachute when you dismount in the air."), ("caravan", "It carries a merchant and an auctioneer."), ("gilded", "It carries an auction house, a mailbox, a bank, a guild bank, and Gizzlo's daughter."), ("shapeshift", None), *((t, (w % "It c").replace("%", "%%")) for t, w in PASSENGERS.items())):
         if name in trait["traits"]:
             if TRAIT_SCRIPTS[name]:
                 scripts.append(TRAIT_SCRIPTS[name])

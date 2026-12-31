@@ -4,6 +4,7 @@ id	name	ground	flight	swim	traits
 400388	Goblin Trike	60			
 400389	Goblin Turbo-Trike	60			
 400396	Drake of the South Wind		310		
+400407	Sandstone Drake				shapeshift,passenger
 400408	Mottled Drake		310		
 400410	Armored Razzashi Raptor	130			
 400411	Swift Zulian Panther	130			
@@ -31,6 +32,7 @@ id	name	ground	flight	swim	traits
 400450	Pandaren Kite	30	60		
 400452	Green Dragon Turtle	30		100	
 400453	Great Red Dragon Turtle	60		100	
+400455	Obsidian Nightwing				shapeshift,passenger
 400467	Cataclysmic Gladiator's Twilight Drake		310		
 400469	Depleted-Kyparium Rocket				parachute
 400470	Geosynchronous World Spinner		60		parachute
@@ -151,6 +153,7 @@ id	name	ground	flight	swim	traits
 400997	Gilded Ravasaur	130			
 401012	Green Marsh Hopper	60		30	
 401013	Honeyback Harvester		150		
+401025	The Hivemind				shapeshift,hivemind
 401028	Mecha-Mogul Mk2				parachute
 401030	Dread Gladiator's Proto-Drake		310		
 401031	Sinister Gladiator's Proto-Drake		310		
@@ -243,6 +246,7 @@ id	name	ground	flight	swim	traits
 401539	Unsuccessful Prototype Fleetpod			150	
 401540	Scarlet Helicid	30			
 401544	Wastewarped Deathwalker		150		
+401545	Divine Kiss of Ohn'ahra				shapeshift
 401546	Iskaara Trader's Ottuk	60		150	
 401547	Goldplate Bufonid			30	
 401549	Shimmering Aurelid		150	150	
@@ -293,6 +297,7 @@ id	name	ground	flight	swim	traits
 401692	Wondrous Wavewhisker			150	
 401698	Rocket Shredder 9001				parachute
 401710	Black-Furred Bakar	60			
+401727	Tarecgosa's Visage				shapeshift
 401729	Big Slick in the City	0			
 401730	Igneous Shalewing		150		
 401736	Boulder Hauler		150		
@@ -378,6 +383,7 @@ id	name	ground	flight	swim	traits
 402331	Sky Witch's Sweeper		150		
 402333	Soweezi's Vintage Waveshredder		150	150	
 402334	Bronze Goblin Waveshredder			150	
+402339	Jani's Trashpile				shapeshift
 402347	Savage Alabaster Battle Turtle	30		100	
 402469	Prismatic Snapdragon			100	
 402470	Nightfall Skyreaver		150		

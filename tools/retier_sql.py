@@ -131,7 +131,7 @@ def main():
                     want.update(rule[row_id]["fields"])
                     for f, v in want.items():
                         new[f] = spell_value(f, v)
-                    new[F_DESCRIPTION] = sql_str(rule[row_id]["text"] % name[row_id])
+                    new[F_DESCRIPTION] = sql_str(tiers.description(rule[row_id], name[row_id]))
                 else:
                     seen_items.add(row_id)
                     new[ITEM_RANK] = str(rule[row_id]["rank"])

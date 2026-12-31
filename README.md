@@ -1,12 +1,12 @@
 # mod-retail-collection
 
-Fork of [wow-mod-retail-collection](https://github.com/buildthehomelab/wow-mod-retail-collection) by buildthehomelab, which adds 1,372 later-expansion mounts (1,373 here, with Goldrinn Shrine Defender) and 1,975 companion pets as items players can learn. This fork makes each mount ride like a stock 3.3.5a mount.
+Fork of [wow-mod-retail-collection](https://github.com/buildthehomelab/wow-mod-retail-collection) by buildthehomelab, which adds 1,372 later-expansion mounts (1,380 here, with Goldrinn Shrine Defender and the seven that retail turns you into) and 1,975 companion pets as items players can learn. This fork makes each mount ride like a stock 3.3.5a mount.
 
 <!-- screenshot: A retail mount beside a classic mount (docs/mod-retail-collection.png) -->
 
 - Ground mounts run at +60%, +100%, or +130%, mostly by quality, with a few slow ones for fun. Flying mounts fly at +150%, +280%, or +310%, and can be summoned only where flying is allowed. The fastest ground speed is +130%.
 - `data/grounded.tsv` lists retail flyers that only run here: no wings, no ghost or machine, and no flying motion of their own.
-- `data/traits.tsv` gives single mounts their own ground, flight, and swim speeds, water walking, slow fall, a parachute, or passengers of their own, or make them ride only while swimming.
+- `data/traits.tsv` gives single mounts their own ground, flight, and swim speeds, water walking, slow fall, a parachute, or passengers of their own, or make them ride only while swimming. On six of them you turn into the mount, as on retail, and three of those carry other players.
 - Mounts with no summon sound in retail borrow one (`data/summon-sounds.tsv`).
 - `tools/retier_sql.py` reapplies the riding rules to the SQL without rebuilding the client patch.
 

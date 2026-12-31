@@ -55,7 +55,8 @@ LIBRARY_OFFSET = 200000  # a library look's display id is 200000 + its retail di
 CAPABILITY_FLY = 0x2
 WATER_TYPES = {254}
 # Left out: ghost mounts (type 242, retail puts a dead player on one) and self mounts (Mount
-# flag 0x2: the player turns into the creature, which a mounted aura can't do).
+# flag 0x2: the player turns into the creature), unless the list has them: those are added by hand,
+# with rows of their own for the rider's body (tools/tiers.py, shapeshift; Tofu Worldview).
 GHOST_TYPE = 242
 MOUNT_FLAG_SELF = 0x2
 # A creature has at most four looks (creature_template_model.Idx 0-3, a check in the core's
@@ -201,7 +202,7 @@ def main():
         if mount_type == GHOST_TYPE:
             skipped.setdefault("ghost mount (only while dead)", []).append(name)
             continue
-        if int(m["Flags"]) & MOUNT_FLAG_SELF:
+        if int(m["Flags"]) & MOUNT_FLAG_SELF and MOUNT_BASE + retail_id not in had:
             skipped.setdefault("self mount (the player becomes it)", []).append(name)
             continue
         kind = "flyer" if mount_type in flies and mount_type not in WATER_TYPES else "mount"
@@ -265,6 +266,9 @@ def main():
                 r["displays"] = []
                 continue
         first = r["retail"][:MAX_LOOKS]
+        if any(d >= 900000 for d in had.get(r["id"], ())):  # Tofu: wears a display of our own (Jani's Trashpile)
+            r["displays"] = had[r["id"]]
+            continue
         if len(r["retail"]) > MAX_LOOKS:
             skipped.setdefault("looks past the first %d dropped" % MAX_LOOKS, []).append(
                 "%s (%d)" % (r["name"], len(r["retail"])))

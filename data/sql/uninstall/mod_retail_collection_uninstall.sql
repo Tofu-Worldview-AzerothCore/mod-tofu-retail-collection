@@ -15,9 +15,9 @@ DELETE FROM `spell_script_names` WHERE `ScriptName` = 'spell_retail_mounts_slow_
 -- Tofu Worldview: the goblins on the Mighty Caravan Brutosaur.
 DELETE FROM `vehicle_template_accessory` WHERE `entry` IN (401039, 402265);
 DELETE FROM `npc_spellclick_spells` WHERE `npc_entry` IN (401039, 402265);
-DELETE FROM `vehicle_seat_addon` WHERE `SeatEntry` IN (900000, 900001);
-DELETE FROM `vehicleseat_dbc` WHERE `ID` IN (900000, 900001);
-DELETE FROM `vehicle_dbc` WHERE `ID` = 900000;
+DELETE FROM `vehicle_seat_addon` WHERE `SeatEntry` BETWEEN 900000 AND 900006;
+DELETE FROM `vehicleseat_dbc` WHERE `ID` BETWEEN 900000 AND 900006;
+DELETE FROM `vehicle_dbc` WHERE `ID` BETWEEN 900000 AND 900002;
 DELETE FROM `npc_vendor` WHERE `entry` BETWEEN 900143 AND 900146;
 DELETE FROM `gossip_menu_option` WHERE `MenuID` = 900123;
 DELETE FROM `gossip_menu` WHERE `MenuID` = 900123;
@@ -25,3 +25,9 @@ DELETE FROM `npc_text` WHERE `ID` = 900317;
 DELETE FROM `creature_text` WHERE `CreatureID` IN (900141, 900142);
 DELETE FROM `creature_template_model` WHERE `CreatureID` IN (900141, 900142);
 DELETE FROM `creature_template` WHERE `entry` IN (900141, 900142);
+-- Tofu Worldview: the riders of the mounts a player turns into.
+DELETE FROM `spell_dbc` WHERE `ID` BETWEEN 900130 AND 900135;
+DELETE FROM `creature_template_model` WHERE `CreatureID` BETWEEN 900182 AND 900187;
+DELETE FROM `creature_template` WHERE `entry` BETWEEN 900182 AND 900187;
+DELETE FROM `creature_model_info` WHERE `DisplayID` BETWEEN 900010 AND 900016;
+DELETE FROM `creaturedisplayinfo_dbc` WHERE `ID` BETWEEN 900010 AND 900016;
