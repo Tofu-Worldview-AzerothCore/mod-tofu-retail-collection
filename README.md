@@ -1,6 +1,6 @@
 # mod-retail-collection
 
-Fork of [wow-mod-retail-collection](https://github.com/buildthehomelab/wow-mod-retail-collection) by buildthehomelab, which adds 1,372 later-expansion mounts and 1,975 companion pets as items players can learn. This fork makes each mount ride like a stock 3.3.5a mount.
+Fork of [wow-mod-retail-collection](https://github.com/buildthehomelab/wow-mod-retail-collection) by buildthehomelab, which adds 1,372 later-expansion mounts (1,373 here, with Goldrinn Shrine Defender) and 1,975 companion pets as items players can learn. This fork makes each mount ride like a stock 3.3.5a mount.
 
 <!-- screenshot: A retail mount beside a classic mount (docs/mod-retail-collection.png) -->
 
