@@ -1393,6 +1393,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 410267	pet	267	Enchanted Lantern	236902	134249	inv_misc_lantern_01	Reduces the likelihood of being eaten by monsters when you enter pitch-black places.
 410268	pet	268	Lil' Deathwing	235338	441880	inv_dragonwhelpcataclysm	Nations tremble under his shadow - the Destroyer, the one-time Aspect of Earth, and the monster responsible for breaking Azeroth asunder. Now in a convenient travel-size!
 410271	pet	271	Rustberg Gull	236499	464160	inv_misc_seagullpet_01	This bird is a salty veteran of the endless naval battles surrounding Tol Barad--a veteran whose grown plump from picking through the leftovers, that is.
+410277	pet	277	Clockwork Gnome	900020	134152	inv_misc_head_clockworkgnome_01	Thought to be an original construct of the titans, the clockwork gnome has some gears smaller than the eye can see.
 410278	pet	278	Fox Kit	233217	462532	inv_misc_foxkit	The fighting in Tol Barad has made it difficult to find these kits, and numerous would-be owners have decimated the fox population there as a result.
 410279	pet	279	Tiny Shale Spider	236637	134397	inv_misc_qirajicrystal_03	The elemental shale spider is no true arachnid, but it has durability and ferocity that make it feared even in Deepholm.
 410285	pet	285	Landro's Lil' XT	232031	254104	achievement_boss_xt002deconstructor_01	Always 'ready to play,' Landro's Lil' XT is almost indistinguishable from the original. Prone to tantrums and narcolepsy.
@@ -1411,6 +1412,8 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 410306	pet	306	Winterspring Cub	237712	132252	ability_mount_pinktiger	Winterspring cubs are happiest when frolicking in freshly fallen snow.
 410307	pet	307	Lashtail Hatchling	238065	132193	ability_hunter_pet_raptor	Born in the jungles of Stranglethorn, unlucky raptor hatchlings are often captured by the Gurubashi and taken to the troll city of Zul'Gurub.
 410308	pet	308	Legs	238134	254502	achievement_boss_theblackstalker	Wild marsh walkers are dangerously aggressive, but they're loyal and affectionate if you manage to tame them.
+410309	pet	309	Pterrordax Hatchling	900025	516665	inv_misc_archaeology_babypterrodax	Pterrordax eggs are incubated underneath the fossils of their forebears, allowing the hatchlings to absorb their ancestors' ferocity and intelligence.
+410310	pet	310	Voodoo Figurine	900026	516666	inv_misc_archaeology_trollgolem	Voodoo figurines were often empowered by flasks of mojo, troll sweat, and the flesh of tribal enemies.
 410311	pet	311	Guardian Cub	238359	519402	inv_pet_wingedlion	Still a little clumsy, this tiny winged lion is learning how to be the best mount it can be!
 410316	pet	316	Cenarion Hatchling	216943	132833	inv_egg_02	Not yet the fearsome creatures they grow to in adulthood, the Cenarion hatchlings have an almost harmless appearance that has caught novice trainers of the Cenarion Circle off guard.
 410317	pet	317	Hyjal Bear Cub	238455	446127	inv_misc_bearcubbrown	The cubs of Hyjal suffered much during the Cataclysm. On the bright side, the devastation also led to their newfound love of heights and daredevil stunts.
@@ -1444,6 +1447,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 410381	pet	381	Porcupette	241833	644001	inv_pet_porcupine	Despite the name you should absolutely never, ever pet it.
 410382	pet	382	Sun Darter Hatchling	274529	1675028	inv_faeriedragon2_orange	This unique species of faerie dragon is not usually found on Azeroth.
 410383	pet	383	Eternal Strider	243798	643423	inv_pet_waterstrider	It seems like a trick to the eyes, but the eternal strider can walk across water, its small feet never breaking the surface.
+410384	pet	384	Otter Pup	900027	645906	inv_pet_otter	The thick pelt of the otter makes it adaptable to any climate, but it particularly prefers frigid waters where abalone is plentiful.
 410385	pet	385	Mouse	204959,204960	647701	inv_pet_mouse	It seems that mice are completely incapable of resisting cheese even in the face of imprisonment, injury, or death.
 410386	pet	386	Prairie Dog	201072	656176	inv_pet_prairiedog	Distinct from their tree dwelling cousins, these ground squirrels make their homes on the plains of Azeroth and beyond.
 410387	pet	387	Snake	201206,206303,202957,202958	132211	ability_hunter_snaketrap	Due to recent accidents, the goblin cartels have prohibited anyone from bringing snakes on a zeppelin.
@@ -1834,7 +1838,9 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411428	pet	1428	Zomstrok	257803	134048	inv_misc_food_92_lobster	Zomstrok is evil incarnate, the unholy mistake of someone maddened by isolation, a creation that could not be undone.
 411429	pet	1429	Autumnal Sproutling	257823	960698	inv_misc_herb_wldsteelbloom_petal	From seed to flower, a tiny terror is grown.
 411430	pet	1430	Forest Sproutling	257822	960698	inv_misc_herb_wldsteelbloom_petal	From seed to flower, a tiny terror is grown.
+411431	pet	1431	Kelp Sproutling	900029	960698	inv_misc_herb_wldsteelbloom_petal	From seed to flower, a tiny terror is grown.
 411432	pet	1432	Nightshade Sproutling	257824	960698	inv_misc_herb_wldsteelbloom_petal	From seed to flower, a tiny terror is grown.
+411433	pet	1433	Sassy Sproutling	900030	960698	inv_misc_herb_wldsteelbloom_petal	From seed to flower, a tiny terror is grown.
 411434	pet	1434	Sun Sproutling	257825	960698	inv_misc_herb_wldsteelbloom_petal	From seed to flower, a tiny terror is grown.
 411435	pet	1435	Leatherhide Runt	258606	134060	inv_misc_foot_centaur	Many years ago, an ogre tried to use a leatherhide runt as kickball. He was forever known as Onefoot afterwards.
 411441	pet	1441	Mud Jumper	247992	804968	inv_pet_toad_brown	Orcish children have a tradition where they sneak up on a mud jumper and whisper a secret they wish to come true. If the mud jumper doesn't jump, the wish will come true.
@@ -1864,6 +1870,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411478	pet	1478	Syd the Squid	247931	632858	inv_misc_fish_102	This tiny squid seems to enjoy wearing pants, but where in the world would you find some that fit?
 411495	pet	1495	Ore Eater	260875	443397	inv_misc_leather_shellfragment	They eat and eat and eat, until they grow large. Then they eat some more.
 411511	pet	1511	Lovebird Hatchling	228502	132198	ability_hunter_pet_tallstrider	Of course there are hatchlings, they're called Lovebirds aren't they?
+411514	pet	1514	Mystical Spring Bouquet	900031	615230	inv_misc_herb_rainpoppy	Animated by magical means, and chlorophyll.
 411515	pet	1515	Stonegrinder	258736	986489	inv_eng_gizmo3	The master-crafted gear assembly and precision joints in this robot are clearly made with love.
 411516	pet	1516	Bush Chicken	230969	132926	inv_feather_13	Following their introduction to the mainland by the goblins, Bush Chickens have become the entre du jour for Pilgrim's Bounty due to their high deliciousness and low intelligence.
 411517	pet	1517	Blazing Cindercrawler	238473	519830	inv_helm_circlet_firelands_d_01	Tiny, incinerated corpses of various insects line its cage.
@@ -1883,6 +1890,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411541	pet	1541	Hydraling	260016	463493	trade_archaeology_whitehydrafigurine	The hydraling can be an expensive pet, as it is capable of eating from three food bowls at the same time.
 411542	pet	1542	Frostwolf Pup	254855	1120424	inv_pet_frostwolfpup	These pups are bundles of fur and teeth until they grow up, at which point they are really just teeth.
 411543	pet	1543	Pygmy Cow	258932	136072	spell_nature_polymorph_cow	Originally bred to make milk more palatable for gnomes.
+411544	pet	1544	Hatespark the Tiny	900032	525026	spell_fire_ragnaros_supernova	His hate is not diminished by size.
 411545	pet	1545	Firewing	259017	526578	ability_mount_fireravengodmount	Don't line her cage with paper unless you want a fire.
 411546	pet	1546	Stormwing	260458	897087	ability_mount_stormcrowmount	Half bird, half elemental, the beautiful Stormwing is truly capable of shock and awe.
 411564	pet	1564	Doom Bloom	260732	134205	inv_misc_herb_dreamingglory	A clear indication why goblin fertilizers should be used sparingly.
@@ -1922,6 +1930,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411601	pet	1601	Servant of Demidos	261016	136221	spell_shadow_summonvoidwalker	Demidos created a great many servants when he was hosting parties for other void lords.
 411602	pet	1602	Grommloc	261127	1044791	inv_grommloc	No matter how much he screams, never give him demon blood.
 411603	pet	1603	Argi	261128	1044790	inv_babyspacegoat	Often caught chewing on things they shouldn't be, goats were initially blamed for the crash of the Exodar.
+411604	pet	1604	Nethaera's Light	900033	463483	trade_archaeology_draenei candelabra	The lost magical light of a Dalaran mage, or sentient candle with a positive attitude? You decide.
 411605	pet	1605	Trunks	261148	656597	inv_pet_baby_elekk_blue	A magical friend created with equal parts adventure and spirit.
 411615	pet	1615	Parched Lizard	236585,243221	463491	trade_archaeology_trolllizardfootcharm	Not only is it quick, it's loud too!
 411622	pet	1622	Grotesque	261884	458967	ability_deathknight_summongargoyle	A smaller gargoyle that is used to divert the flow of rainwater on scourge buildings to prevent mausoleum flooding.
@@ -1937,6 +1946,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411633	pet	1633	Chaos Pup	262466	1100177	inv_pet_voidhound	The Twisting Nether is an infinite abyss of terrors and one small corner of extreme cuteness.
 411634	pet	1634	Wretched Servant	261898	1100179	inv_pet_wretchedelf	Magic-addicted elves too small and frail to serve in Kil'Jaeden's army were relegated to servant roles for the higher-class demons.
 411635	pet	1635	K'ute	261900	1100172	inv_pet_naaru	When this pet is near, calming chimes fill your mind and remind you of a time long passed.
+411636	pet	1636	Race MiniZep	900034	134509	inv_misc_toy_05	One of the Darkmoon Race's most obnoxious obstacles, now in the palm of your hand!
 411639	pet	1639	Graves	262354	1065381	inv_gravegolempet	In one invasion of the Haunted Mines, a team of heroes only managed to collect a single skull. The golem that resulted, too small to do much damage to the enemy towers, wandered off into the Nexus, eventually finding its way to Azeroth.
 411655	pet	1655	Slithershock Elver	262440	133897	inv_misc_fish_11	The rivers of Draenor are filled with moray. They are vicious predators, attacking anything that enters the water.
 411656	pet	1656	Young Talbuk	260609	1044501	inv_talbukdraenor_white	Talbuk grow their horns to full size at an early age.
@@ -1946,6 +1956,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411663	pet	1663	Periwinkle Calf	258760	979220	inv_babyhippo01	These playful little riverbeasts enjoy scooping up a large mouthful of water and then spitting it at one another.
 411664	pet	1664	Nightmare Bell	263584	133706	inv_misc_bell_01	Once a holy artifact used by draenei priests to calm spirits, it has become animated by anguished souls and drawn to locations of death and corruption.
 411665	pet	1665	Ghostshell Crab	263691	237176	inv_jewelcrafting_azurecrab	These crabs have developed an advanced form of camouflage that causes their skin to appear translucent.
+411666	pet	1666	Blorp	900035	237308	inv_misc_fish_57	This fish doesn't seem to respond to your commands at all, or notice that you're there, really.
 411672	pet	1672	Corrupted Nest Guardian	264097	1117883	ability_felarakkoa_feldetonation_green	There is very little difference between a corrupted nest guardian and an omelette chef.
 411687	pet	1687	Left Shark	264194	294472	inv_pet_babyshark	Who would leave such a cute shark behind? The Iron Horde truly has no soul.
 411688	pet	1688	Crusher	264222	1003743	achievement_boss_oregorger	Found wandering in a small blizzard, this lost goren carries a mining pick to show that he is a jack of all trades.
@@ -2043,6 +2054,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411920	pet	1920	Transmutant	271828	463532	inv_misc_endlesspotion	When alchemy goes wrong... So, so, wrong.
 411921	pet	1921	Untethered Wyrmling	271827	132841	inv_elemental_mote_mana	A wyrmlings temperment hinges primarily on how long its been since its fed on mana. Remember to feed your pets.
 411922	pet	1922	Lurking Owl Kitten	271826	132116	ability_druid_catformattack	It's a bird! It's a cat! It's... biting me...
+411926	pet	1926	Hungering Claw	900036	537022	spell_priest_voidtendrils	Thousands of years ago, ten magisters were exiled from Highborne society for seeking power in the corrupting darkness. In the wilds, they found hunger, desperation, and Kosumoth.
 411928	pet	1928	Firebat Pup	268860	1338893	inv_batpet	Fire it up!
 411929	pet	1929	Corgnelius	268845	1339013	inv_corgi2	True royalty among Corgis.
 411930	pet	1930	Lagan	271980	133897	inv_misc_fish_11	Fond of slithering through tight spaces, these sea creatures lurk in the wreckage of sunken ships.
@@ -2052,6 +2064,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411934	pet	1934	Benax	272658	804967	inv_pet_toad_blue	Younger brother to Anax. Big brother to Cenax and Denax.
 411935	pet	1935	Squirky	272660	1450884	inv_babymurloc3_yellow	During a special time of year, a secretive clan of murlocs often sends young tadpoles out to explore, adventure, and begin their tale.
 411936	pet	1936	Mischief	273353	1411879	inv_pet_felkitten	This ferocious feline followed the fel forces into Azeroth during the Legion's return.
+411937	pet	1937	Wondrous Wisdomball	900037	1129713	quest_khadgar	A magical wisdom-filled head in a ball bearing Khadgar's visage, it can only answer questions with a few phrases.
 411938	pet	1938	Rescued Fawn	270663	1383844	inv_babydeer	With enough of your love, and tiny milk bottles, she will grow strong enough to rejoin the wild.
 411939	pet	1939	Legionnaire Murky	273352	1411890	inv_pet_hordemurloc	A proud supporter of the Horde, this tiny murloc left his clutch to seek out blue-clad foes to slay.
 411940	pet	1940	Knight-Captain Murky	273351	1411878	inv_pet_alliancemurloc	A tiny admirer of the Alliance, this courageous murloc made his own sword and shield to slay red-clad foes.
@@ -2100,6 +2113,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412041	pet	2041	Pocket Cannon	275498	1373903	ability_rogue_cannonballbarrage	Mr. Smite kept this in his trunk, but always seemed to prefer his hammer. Seems like a mistake in hindsight.
 412042	pet	2042	Scraps	275766	135551	inv_weapon_crossbow_22	He's one cowardly companion, because he's got no guts...
 412047	pet	2047	Ban-Fu, Cub of Ban-Lu	275989	1598223	inv_tigergodcubmonk	Introducing the youngest member of the Xuen Dynasty! Daughter of Ban-Lu. Niece of Xu-Fu. Granddaughter of the celestial Xuen... It's Ban-Fu!
+412048	pet	2048	Golden Retriever	900038	1600298	inv_aussiepup_gretiever	Such a good boy.
 412049	pet	2049	Son of Skum	276262	134310	inv_misc_monsterscales_08	He's very friendly, but any amount of snuggles is going to result in you getting a nasty shock.
 412050	pet	2050	Orphaned Felbat	268861	1321546	inv_felbatmount	Sure are a lot of these around the Broken Shore.
 412051	pet	2051	Twilight	276595	1616893	inv_shadowstalkerpantherpet	This energetic kitten changes colors depending on its mood.
@@ -2153,6 +2167,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412135	pet	2135	Rebellious Imp	279888,279890	460856	ability_warlock_impoweredimp	What are they rebelling against? The real question is what are they NOT rebelling against.
 412136	pet	2136	Uuna	276829	134506	inv_misc_toy_02	Uuna was found bound to an Ur'zul, and was released into the Shadowlands, where she wandered in the utter darkness.
 412143	pet	2143	Tottle	287401	1719412	inv_babytortollan	Tottle's one wish is to explore the world at your side!
+412146	pet	2146	Perculia's Peculiar Parrot	900039	1045161	inv_toucan_color4	Unfortunately, it's not a duck.
 412157	pet	2157	Dart	281984	463492	trade_archaeology_trolltooth w goldfilling	This young crawgling was rescued from a vicious blood troll war camp. With care, and lots of feeding, you earned his trust and Krag'wa asked you to take care of him always.
 412158	pet	2158	Mailemental	282391	413580	achievement_guildperk_gmail	The Postmaster is often described as esoteric, mystical, even inexplicable. For the precious little known about the enigmatic mail-master, perhaps none outside of the wax seal can confirm the existence of the fantastical letter-loving Mailemental.
 412163	pet	2163	Silithid Mini-Tank	282688	1623380	inv_ridingsilithid2red	This silithid battle tank evolved prematurely. It will never reach full size, but it is just as ferocious as its larger cousins.
@@ -2233,6 +2248,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412432	pet	2432	Fuzzy Creepling	287862	2027962	inv_tarantula2_grey	The young of Arathi Highlands' plains spiders may kick clouds of barbed abdomen hairs into predators' eyes. All this, and poisonous web-spitters, too.
 412433	pet	2433	Aldrusian Sproutling	287870	135437	inv_tradeskillitem_03	So long as one of his Sproutlings remains, Branchlord Aldrus will never truly die.
 412434	pet	2434	Voidwiggler	287871	136221	spell_shadow_summonvoidwalker	Either Darbel Montrose was a terrible warlock, or she simply adored cute things. Perhaps both.
+412435	pet	2435	Teeny Titan Orb	900040	632352	ability_priest_halo	Constructs designed to assist the titans with sundry small tasks, this example is oddly small. Teeny Titan Orb! Let's Go!
 412436	pet	2436	Scabby	287895	648803	inv_pet_diseasedbearcub	While Yogursa managed to survive the blight infesting many of Hillsbrad's ursines, she was driven mad, and her cubs forever tainted.
 412437	pet	2437	Ragepeep	287903	132150	ability_eyeoftheowl	Part owl, part bear... and part stag, which handily avoids potential lawsuits.
 412438	pet	2438	Foulfeather	274038	1929248	inv_vulturemount_blue	Plaguefeather and her brood feed well on the carrion the battle for Stromgarde has left scattered across the Highlands.
@@ -2240,6 +2256,8 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412440	pet	2440	Fozling	287945	451165	spell_shaman_earthquake	A living piece of Arathi's most infamous stone-faced behemoth, Fozruk.
 412441	pet	2441	Squawkling	216880	132200	ability_hunter_pet_vulture	Boulderfist legend recounts a cloud of carrion birds following ogre warriors through the Dark Portal during the Second War; it may be that all two-headed scavengers in Azeroth are their descendants.
 412442	pet	2442	Bumbles	281972	2027852	inv_bee_black	Bumbles may not have been the largest bee of the millions within the hive, but that doesn't mean he can't grow into a champion.
+412443	pet	2443	Lil' Siege Tower	900041	132486	inv_bannerpvp_02	A mighty war machine of adorable proportions.
+412444	pet	2444	Lil' War Machine	900042	132485	inv_bannerpvp_01	A mighty war machine of adorable proportions.
 412445	pet	2445	Scuttle	287999	2061891	inv_crab2pirate	Scuttle was named after the ships he destroys, not his movement patterns, and don't you forget it.
 412446	pet	2446	Sparkleshell Sandcrawler	288000	2027881	inv_crab2_purple	The shells of this particular group of crabs shimmer like gems on the sand.
 412447	pet	2447	Kindleweb Spiderling	288001	520757	inv_plate_firelands_d_01	The kindleweb spider species is known amongst the island tribes for its warm, threadable webbing.
@@ -2274,6 +2292,9 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412477	pet	2477	Baby Crawg	283653	237402	inv_misc_monsterhorn_07	The horns of a crawg grow at a tremendous rate starting almost immediately after they are born, and is among the hardest of natural materials found on a living species.
 412478	pet	2478	Sir Snips	287997	2061889	inv_crab2alliance	No one knows who first started dressing up crabs in Azeroth, and it won't be stopping any time soon.
 412479	pet	2479	Bucketshell	287998	2061890	inv_crab2horde	No one knows who first started dressing up crabs in Azeroth, and it won't be stopping any time soon.
+412482	pet	2482	Wolf Balloon	900043	2341437	inv_misc_8xp_balloon_wolf01	A Darkmoon balloon made to look like a wolf.
+412483	pet	2483	Murloc Balloon	900044	2341436	inv_misc_8xp_balloon_murloc01	A Darkmoon balloon made to look like a murloc.
+412484	pet	2484	Horse Balloon	900045	2341435	inv_misc_8xp_balloon_horse01	A Darkmoon balloon made to look like a horse.
 412525	pet	2525	Redridge Tarantula	289609	2027964	inv_tarantula2_orange	The tarantulas that inhabit southern Redridge are smaller than their cousins elsewhere in Azeroth, but make up for their size with speed and ferocity.
 412526	pet	2526	Feathers	290422	2490921	inv_mechanicalparrotpet	Thought to be lost in a massive explosion, the smartest of engineers were able to rebuild Feathers into a magnificent mechanical creation.
 412527	pet	2527	Child of Pa'ku	230298	1624588	inv_pterrordax2mount_tan	There is a story told to some children that all winged creatures were unable to fly until Pa'ku provided enough wind to lift them off of the ground.
@@ -2546,6 +2567,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412967	pet	2967	Dredger Butler	299901	1505934	inv_misc_notefolded1d	Dredgers are the sweat (and sometimes tears) of Revendreth, and their help is absolutely critical to the workings of Revendreth.
 413006	pet	3006	Stoneskin Dredwing Pup	299891	3087792	inv_giantvampirebatmount_white	These dredbats are built by the Stonewright for the Court of Harvesters. They are bonded to their owners and become fierce fighters.
 413007	pet	3007	Rosetipped Spiderling	299862	2027952	inv_minespider2_wetlands	Identified by the signature coloring of their many legs, these spiders are known for elaborate dances used to threaten and confuse foes.
+413008	pet	3008	Lost Quill	900049	2103805	inv_icon_feather03b	No longer lost, it's now considering a name change.
 413009	pet	3009	The Count	298472	3860423	inv_pet_batpetrevendreth_purple	Roosting in the grounds of Castle Nathria, The Count did not foresee falling into an eternal stone slumber.
 413010	pet	3010	Sinfall Screecher	298473	3860424	inv_pet_batpetrevendreth_red	Joining with their new residents in Sinfall a few of these juvenile dredbats accompanied Renathal's forces into the maw.
 413011	pet	3011	Battie	298470	3860422	inv_pet_batpetrevendreth_dark	Roosting over Sinfall, Battie was roused one evening by the music of the first Ember Court. She has not missed a single one since.
@@ -2572,6 +2594,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 413033	pet	3033	Maw Stalker	299907	3729719	inv_maweye_white	These guardians of Torghast are always watching for suspicious activity.
 413034	pet	3034	Torghast Lurker	299923	237569	spell_shadow_skull	That eerie feeling you get when the shadows seem to shift and follow you isn't just a feeling, it's usually one of these.
 413035	pet	3035	Lavender Nibbler	299852	3065167	inv_decomposersmallpurple	Poking a tiny gormlng in the side makes a very satisfying, squishy noise. It is NOT advisable to poke one too many times.
+413036	pet	3036	Will of Remornia	900050	3610989	creatureportrait_sword_2h_denathrius_d_01	Remornia has been exposed to untold amounts of evil and sin, and will siphon power from any available source to fuel its desires.
 413037	pet	3037	Dread	299875	651083	sha_ability_rogue_envelopingshadows	Staring at one of these creates a deep void of emotion at the very core of your being, then fills it with a sense of dread.
 413038	pet	3038	Undying Deathroach	297479	3579949	inv_mawroach_purple	This species has a very distinct set of markings on its back that makes it easy to identify in the unending horrors of the Maw.
 413039	pet	3039	Decaying Mawrat	299870	3860390	inv_mawratblue	Tiny flakes of skin seem to perpetually fall off of this horrible creature, leaving behind a trail and a very distinct, foul odor.
@@ -2588,6 +2611,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 413051	pet	3051	Animated Cruor	299910	3459799	inv_maldraxxusslime_purple	These slimy creatures make the strangest suction noises when they try to climb up a wall. This is a well-known fact in Maldraxxus, for obvious reasons.
 413052	pet	3052	Necroray Spawnling	299929	1570759	inv_manaraymount_black	Toxic spores rain down wherever these creatures fly, turning small, unwary critters into a gruesome feast.
 413053	pet	3053	Moon-Touched Netherwhelp	299476	3846213	inv_dragonwhelpoutland2_light	A strange whelp hatched on Netherwing Ledge, it is thought to be blessed by the waning lunar energies of Shadowmoon Valley.
+413054	pet	3054	Archivist's Quill	900051	2103808	inv_icon_feather03e	A good friend to Archivist Fane since his earliest days, Janeera is ready for him to let the quill go as she feels he is getting too attached.
 413061	pet	3061	Steward Featherling	298481	3731728	inv_babysteward_silver	Stewards looking to move up in steward society know to fluff up their feathers, give out tons of juice, and always be hooting.
 413062	pet	3062	Lost Featherling	298482	3731723	inv_babysteward_dark	Tales say that the stewards were created to aid the denizens of Bastion in their eternal duties. They don't seem to mind.
 413063	pet	3063	Larion Pouncer	298475	3860694	inv_pet_wingedlion2pet_dark	Larion are prideful beasts, and see anyone that enters their territory as a challenge.
@@ -2725,10 +2749,12 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 413264	pet	3264	Crystalline Mini-Monster	306690	133244	inv_jewelcrafting_empyreansapphire_01	A shard of a fragment of a piece of a sliver of a piece of crystal, but walking around like it owns the place. Good thing it likes you.
 413265	pet	3265	Mister Muskoxeles	306681	4572410	inv_muskox_white	Truly, the most dignified of stinky musken.
 413266	pet	3266	Black Slyvern Pup	306658	4215000	inv_foxwyvernpetblack	Above the vast green plains and rolling hills the slyvern fly, leaving only tiny shadows on the ground to mark their path through the sky.
+413267	pet	3267	Time-Lost Slyvern	900052	4215003	inv_foxwyvernpetyellow	You met this Slyvern next week from your point of view, but last year from its point of view.
 413269	pet	3269	Azure Frillfish	306668	4539687	inv_fishpterois_blue	Oddly enough, you met this fish drifting through the air.
 413270	pet	3270	Jean's Lucky Fish	306670	4539689	inv_fishpterois_orange	To some, this fish speaks eloquently of its survival in the most arduous conditions. To most, it says 'glub.'
 413272	pet	3272	Pricklefury Hare	306594,306595,306596	3733067	inv_rabbitshaggy_white	This is the most pettable pointy creature you will ever meet.
 413273	pet	3273	Magma Slug	308234	3996722	inv_slugmount_red	Somehow this creature manages to be hot, rocky, and slimy all at the same time.
+413274	pet	3274	Alvin the Anvil	900053	1020356	inv_blacksmith_anvil	When Alvin said he wanted to be the best anvil ever, everyone doubted him. If anvils could laugh, he'd be the one laughing now.
 413275	pet	3275	Chestnut	306604	4528722	inv_squirrelflying_chestnut	Chestnut once found an acorn larger than he was, ate the whole thing, and doubled in size. It's a good thing he didn't eat a Trunkalumpf.
 413276	pet	3276	Treeflitter	306609,306608,306605	4528723	inv_squirrelflying_darkchocolate	Many have tried to boop the cute little noses of creatures like this. Most have lost fingers.
 413277	pet	3277	Amber Treeflitter	342229	3732476	inv_squirrelflying	The forests of Eversong have enjoyed a recent influx of these flying critters.
@@ -2752,6 +2778,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 413295	pet	3295	Igneoid	308322	1016245	ability_earthen_pillar	An Igneoid is formed when magma makes it to Azeroth's surface and is infused with dark elemental magic. The resulting creature is tiny, fierce, and very cute.
 413296	pet	3296	Palamanther	306623,306622,306626	4056158	inv_salamanderwaterbaby_purple	This salamanther wants to be your best friend.
 413297	pet	3297	Time-Lost Salamanther	306624	4056156	inv_salamanderwaterbaby_orange	This Salamanther met itself while lost in time. The two hung out on a rock together for a few hours. It was nice.
+413298	pet	3298	Pink Salamanther	900054	4056157	inv_salamanderwaterbaby_pink	Many salamanthers have interesting colorations, but this salamanther has the coolest one.
 413299	pet	3299	Echo of the Depths	309371	4554443	inv_10_elementalcombinedfoozles_water	What the deep claims, none can reclaim.
 413300	pet	3300	Ironbeak Duck	306632,306634,306631	3953209	inv_duck_black	Though many creatures of the Dragon Isles are mysterious, the ducks are perhaps the most so. Where did they come from? Where are they going? What are they planning? We may never know.
 413301	pet	3301	Wild Duckling	306636	4048813	inv_duckbaby_black	Quack.
@@ -2759,10 +2786,13 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 413303	pet	3303	Mallard Duckling	306638	4048815	inv_duckbaby_mallard	What do you feed a cute little duckling? What? No, not cheese and quackers! Quackers aren't healthy for ducks.
 413306	pet	3306	Quack-E	306639	4048816	inv_duckbaby_mech	Beep. Beep. Beep. Quack.
 413307	pet	3307	Plucky Duckling	306640	4048817	inv_duckbaby_white	This is the terror that flaps o'er the Dragon Isles. This is the winged nightmare that pecks at your emerald dreams. What? No it's not Deathwing, it's a duck!
+413308	pet	3308	Time-Lost Duckling	900055	4048818	inv_duckbaby_yellow	As small as it is, it's no wonder this little duckling got lost in time.
 413309	pet	3309	Viridescent Duck	306633	3953211	inv_duck_green	These beautiful, elusive birds have very erratic migratory patterns, which can be difficult to track, leading some explorers to erroneously believe ducks simply didn't exist.
 413310	pet	3310	Echo of the Heights	309374	4554444	inv_10_elementalshardfoozles_air	In the mountain air, frost lingers upon the grass as a storm rolls in.
 413311	pet	3311	Ohuna Companion	309378	4094306	inv_eagle2windmount_white	Its eyes can see the flick of a mouse tail from leagues away.
+413312	pet	3312	Time-Lost Duck	900056	3953208	inv_duck_yellow	If a duck quacks in the woods and nobody is around to hear it, does it even exist?
 413313	pet	3313	Grassland Stomper	306651	4033837	inv_thunderlizardprimalbaby_black	Each of this creature's steps shakes the ground. When enough of them run together it sounds like a raging thunderstorm.
+413314	pet	3314	Groundshaker	900057	4033838	inv_thunderlizardprimalbaby_blue	Contrary to its name, this little creature shakes nothing as it shuffles from place to place.
 413316	pet	3316	Lubbins	308969	4452489	inv_dragonwhelpproto_white	Who's the cutest little monster? You are!
 413317	pet	3317	Hoofhelper	306652	4033840	inv_thunderlizardprimalbaby_green	Though it's rare, thunder lizards have been known to bond with centaurs. And their close allies. Lucky you!
 413318	pet	3318	Thunderfoot Calf	306653	4033841	inv_thunderlizardprimalbaby_light	When these creatures stampede, they sound like a thunderstorm. When these creatures stampede in a thunderstorm, they sound like a cataclysm.
@@ -2803,6 +2833,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 413360	pet	3360	Bugbiter Tortoise	307818	1738683	inv_babyturtle2_teal	This turtle eats bugs, as you'd expect from its name, but you wouldn't believe how large the bugs are.
 413361	pet	3361	Diamond Crab	307825	2027876	inv_crab2_diamond	Exposure to magic, minerals, and water pressure has left this crab looking very sharp.
 413362	pet	3362	Sapphire Crab	307826	2027883	inv_crab2_sapphire	These crabs build their own shells from small fragments of rocks and gems.
+413363	pet	3363	Truesilver Crab	900058	2027885	inv_crab2_truesilver	Oooh, shiny!
 413364	pet	3364	Striped Snakebiter	307830	2027896	inv_ferret_stripedlight	These creatures were bred to hunt snakes. With a low profile and a long body, Snakebiters are perfect for chasing serpents into their own holes.
 413365	pet	3365	Roseate Hopper	307831	2399259	inv_frog2_pink	Most brightly colored frogs are incredibly poisonous. The Roseate Hoppers are different because they are only credibly poisonous.
 413366	pet	3366	Kindlet	308033,308034	4554448	inv_10_elementalshardfoozles_fire	A troublesome mage named McGwire decided to start a small fire. He summoned a flame which caused him to exclaim: 'This is much more alive than required!'
@@ -2877,6 +2908,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 413530	pet	3530	Miloh	312169	5008008	inv_dogprimalbaby_black	Miloh likes naps. Also snacks.
 413531	pet	3531	Rusty	312170	5008010	inv_dogprimalbaby_red	Rusty's powerful nose could smell a needle in a haystack.
 413532	pet	3532	Amador	312171	5008012	inv_dogprimalbaby_yellow	Amador has a big heart and loves to help people, especially children and elders. He also likes belly rubs.
+413533	pet	3533	Brul	900059	1322283	misc_drogbartotem02	Sure it's just a rock, but how much can it lift?
 413534	pet	3534	Jerrie	312173	4616693	inv_mouserock_purple	Jerrie was once an ordinary rock mouse. He still is, in fact.
 413535	pet	3535	Diamondshell	312175	5003559	inv_snailrockmount_black	These snails are especially prized by many drogbar snail-racers for being fast and looking fantastic.
 413536	pet	3536	Bashful	312176	5003563	inv_snailrockmount_teal	While not as fast as some of the other snails in the Zaralek Cavern, Bashful makes up for it with sheer power.
@@ -2904,6 +2936,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 413578	pet	3578	Newsy	312429	5003562	inv_snailrockmount_red	Newsy delivers mail all around the Dragon Isles. She is so quick and reliable that the small holes on the letters she delivers are negligible.
 413579	pet	3579	Ysergle	310866	4755147	inv_murkyysera	Also known as the Dreamurk, Ysergle slumbered for many long years in the Emrgrled Dream.
 413580	pet	3580	Baa'lial	312632	5159899	inv_demongoat_crimson	Also known as the Lord of Lies, Baa'lial is a master of deceit.
+413581	pet	3581	Mote of Nasz'uro	900060	5098442	inv_hand_1h_evokerlegendary_d_01	The light of the new legacy illuminates the path you forge.
 413582	pet	3582	Blub	312678	4777763	inv_magicalfishpet	Blub's heart has always been bigger than her tank, but once the rest of her got too big she had to find a new home. Fortunately, she can now travel with you and see all the marvels of the world!
 413588	pet	3588	Iggy	312589	4554457	inv_10_elementalspiritfoozles_earth	Solid and dependable, Iggy is always ready for a fierce battle or a gentle metaphor.
 413589	pet	3589	Rusziona	313200	4572399	inv_dragonwhelp3_black	Rusziona's newfound courage means she can accompany you on adventures! Nothing in all of Azeroth can stop her! Not even a duck!
@@ -2970,6 +3003,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414421	pet	4421	Hoplet	317118	4680677	inv_lunarrabbitpet	Because it's her favorite holiday, Hoplet wears her Lunar Festival outfit year-ound.
 414425	pet	4425	Glamrok	318606	5559624	inv_treasurecrabpet_red	Glamrok followed you back to the ship one day after a particularly good plunder, sensing your keen knack for treasure-finding.
 414426	pet	4426	Bubbles	318078,318079	2027924	inv_hermitcrab_truesilver	Where do all of the bubbles come from? What are they made of? Perhaps some mysteries are best left unexplored.
+414435	pet	4435	Happy	900061	237309	inv_misc_fish_58	It doesn't seem to know where it is, but it's happy to be here!
 414436	pet	4436	Pokee	317704	5206188	inv_needledollpet_green	The needle in Pokee's eye isn't exactly comfortable fashion, but he's stuck with it.
 414437	pet	4437	Fathom	317265	5559623	inv_treasurecrabpet_purple	Weighed down by all the loot he has plundered. He could share the burden he carries but it turns out he's a little shellfish.
 414450	pet	4450	Remembered Riverpaw	318088	134163	inv_misc_head_gnoll_01	Once tenacious and terrible, the riverpaw slaughtered weaker enemies without hesitation.
@@ -2978,6 +3012,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414455	pet	4455	Rak-Ush Threadling	316508	5688871	inv_achievement_raidnerubian_swarmmother	Awww, aren't her pedipalps adorable?
 414456	pet	4456	Arachnoid Hatchling	316506	5688871	inv_achievement_raidnerubian_swarmmother	Many arachnids are left to fend for themselves after hatching. It's a common topic in spider therapy.
 414457	pet	4457	Chitin Burrower	316509	5688871	inv_achievement_raidnerubian_swarmmother	Tough burrowing claws make it easy for arachnids to get around subterranean areas. But it's a boring life.
+414458	pet	4458	Illskitter	900062	5688871	inv_achievement_raidnerubian_swarmmother	Graduation from spiderling to fully-fledged spider monster is far off for this young arachnoid.
 414459	pet	4459	Moss Skipper	314832	5763493	inv_blindcaveskipper_green	Finally caught a blind cave skipper. He flopped helplessly for twenty minutes and then let out a burp. Great companion he is!
 414460	pet	4460	Arathi Chicken	275339	2027866	inv_chicken2_white	These silkie chickens were taken aboard airships by those departing the Arathi Empire in pursuit of their emperor's prophetic vision.
 414461	pet	4461	Greenlands Chicken	275340	2027866	inv_chicken2_white	Free-range chickens are difficult to take care of in Hallowfall, what with all the shadow monsters and fish people.
@@ -2996,6 +3031,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414475	pet	4475	Webbers	314051	5342949	inv_babycryptfiend_green	Web ball! Stone of reality! Web ball! Stone of reality!
 414476	pet	4476	Itchbite	314052	5342950	inv_babycryptfiend_tan	A bug? Wait a minute, no, it's a small friendly spider!
 414477	pet	4477	Verdant Scootlefish	319744	5869500	inv_babyoctopus_green	Cute at this size, the humble scootlefish poses a real threat to ships when it grows larger.
+414478	pet	4478	Caustic Oozeling	900063	3459797	inv_maldraxxusslime_green	Known to dissolve most materials, use extreme caution when approaching this caustic ooze!
 414480	pet	4480	Shadowy Oozeling	315715	3459800	inv_maldraxxusslime_red	The perfect pet if you love stepping on something wet in the middle of the night.
 414481	pet	4481	Voidling Ooze	315716	3459799	inv_maldraxxusslime_purple	If you hold this up to your ear, you can hear whispers of the Old Gods. Just like a seashell!
 414482	pet	4482	Writhing Transmutagen	316615	3459801	inv_maldraxxusslime_yellow	The early worms get the bird.
@@ -3006,15 +3042,21 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414490	pet	4490	Fuzzy	319200	5755548	inv_spiderpet_brown	The next time you're sitting in the dark and feel something brush against your heel, don't worry! It's just Fuzzy.
 414491	pet	4491	Jump Jump	319201	5755547	inv_spiderpet_blue	I jump, Jon. It's what I do.
 414492	pet	4492	Fringe	319202	5755549	inv_spiderpet_yellow	Someone once mistook Fringe for an azerite node. He's too young to remember azerite, though.
+414493	pet	4493	Redthroat Skipling	900064	5763495	inv_blindcaveskipper_red	Though eye-catching, their namesake coloration is rubbish for camouflage. The blind skiplings couldn't care less.
 414495	pet	4495	Skippy	314833	5763497	inv_blindcaveskipper_blue	Watch Skippy swim, and then watch him run. The perfect amphibian. Sorry, frogs.
 414496	pet	4496	Wriggle	314831	5763494	inv_blindcaveskipper_purple	The wily fish has never been caught at the end of an angler's hook. He was caught a completely different way.
 414497	pet	4497	Waddles	314829	5763496	inv_blindcaveskipper_yellow	Waddles was rejected by the other cave skippers and fell through the cracks, literally, all the way down to Harandar. He's known to follow around people he finds.
 414498	pet	4498	Ebon Ploughworm	319696	5659379	inv_caveborercritter_nocturne	Hard to spot in the dark, these worms have taught many adventureres a lesson, when sticking their fingers where they don't belong.
 414499	pet	4499	Common Ploughworm	319694	5659381	inv_caveborercritter_brown	Used both in battle and as pack animals when they're larger, at this size they're only a danger to your ankles.
 414500	pet	4500	Lil' Bonechewer	319695	5659382	inv_caveborercritter_forest	Lil' Bonechewer loves you, even if you were a worm. Especially if you were a worm.
+414502	pet	4502	Kaheti Bull Worm	900065	5659380	inv_caveborercritter_blue	This one may lack the size and color of it's famed cousin, but it can still pack a punch.
+414503	pet	4503	Sporbit (Teal)	900066	5789329	inv_teal_sporecreature2	It has read one book, and the book was about worms.
+414504	pet	4504	Sporbit (Red)	900067	5789328	inv_red_sporecreature2	It nods along whenever someone mentions worms.
+414505	pet	4505	Sporbit (Orange)	900068	5789326	inv_orange_sporecreature2	It knows eleven facts about worms and will share all of them.
 414506	pet	4506	Violet Sporbit	315407	5789327	inv_purple_sporecreature2	Dangerous, toxic spores? What if it was purple?!
 414507	pet	4507	Hemospore	315405,315408,315403	5789325	inv_grey_sporecreature2	Fungal spores awash in the blood of fallen monstrosities.
 414508	pet	4508	Emerald Sporbit	315404	5789324	inv_green_sporecreature2	This collection of spores exploded one too many times on its previous owner. Maybe you'll have better luck with it.
+414509	pet	4509	Sporbit (Blue)	900069	5789323	inv_blue_sporecreature2	Ask it anything, as long as the question is about worms.
 414510	pet	4510	Winged Arachnoid	314509	5162543	inv_flyingnerubian2_purple	It's a bird! It's a gyrocopter! No wait, it's something way worse. Run.
 414511	pet	4511	Venomwing	314512	5162542	inv_flyingnerubian2_green	It's not the most original anti-hero name. But it promises to be a compelling crossover.
 414512	pet	4512	Sceaduthax	314510	5162541	inv_flyingnerubian2_black	This dark-shelled monster thrives in shadows. It's where he does all his best thinking.
@@ -3032,6 +3074,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414525	pet	4525	Fragrant Stonelamb	319070,319076,319068	4279015	inv_collections_armor_flowerbracelet_a_01	Protosheep spend winters bereft their flowers. When the seasons turn, the plains are filled with a variety of earthy, sweet scents.
 414526	pet	4526	Sandstone Mosswool	319074	4279015	inv_collections_armor_flowerbracelet_a_01	These lambs savor a journey to the beaches of Khaz Algar to rest in warm sands.
 414527	pet	4527	Lil' Moss Rosy	319076	4279015	inv_collections_armor_flowerbracelet_a_01	Counting sheep to a dream of springtime.
+414528	pet	4528	Cobalt Mosswool	900070	4279015	inv_collections_armor_flowerbracelet_a_01	Mosswools appreciate a seasonal shear.
 414529	pet	4529	Shale Mosswool	319066	4279015	inv_collections_armor_flowerbracelet_a_01	Expert Earthen florists are capable of arranging beautiful floral patterns upon the backs of protosheep.
 414530	pet	4530	Loamy	319072	4279015	inv_collections_armor_flowerbracelet_a_01	The softest and fluffiest protosheep made of the softest and fluffiest soil.
 414533	pet	4533	Meek Bloodlasher	318223,318217	5791589	inv_fungallasher_red	Fungal lashers are typically violent and carnivorous. This diminuative variety is better suited to shyly flail its limbs against fellow small fry.
@@ -3088,6 +3131,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414631	pet	4631	Foreman	344093	5928915	inv_babyhyena_yellow	Eagerly attends every cookout. He just wants to grill for gob's sake!
 414632	pet	4632	Eepy	321852	5928912	inv_babyhyena_green	He's just a bit tuckered out. He's just a little guy.
 414633	pet	4633	Scruff	321851	5928911	inv_babyhyena_blue	Gotta be tough with the scruff.
+414634	pet	4634	Grinner	900071	5928910	inv_babyhyena_black	Look, she likes it! She's smiling, see!
 414635	pet	4635	Goggles	321855	5928914	inv_babyhyena_red	Do the hyenas need to wear goggles? Absolutely not. Does it look extremely cool? Incredibly.
 414636	pet	4636	Mutt	321853	5928913	inv_babyhyena_purple	One more thing... Show my hound some respect.
 414637	pet	4637	Wavebreaker Mechasaur	321814	6105005	inv_babydevilsaur_blue	And then, woosh! It comes stampeding out of the ocean and like, roars! Raaargh!
@@ -3139,6 +3183,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414703	pet	4703	Cave Kroling	324229,324231,324230	1573608	inv_trilobitemount_sandy	Like many species of Krolusk, this variety seems to prefer the isles network of underground caves.
 414704	pet	4704	Living Rose	324270	6210765	inv_rosepet	When being adored, a Living Rose emits beautifully intoxicating aromas. When ignored, those aromas become actually toxic.
 414708	pet	4708	Marmaduke	324392	5279603	inv_arfuspet_brown	Though left behind on the Siren Isle, this old but very good boy proves that some things only get better with age.
+414709	pet	4709	Rock Hound Mica	900072	5279604	inv_arfuspet_classic	This good girl loves nothing more than the feeling of the warm sun on her coat and freshly dug earth between her paws.
 414710	pet	4710	Pillaged Parrot	280802	1716282	inv_parrotmount_red	This beautiful macaw is awfully far from home, and seeks the company of a more worthy companion than it's previous 'owners'.
 414711	pet	4711	Snapdragon Pup	324391,324565,324569	2766227	inv_snapdragonmount02	It is said that the bite of a snapdragon pup is many times stronger and more potent than the adults.
 414718	pet	4718	Wind-Up Wuffi	324520	6231699	inv_clockworkbeagle_gold	With a face this lovable Wuffi is sure you'll wind-up being the best of friends.
@@ -3155,6 +3200,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414748	pet	4748	Void-Scarred Parrot	326224	2103815	inv_icon_feather05b	Stormwind's Trade District sees many goods and animals pass through its auction house. Once the parrots of Stranglethorn were an expensive luxury. Now those present when N'zoth took over are a scourge.
 414749	pet	4749	Void-Scarred Scorpid	326226	132195	ability_hunter_pet_scorpid	A creature prized by rogues for its venom. Many lived in the many holes and warrens of the Drag, but after the fall these new horrors emerged to menace the survivors.
 414750	pet	4750	Void-Scarred Tallstrider Chick	326225	132198	ability_hunter_pet_tallstrider	Rarely raised in captivity, Tallstrider's are extremely territorial. A small clutch of eggs was found during a hunt, and a tauren trainer came to Orgrimmar to show them off. However, after the fall, they have become deadly once more. So far, no one has been able to direct their corrupted forms.
+414755	pet	4755	Gleam	900073	237281	inv_misc_coin_17	The Gallagio is well-known in Undermine for unexpectedly animating piles of valuables in unexpected places.
 414756	pet	4756	Scourge of the Aspects	327663	6648449	inv_chromaticdragonpet2	The Scourge of the Aspects is consumed by rage and filled with a hunger to consume. Its presense is a sign of an unpredictable and erratic future for any form of dragonkin.
 414759	pet	4759	Craboom	320714	5874196	inv_crabbomb_black	Small, snappy, and with a temper as explosive as its name. Handle with caution!
 414761	pet	4761	Pascal the Wonder Pup	326779	6642732	inv_chihuahuadogpet_body_tan	PH - Tech was made to allow customizations.
@@ -3170,6 +3216,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414802	pet	4802	Morsel	328221	6918290	inv_felstalker_pet_green	Known to take a bite out of his owner. Pet cautiously.
 414803	pet	4803	Niblet	328356	7301943	inv_babymanawyrm_white	Glows green, occassionally.
 414804	pet	4804	Swiftpaw	328416	5648285	inv_babyarathilynx_gold	Cub of Blazeclaw and valiant courier of Flame's Radiance. Swiftpaw serves the Sacred Flame more ferociously than some Arathi do.
+414806	pet	4806	Spicy Mean-Ball	900074	6851837	inv_ironstarlettepet	Now this is one, spicy, mean, ball.
 414811	pet	4811	Hopeflutter	329131	6792419	inv_dragonhawk2lightpet_light	Wherever it goes, it leaves behind a soft glow that stirs hope in even the darkest places
 414812	pet	4812	Doomfeathers	329133	6792054	inv_dragonhawk2voidpet_void	It glides through the air with shadowy wings and a trail of eerie whispers.
 414813	pet	4813	Ixthal the Observling	324292	7119297	inv_112_petrewards_babyobserver_blue	Ixthal enjoys hide-and-seek when not contemplating the slow devouring of entire worlds by the Void.
@@ -3242,7 +3289,9 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414909	pet	4909	Emerald Hatchling	328293	6703755	inv_green_babyhawkstrider2	After getting lost in the thick of battle, this hawkstrider chick needs a new home.
 414910	pet	4910	Do, Child of Filo	338342	2205238	inv_capybara	Like his father, Do speaks little but is a friend to almost everyone except those who harm innocents.
 414911	pet	4911	P.O.S.T. Assistant	340725	4327618	inv_progenitorbotpet_red	While the markets of Tazavesh are a well-oiled machine, the P.O.S.T. service is a whirlwind of parchment, cartons, and rambunctious livestock. The use of P.O.S.T. assistants to handle dangerous material has saved a great many headaches.
+414912	pet	4912	Silvermoon Broom	900075	7354716	inv_misc_2h_magicbroom_a_01	Magisters love to turn on their enchanted brooms before heading off to work, only to find it stuck in a corner of their Silvermoon apartment.
 414913	pet	4913	Moon Darter	338582	5840606	inv_faeriedragon3_blue	Since Amirdrassil's emergence, many faerie dragons have taken refuge in Belameth. But many others continue to call Kalimdor home.
+414914	pet	4914	Chillcrawler	900076	2027946	inv_minespider2_crystal	Chill out. It's just a spider.
 414927	pet	4927	Percival	338652	7132153	inv_babypotadpole_red	This potadpole is constantly getting stuck in things.
 414928	pet	4928	Dragonhawk Munchkin	328640	6739638	inv_babydragonhawk_pink	This tiny breed of dragonhawk is popular for those who prefer to keep their companions travel sized. Just keep them away from curtains.
 414929	pet	4929	Munchy	338750	7152800	inv_babygrovecrawler_red	A young grovecrawler that has been lovingly cared for by the Hara'ti.
@@ -3250,6 +3299,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 414942	pet	4942	Distorted Memory	341338	135782	spell_fire_blueflamering	A roiling memory drawn to you from the Rift of Aln.
 414943	pet	4943	Star the Lucky Dragon	339067	7442919	inv_babyfaeriedragonblack	Star just hatched and is ready for adventure. Sometimes napping is the greatest adventure of all.
 414944	pet	4944	Gummi the Glow Wyrm	339085	7352245	inv_manawurm2pink	Gummi the Glow Wyrm has an abundance of natural predators, as it is known for their rubbery texture and sweet flavors.
+414945	pet	4945	Aud'rei III	900077	237425	inv_misc_plant_02	Aud'rei will devour just about anything in her path to grow big and strong.
 414946	pet	4946	Linda the Lucky	339306	7132152	inv_babypotadpole_pink	This potadpole is grateful for your assistance after having been exposed to the Lightboom.
 414947	pet	4947	Assistant Botanist Leafy	339420	7152802	inv_babygrovecrawler_purple	Assistant Botanist Leafy is an expert at identifying edible plants... which is all of them.
 414948	pet	4948	Perturbed Sporebat	339460	7233369	inv_babysporebat3_green	After being rudely stuffed into a gourd in a vain effort to treat a Lightbloom infestation, this sporebat's just grateful to be out.
@@ -3351,6 +3401,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 415169	pet	5169	Inquisitor's Messenger	347636	5547301	inv_cape_special_arathor_d_01_black	On wings of white with torch to bear; a feathered friend by spoken prayer.
 415170	pet	5170	Hex-Cursed Manifestation	349534	2030683	inv_wickerbeastpet	In blackened woods, where foes do dare, even the dark needs friends to care.
 415171	pet	5171	Zyg'ee	319680	5788266	inv_babynaga2_red	From fog and salt, where waters flow, in blackened depths small shadows grow.
+415173	pet	5173	Eyestalker	900078	8284180	unknown_8284180	This creature is always watching you. It is a bit unsettling.
 415184	pet	5184	Bump	348626	8415179	inv_stegodonprimalpet_black	Small in nature, plenty of strength.
 415185	pet	5185	Lump	348627	8415180	inv_stegodonprimalpet_blue	Once sat alone in a boggy marsh. Now eager to join on your adventures.
 415186	pet	5186	Grump	348628	8415181	inv_stegodonprimalpet_green	Small in nature, mighty in spirit.
