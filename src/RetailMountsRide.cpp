@@ -9,6 +9,7 @@
  * - spell_retail_mounts_water_only: can be summoned only while swimming, and leaving the water takes the rider off. Its summon spell has no ground speed.
  * - spell_retail_mounts_surface_<n>: +n% on the water's surface, where a water walker runs, and the summon spell's ground speed on land.
  * - spell_retail_mounts_shapeshift: the rider turns into the mount, as retail does with it. The mount is ridden as any other; only the rider's body is hidden, by a hidden aura of its own (SHAPES, data/sql/db-world/mod_retail_collection_forms.sql).
+ * - spell_retail_mounts_shape: on that hidden aura. The invisible body does not hide the weapons, so the fields the client draws them from are emptied while it is up.
  * - spell_retail_mounts_hivemind: +10% speed, in the air and on the ground, for each player who rides along.
  *
  * A mount has one ground speed, the same everywhere (Chris, 2026-12-27); only water and the passengers of a Hivemind change it.
@@ -43,11 +44,12 @@ namespace
     constexpr uint32 SPELL_SWIM_60 = 900097;
 
     // The mounts a player turns into, each with the hidden transform of its rider: an invisible body whose portrait is the mount's icon.
-    constexpr std::array<std::pair<uint32, uint32>, 6> SHAPES =
+    constexpr std::array<std::pair<uint32, uint32>, 7> SHAPES =
     { {
         { 400407, 900130 }, // Sandstone Drake
         { 400455, 900131 }, // Obsidian Nightwing
         { 401025, 900132 }, // The Hivemind
+        { 401217, 900136 }, // G.M.O.D.
         { 401545, 900133 }, // Divine Kiss of Ohn'ahra
         { 401727, 900134 }, // Tarecgosa's Visage
         { 402339, 900135 }  // Jani's Trashpile
@@ -60,6 +62,15 @@ namespace
                 return shape;
 
         return 0;
+    }
+
+    constexpr std::array<uint8, 3> WEAPON_SLOTS = { EQUIPMENT_SLOT_MAINHAND, EQUIPMENT_SLOT_OFFHAND, EQUIPMENT_SLOT_RANGED };
+
+    // What others and the player's own client see in a weapon slot; the item stays equipped. SetVisibleItemSlot fills the fields again.
+    void HideWeapon(Player* player, uint8 slot)
+    {
+        player->SetUInt32Value(PLAYER_VISIBLE_ITEM_1_ENTRYID + (slot * 2), 0);
+        player->SetUInt32Value(PLAYER_VISIBLE_ITEM_1_ENCHANTMENT + (slot * 2), 0);
     }
 
     constexpr int32 HIVEMIND_SPEED = 10;      // percent for each passenger
@@ -161,6 +172,47 @@ private:
     }
 
     uint32 _helper;
+};
+
+class spell_retail_mounts_shape : public AuraScript
+{
+    PrepareAuraScript(spell_retail_mounts_shape);
+
+    void HandleApply(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
+    {
+        if (Player* player = GetTarget()->ToPlayer())
+            for (uint8 slot : WEAPON_SLOTS)
+                HideWeapon(player, slot);
+    }
+
+    void HandleRemove(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
+    {
+        if (Player* player = GetTarget()->ToPlayer())
+            for (uint8 slot : WEAPON_SLOTS)
+                player->SetVisibleItemSlot(slot, player->GetItemByPos(INVENTORY_SLOT_BAG_0, slot));
+    }
+
+    void Register() override
+    {
+        AfterEffectApply += AuraEffectApplyFn(spell_retail_mounts_shape::HandleApply, EFFECT_0, SPELL_AURA_TRANSFORM, AURA_EFFECT_HANDLE_REAL);
+        AfterEffectRemove += AuraEffectRemoveFn(spell_retail_mounts_shape::HandleRemove, EFFECT_0, SPELL_AURA_TRANSFORM, AURA_EFFECT_HANDLE_REAL);
+    }
+};
+
+// A weapon swapped, or loaded at login, while the shape is up would show again.
+class retail_mounts_shape_weapons : public PlayerScript
+{
+public:
+    retail_mounts_shape_weapons() : PlayerScript("retail_mounts_shape_weapons", { PLAYERHOOK_ON_AFTER_SET_VISIBLE_ITEM_SLOT }) { }
+
+    void OnPlayerAfterSetVisibleItemSlot(Player* player, uint8 slot, Item* item) override
+    {
+        if (!item || std::find(WEAPON_SLOTS.begin(), WEAPON_SLOTS.end(), slot) == WEAPON_SLOTS.end())
+            return;
+
+        if (std::any_of(SHAPES.begin(), SHAPES.end(), [player](auto const& shape) { return player->HasAura(shape.second); }))
+            HideWeapon(player, slot);
+    }
 };
 
 class spell_retail_mounts_parachute : public AuraScript
@@ -332,6 +384,8 @@ void AddRetailMountsScripts()
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_water_walk", SPELL_WATER_WALK);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_slow_fall", SPELL_SLOW_FALL);
     RegisterSpellScriptWithArgs(spell_retail_mounts_helper, "spell_retail_mounts_shapeshift");
+    RegisterSpellScript(spell_retail_mounts_shape);
+    new retail_mounts_shape_weapons();
     RegisterSpellScript(spell_retail_mounts_hivemind);
     RegisterSpellScript(spell_retail_mounts_parachute);
     RegisterSpellAndAuraScriptPair(spell_retail_mounts_water_only, spell_retail_mounts_water_only_aura);

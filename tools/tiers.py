@@ -113,7 +113,7 @@ TRAIT_SCRIPTS = {"waterwalk": "spell_retail_mounts_water_walk", "slowfall": "spe
 # passenger, hivemind: one or four players of the group can ride along; a hivemind's speed grows with each of them (src/RetailMountsRide.cpp).
 VEHICLE = {"caravan": 900000, "gilded": 900000, "passenger": 900001, "hivemind": 900002}  # Vehicle.dbc rows of this module (mod_retail_collection_caravan.sql)
 # shapeshift: the player turns into the mount, as on retail. The mount is ridden as any other, but its rider has an invisible body (data/sql/db-world/mod_retail_collection_forms.sql), so every such mount needs its rows there, a line in SHAPES of src/RetailMountsRide.cpp, a display in the internal repo's client-patches/data/mount_displays.tsv, and its words here.
-SHAPES = {400407: "a Sandstone Drake", 400455: "an Obsidian Nightwing", 401025: "the Hivemind", 401545: "a great white eagle of the winds", 401727: "the likeness of Tarecgosa", 402339: "a saurid of the loa Jani"}
+SHAPES = {400407: "a Sandstone Drake", 400455: "an Obsidian Nightwing", 401025: "the Hivemind", 401217: "a goblin war machine", 401545: "a great white eagle of the winds", 401727: "the likeness of Tarecgosa", 402339: "a saurid of the loa Jani"}
 # wateronly: ridden only while swimming, with its swim speed alone. Its spell loses the ground speed effect (effect 1), so nothing takes it for a ground mount.
 # surface100, surface150: runs at +100% or +150% on the water's surface and at its ground speed on land; one of them at most, and it needs waterwalk.
 NO_GROUND = {72: 0, 75: 0, 81: 0, 87: 0, 96: 0}  # Effect, EffectDieSides, EffectBasePoints, EffectImplicitTargetA, EffectApplyAuraName of effect 1
