@@ -35,7 +35,7 @@ DELETE FROM `creature_template` WHERE `entry` IN (900141, 900142);
 
 INSERT INTO `creature_template` (`entry`, `name`, `subname`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`, `speed_walk`, `speed_run`, `BaseAttackTime`, `RangeAttackTime`, `unit_class`, `unit_flags`, `unit_flags2`, `type`, `flags_extra`, `ScriptName`) VALUES
 (900141, 'Merchant Razzik', 'Caravan Supplies', 900123, 80, 80, 2, 35, 4225, 1, 1.14286, 2000, 2000, 1, 33536, 2048, 7, 2, 'npc_traveler_mammoth_vendor'),
-(900142, 'Collector Vexa', 'Auctioneer', 0, 80, 80, 2, 35, 2097152, 1, 1.14286, 2000, 2000, 1, 33536, 2048, 7, 2, 'npc_traveler_mammoth_vendor');
+(900142, 'Collector Vexa', 'Auctioneer', 0, 80, 80, 2, 35, 2097153, 1, 1.14286, 2000, 2000, 1, 33536, 2048, 7, 2, 'npc_traveler_mammoth_vendor');
 
 -- Stock goblins: Jabbey (Gadgetzan) and Evie Whirlbrew (Everlook)
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`) VALUES
