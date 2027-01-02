@@ -5,7 +5,7 @@ Usage:
   python outfit_build.py looks --converter <wow-mod-retail-creatures> --cache DIR --extra <stock CreatureDisplayInfoExtra.dbc> --displays <CreatureDisplayInfo.dbc> --out DIR
   python outfit_build.py items <ItemDisplayInfo.dbc in> <ItemDisplayInfo.dbc out>
 
-`looks` writes to DIR the two display tables (the given CreatureDisplayInfo.dbc plus our five rows, and CreatureDisplayInfoExtra.dbc plus one row for each), the painted clothes texture of each, and the Heralds' helms, shoulders, and cape textures converted from retail; DIR/tables.txt and DIR/data.txt list them as sources for the client patches' assemble.py (tables for patch-z, data for patch-k). `items` adds the item looks those rows wear to ItemDisplayInfo.dbc. The server's rows are in data/sql/db-world/mod_retail_collection_outfits.sql, which `looks` checks against outfits.tsv.
+`looks` writes to DIR the two display tables (the given CreatureDisplayInfo.dbc plus our five rows, and CreatureDisplayInfoExtra.dbc plus one row for each), the painted clothes texture of each (bake_fdid: a retail file data ID, or the file name of a stock 3.3.5a BakeName, which is used as it is), and the Heralds' helms, shoulders, and cape textures converted from retail; DIR/tables.txt and DIR/data.txt list them as sources for the client patches' assemble.py (tables for patch-z, data for patch-k). `items` adds the item looks those rows wear to ItemDisplayInfo.dbc. The server's rows are in data/sql/db-world/mod_retail_collection_outfits.sql, which `looks` checks against outfits.tsv.
 A character in 3.3.5 wears one painted texture (BakeName) over its body, so the clothes need no items; the item rows only choose the geosets (boot, glove, and cape shapes) and the models. Standard library only, plus the converter.
 """
 import argparse
@@ -120,11 +120,13 @@ def looks(a):
     extra, strings = read_dbc(a.extra, 21)
     new = []
     for o in outfits:
-        bake = 'TofuOutfit%s.blp' % o['extra']
+        stock = not o['bake_fdid'].isdigit()    # a BakeName the 3.3.5a client already has: nothing to fetch
+        bake = o['bake_fdid'] if stock else 'TofuOutfit%s.blp' % o['extra']
         row = [int(o[k]) for k in ('extra', 'race', 'sex', 'skin', 'face', 'hairstyle', 'haircolor', 'facialhair')]
         row += [int(i) for i in o['items'].split(',')] + [0, add_string(strings, bake)]
         new.append(row)
-        texture(int(o['bake_fdid']), 'Textures\\BakedNpcTextures\\' + bake)
+        if not stock:
+            texture(int(o['bake_fdid']), 'Textures\\BakedNpcTextures\\' + bake)
     add_rows(extra, new, a.extra)
     path = os.path.join(a.out, 'CreatureDisplayInfoExtra.dbc')
     write_dbc(path, extra, strings, 21)
