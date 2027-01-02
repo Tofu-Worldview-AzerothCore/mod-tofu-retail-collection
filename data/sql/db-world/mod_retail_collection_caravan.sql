@@ -2,7 +2,7 @@
 --   900141 Merchant Razzik   seat 1, right: a greeting with four shops, and repairs
 --   900142 Collector Vexa    seat 2, left: opens the auction house
 -- On the Trader's Gilded Brutosaur (mount 402265; Chris, 2026-12-30), both made by mod-tofu-exchange (its creatures 900149 and 900150; without that module the seats stay empty and the core logs two accessory errors at start):
---   900149 Tilly Vaultwick     seat 1, right: auction house, mailbox, bank, and guild bank
+--   900149 Tilly Coinwhistle   seat 1, right: auction house, mailbox, bank, and guild bank
 --   900150 Gizzy Coinwhistle   seat 2, left: the services of Gizzlo Coinwhistle
 -- Both mounts' creatures are vehicles (VehicleId 900000, set in mod_retail_collection.sql from the traits "caravan" and "gilded" of data/traits.tsv), so the core seats these passengers when a player mounts, as on the Traveler's Tundra Mammoth. All are neutral, so both factions can use them.
 -- Vehicle 900000 is the mammoth's (312) with seats of its own for index 1 and 2: VehicleSeat 900000 (copy of 2764: field 14, the client's attachment 40, which is the right bench of both models, turned 90 degrees to the right) and 900001 (copy of 2765: field 13, attachment 39, the left bench, turned to the left). They sit on the side benches as on a chair (RideAnimLoop 102; the mammoth's 91 straddles a saddle), AttachmentOffsetZ below the attachment, because that animation keeps its feet at the origin. The client reads the same rows: client-patches/tools/build_vehicle_rows.py of wow-tofuworld-internal puts them into Vehicle.dbc and VehicleSeat.dbc of patch-z from this file, so every change here also needs Publish Patches.
@@ -119,5 +119,5 @@ INSERT INTO `vehicle_seat_addon` SELECT 900001, `SeatOrientation`, `ExitParamX`,
 INSERT INTO `vehicle_template_accessory` (`entry`, `accessory_entry`, `seat_id`, `minion`, `description`, `summontype`, `summontimer`) VALUES
 (401039, 900141, 1, 0, 'Mighty Caravan Brutosaur - Merchant Razzik', 6, 30000),
 (401039, 900142, 2, 0, 'Mighty Caravan Brutosaur - Collector Vexa', 6, 30000),
-(402265, 900149, 1, 0, 'Trader''s Gilded Brutosaur - Tilly Vaultwick', 6, 30000),
+(402265, 900149, 1, 0, 'Trader''s Gilded Brutosaur - Tilly Coinwhistle', 6, 30000),
 (402265, 900150, 2, 0, 'Trader''s Gilded Brutosaur - Gizzy Coinwhistle', 6, 30000);
