@@ -1,0 +1,7 @@
+display	slot	name	models	texture	geoset	helmvis_male	helmvis_female	icon
+900018	helm	Helm_Tofu_GuildHerald_A	363616	363213	0	249	306	INV_Helmet_03
+900019	helm	Helm_Tofu_GuildHerald_H	356240	356224	0	249	0	INV_Helmet_03
+900020	shoulder	Shoulder_Tofu_GuildHerald_A	364387,364390	363217	0	0	0	INV_Shoulder_02
+900021	shoulder	Shoulder_Tofu_GuildHerald_H	356269,356271	356276	0	0	0	INV_Shoulder_02
+900022	cape	Cape_Tofu_GuildHerald_A	-	461150	1	0	0	INV_Misc_Cape_01
+900023	cape	Cape_Tofu_GuildHerald_H	-	460882	1	0	0	INV_Misc_Cape_01

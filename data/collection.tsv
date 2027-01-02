@@ -1396,6 +1396,10 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 410277	pet	277	Clockwork Gnome	900020	134152	inv_misc_head_clockworkgnome_01	Thought to be an original construct of the titans, the clockwork gnome has some gears smaller than the eye can see.
 410278	pet	278	Fox Kit	233217	462532	inv_misc_foxkit	The fighting in Tol Barad has made it difficult to find these kits, and numerous would-be owners have decimated the fox population there as a result.
 410279	pet	279	Tiny Shale Spider	236637	134397	inv_misc_qirajicrystal_03	The elemental shale spider is no true arachnid, but it has durability and ferocity that make it feared even in Deepholm.
+410280	pet	280	Guild Page	900021	413584	achievement_guildperk_honorablemention	Guild pages must be fearless since they are called upon to announce their guild's victories over the Horde in battle.
+410281	pet	281	Guild Page	900022	413584	achievement_guildperk_honorablemention	When a guild earns enough glory by defeating Alliance champions, some orcs will come to share the glory by serving the guild.
+410282	pet	282	Guild Herald	900023	413585	achievement_guildperk_honorablemention_rank2	When guilds have accumulated enough wealth, brave soldiers are often called to bear their standards.
+410283	pet	283	Guild Herald	900024	413585	achievement_guildperk_honorablemention_rank2	Wealthy guilds draw the attention of soldiers willing to carry their standards into battle.
 410285	pet	285	Landro's Lil' XT	232031	254104	achievement_boss_xt002deconstructor_01	Always 'ready to play,' Landro's Lil' XT is almost indistinguishable from the original. Prone to tantrums and narcolepsy.
 410286	pet	286	Mr. Grubbs	209905	648918	inv_pet_maggot	The grubs of the Plaguelands are a side effect of necromantic corruption and the massive number of corpses there. Mr. Grubbs is from a particularly acrobatic breed.
 410287	pet	287	Tiny Flamefly	228435	237146	inv_inscription_pigment_bug06	After swarming around open lava pits during the day, these strange insects emit a fiery glow at night.
@@ -1819,6 +1823,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 411345	pet	1345	Gu'chi Swarmling	251502	648918	inv_pet_maggot	Swarmlings of Gu'chi spin an ancient, and very powerful, form of silk that has not been seen in Pandaria in ages.
 411346	pet	1346	Harmonious Porcupette	247856	838550	inv_pet_spectralporcupinegreen	Prolonged exposure to Shaohao's tranquil mists has calmed these spirits, which act as peaceful companions to the Mistweavers.
 411348	pet	1348	Jadefire Spirit	251504	135794	spell_fire_felfire	The Jadefire Spirit is thought to be a living embodiment of Yu'lon's own jade breath.
+411349	pet	1349	Rotten Little Helper	900028	134144	inv_misc_gift_05	Fed up with long hours, low pay, and entitled adventurers whining about sub-standard Winter Veil gifts, these nasty little creatures fled their magical workshops to join up with the Abominable Greench.
 411350	pet	1350	Sky Lantern	251530	645352	inv_misc_trinketpanda_11	A candle inside of the kite heats the air, causing it to rise into the air without the need for wind.
 411363	pet	1363	Alterac Brew-Pup	251988	930453	inv_stbernarddogpet	A mastiff bred for rescue, the Alterac brewhound's bloodline is famous for having found and resuscitated many mountain travelers trapped beneath the snow... and then slobbering all over them.
 411364	pet	1364	Murkalot	251990	615479	inv_mace_1h_pandung_c_01	We're Crusaders from a fable. We dance whene'er we're able. We do routines and chorus scenes, with footwork impeccable!
@@ -2313,6 +2318,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412541	pet	2541	Proper Parrot	280413	1716281	inv_parrotmount_green	This upper class parrot is only for the most distinguished of sailors.
 412544	pet	2544	Darkshore Sentinel	290155	1387709	inv_pet_wardenowl	The Sentinel Owls of Darkshore are forever protective of their homeland.
 412545	pet	2545	Gust of Cyclarus	205187	132119	ability_druid_cyclone	When Cyclarus came to Darkshore, small cyclones appeared all over the place. Some of them dissipated over time, others found their way back to Cyclarus and were absorbed into the surrounding winds.
+412546	pet	2546	Detective Ray	900046	1269439	ability_rogue_rollthebones01	This is what happens when you try to one-up Pip Quickwit's tall tales of being stuck inside of dangerous creatures.
 412547	pet	2547	Hydrath Droplet	223000	636335	inv_elemental_spiritofharmony_2	Hydrath Water Droplets are also an excellent skin moisturizer.
 412548	pet	2548	Everburning Treant	290140	135829	spell_fire_totemofwrath	A lone Ancient of Lore in Darnassus managed to save this Treant in its final actions with a magical aura to prevent the flames from burning it any further.
 412549	pet	2549	Void Jelly	290141	537022	spell_priest_voidtendrils	This Jelly has seen better days. Now it sees through fifty different eyes.
@@ -2355,6 +2361,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412621	pet	2621	Lil' Nefarian	291267	2615850	inv_encrypted12	This pocket-sized Lord of Blackrock is too small to call out any classes, but he can still dish up a good insult.
 412622	pet	2622	Jingles	296596,291268	2741548	inv_encrypted15	These dazzling hatchlings have a distinctive coat color that has been highly sought after by leatherworkers for generations.
 412623	pet	2623	Dottie	291271	2735061	inv_encrypted14	Don't be fooled by Dottie's soft coat and big eyes, her tiny, sharp teeth are for more than just munching on grass.
+412638	pet	2638	Minimancer	900047	1337422	inv_helm_cloth_witchhat_b_01	Some argue that the beard is what grants a spell caster their power, but they're wrong. The hat is where the magic is really from.
 412645	pet	2645	Sandclaw Pincher	275366,275372	2027869	inv_crab2_brown	The crabs of Nazjatar seem relatively unfazed by the sudden absence of the water.
 412646	pet	2646	Sandclaw Sunshell	275379	2027887	inv_crab2_yellow	The bright shells on these crabs makes them easy prey for predators, so they mostly stay to the shadows.
 412647	pet	2647	Glimmershell Scuttler	292154	2027923	inv_hermitcrab_teal	The bright shells of the hermit crabs of Nazjatar have the jewelry crafters of Azeroth buzzing with excitement.
@@ -2557,6 +2564,7 @@ id	kind	retail_id	name	displays	icon_fdid	icon	description
 412956	pet	2956	Feasting Larva	298468	3860398	inv_bloodlousepet_purple	Being thrown into a pit of bloodlouse larvae is a painful fate for those that fail the great houses of Maldraxxus.
 412957	pet	2957	Writhing Spine	295573	3386335	inv_skeletonspinepet_bone	Some predators in Maldraxxus collect spines as trophies, and some of them don't stop moving even then.
 412958	pet	2958	Backbone	295572	3386334	inv_skeletonspinepet_blue	What it lacks in appendages, it makes up for in positive attitude.
+412959	pet	2959	Micromancer	900048	3511185	inv_helm_cloth_maldraxxus_d_01	Even the smallest bones don't go to waste in Maldraxxus.
 412960	pet	2960	Invertebrate Oil	299915,299914	3459801	inv_maldraxxusslime_yellow	Is the ooze holding the bones in, or are the bones holding the ooze together?
 412961	pet	2961	Sludge Feeler	299908	254105	achievement_boss_yoggsaron_01	It is not advisable to hug a sludge feeler. Those stains never wash out.
 412962	pet	2962	Toenail	299922	3622122	tradeskill_abominationstitching_abominations_mid	If you can beat them, stitch them!
